@@ -1,0 +1,468 @@
+<aura:component
+  controller="U_Timesheet_Controller"
+  implements="force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:appHostable,lightning:isUrlAddressable"
+  access="global"
+>
+  <aura:attribute name="contact" type="Contact" />
+  <aura:attribute name="lstContacts" type="Contact[]" />
+  <aura:attribute name="lstMdContacts" type="Contact[]" />
+  <aura:attribute name="timesheetType" type="CT_PE__Timesheet_Type__c" />
+  <aura:attribute name="timesheetPeriod" type="CT_PE__Timesheet_Period__c" />
+  <aura:attribute name="timesheetPeriodId" type="String" />
+  <aura:attribute name="timesheet" type="CT_PE__Timesheet__c" />
+  <aura:attribute name="timesheetLabel" type="String" />
+  <aura:attribute name="unitLabel" type="String" />
+  <aura:attribute name="lineItems" type="CT_PE__Timesheet_Line_Item__c[]" />
+  <aura:attribute name="relatedNames" type="List" />
+  <aura:attribute name="relatedList" type="List" />
+  <aura:attribute name="unitPicklist" type="String[]" />
+  <aura:attribute name="columnLabels" type="String[]" />
+  <aura:attribute name="columnNames" type="String[]" />
+  <aura:attribute name="timesheetPicklist" type="List" />
+  <aura:attribute name="staffingPicklist" type="String[]" />
+  <aura:attribute name="nullMds" type="String[]" />
+  <aura:attribute name="total" type="Double" />
+  <aura:attribute name="canSubmit" type="Boolean" default="true" />
+  <aura:attribute name="isSubmitted" type="Boolean" default="false" />
+  <aura:attribute name="hasPreviousTimesheets" type="Boolean" default="true" />
+  <aura:attribute name="isAdmin" type="Boolean" default="false" />
+  <aura:attribute name="disableSave" type="Boolean" default="false" />
+  <aura:attribute name="hasUnsavedChanges" type="Boolean" default="false" />
+
+  <aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+  <lightning:unsavedChanges
+    aura:id="unsaved"
+    label="Timesheet"
+    onsave="{!c.handleSave}"
+  />
+
+  <lightning:spinner
+    size="medium"
+    variant="brand"
+    aura:id="loadingSpinner"
+    class="slds-hide"
+  />
+  <div class="slds-page-header">
+    <div class="slds-page-header__row">
+      <div class="slds-page-header__col-title">
+        <div class="slds-media">
+          <div class="slds-media__figure">
+            <span class="slds-icon_container" title="timesheet">
+              <lightning:icon
+                iconName="standard:timesheet"
+                size="medium"
+                alternativeText="{!$Label.CT_PE.Timesheet_App}"
+              />
+              <span class="slds-assistive-text">opportunity</span>
+            </span>
+          </div>
+          <div class="slds-media__body">
+            <div class="slds-page-header__name">
+              <div class="slds-page-header__name-title">
+                <h1>
+                  <span
+                    class="slds-page-header__title slds-truncate"
+                    title="{!v.contact.Name}"
+                    >{!v.contact.Name}</span
+                  >
+                </h1>
+              </div>
+            </div>
+            <p class="slds-page-header__name-meta">
+              {!$Label.CT_PE.Timesheet_App}
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="slds-page-header__col-actions">
+        <div class="slds-page-header__controls">
+          <div class="slds-page-header__control">
+            <lightning:buttonGroup>
+              <lightning:button
+                aura:id="copylastweek"
+                label="Copy From Previous Week"
+                class="slds-hide"
+                onclick="{!c.copyFromPreviousButton}"
+              />
+            </lightning:buttonGroup>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slds-page-header__row slds-page-header__row_gutters">
+      <div class="slds-page-header__col-details">
+        <ul class="slds-page-header__detail-row">
+          <li class="slds-page-header__detail-block" style="max-width: 100%">
+            <label class="header-label">Week of: {!v.timesheetPicklist}</label>
+            <!--div style="width:125px;"-->
+            <lightning:select
+              name="timesheetPicklist"
+              onchange="{!c.onchangeTimesheetPeriod}"
+              value="{!v.timesheetPeriodId}"
+              label=""
+              class="label-hidden header-input"
+            >
+              <aura:iteration items="{!v.timesheetPicklist}" var="p">
+                <option value="{!p.Id}" selected="{!p.Id==v.timesheetPeriodId}">
+                  <lightning:formattedDateTime
+                    value="{!p.CT_PE__Start__c}"
+                    year="numeric"
+                    month="numeric"
+                    day="numeric"
+                    timeZone="UTC"
+                  />
+                </option>
+              </aura:iteration>
+            </lightning:select>
+            <!--/div-->
+          </li>
+          <aura:renderIf
+            isTrue="{!v.timesheetType.CT_PE__Show_Availability__c}"
+          >
+            <li class="slds-page-header__detail-block" style="max-width: 100%">
+              <label class="header-label">Ability to take new staffings:</label>
+              <div style="width: 125px" class="header-input">
+                <lightning:select
+                  name="newStaffingPicklist"
+                  class="label-hidden"
+                  value="{!v.timesheet.CT_PE__Take_New_Staffing__c}"
+                  variant="label-hidden"
+                  disabled="{!v.isSubmitted}"
+                >
+                  <aura:iteration items="{!v.staffingPicklist}" var="c">
+                    <option value="{!c}">{!c}</option>
+                  </aura:iteration>
+                </lightning:select>
+              </div>
+            </li>
+          </aura:renderIf>
+          <aura:renderIf isTrue="{!v.isAdmin}">
+            <li
+              class="slds-page-header__detail-block"
+              style="max-width: 100%; float: right"
+            >
+              <label class="header-label">Contact</label>
+              <lightning:select
+                name="contactPicklist"
+                onchange="{!c.onChangeContact}"
+                value="{!v.contact.Id}"
+                label=""
+                class="label-hidden header-input"
+              >
+                <aura:iteration items="{!v.lstContacts}" var="c">
+                  <option value="{!c.Id}" selected="{!c.Id==v.contact.Id}">
+                    {!c.Name}
+                  </option>
+                </aura:iteration>
+              </lightning:select>
+            </li>
+            <aura:renderIf isTrue="{!v.timesheetType.CT_PE__Show_Submit__c}">
+              <li>
+                <lightning:button
+                  variant="brand"
+                  label="Unsubmit"
+                  onclick="{! c.unsubmitClick }"
+                />
+              </li>
+            </aura:renderIf>
+          </aura:renderIf>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slds-grid slds-gutters">
+    <div class="slds-col slds-size_3-of-4">
+      <div
+        class="slds-box slds-box_x-small slds-m-top_x-small"
+        style="background-color: white; padding: 0"
+      >
+        <table
+          class="slds-table slds-table_cell-buffer slds-table_bordered"
+          style="margin: auto"
+        >
+          <thead>
+            <tr class="slds-line-height_reset">
+              <th class="" scope="col"></th>
+              <th class="" scope="col">
+                <div class="slds-truncate" title="DEAL">DEAL</div>
+              </th>
+              <aura:renderIf
+                isTrue="{!v.timesheetType.CT_PE__Show_Categories__c}"
+              >
+                <th class="" scope="col">
+                  <div class="slds-truncate" title="CATEGORY">CATEGORY</div>
+                </th>
+              </aura:renderIf>
+              <aura:renderIf isTrue="{!v.timesheetType.CT_PE__Show_MDs__c}">
+                <th class="" scope="col">
+                  <div class="slds-truncate" title="MD 1">MD 1</div>
+                </th>
+                <th class="" scope="col">
+                  <div class="slds-truncate" title="MD 2">MD 2</div>
+                </th>
+              </aura:renderIf>
+              <aura:iteration items="{!v.columnLabels}" var="l">
+                <th class="" scope="col">
+                  <div class="slds-truncate" title="{!l}">{!l}</div>
+                </th>
+              </aura:iteration>
+              <th class="" scope="col">
+                <div class="slds-truncate" title="{!v.unitLabel}">
+                  {!v.unitLabel}
+                </div>
+              </th>
+              <th class="" scope="col"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <aura:iteration items="{!v.lineItems}" var="li" indexVar="index">
+              <tr class="slds-hint-parent">
+                <td></td>
+                <th data-label="Deal" scope="row">
+                  <lightning:select
+                    name="projectPicklist"
+                    onchange="{!c.onChangeProject}"
+                    value="{!li.keyPair}"
+                    label="{!index}"
+                    variant="label-hidden"
+                    class="label-hidden"
+                    disabled="{!v.isSubmitted}"
+                  >
+                    <option value=""></option>
+                    <aura:iteration items="{!v.relatedList}" var="n">
+                      <optgroup label="{!n.sectionName}">
+                        <aura:iteration items="{!n.records}" var="p">
+                          <option value="{!n.sectionName+'-'+p.Id}">
+                            {!p.Name}
+                          </option>
+                        </aura:iteration>
+                      </optgroup>
+                    </aura:iteration>
+                  </lightning:select>
+                </th>
+                <aura:renderIf
+                  isTrue="{!v.timesheetType.CT_PE__Show_Categories__c}"
+                >
+                  <td data-label="Category">
+                    <lightning:select
+                      name="categoryPicklist"
+                      onchange=""
+                      value="{!li.timesheetLineItem.CT_PE__Category__c}"
+                      class="label-hidden"
+                      disabled="{!v.isSubmitted}"
+                    >
+                      <aura:iteration items="{!li.categoryOptions}" var="c">
+                        <option value="{!c}">{!c}</option>
+                      </aura:iteration>
+                    </lightning:select>
+                  </td>
+                </aura:renderIf>
+                <aura:renderIf isTrue="{!v.timesheetType.CT_PE__Show_MDs__c}">
+                  <td data-label="MD1">
+                    <lightning:select
+                      name="md1Picklist"
+                      onchange=""
+                      value="{!li.timesheetLineItem.CT_PE__MD_1__c}"
+                      class="label-hidden"
+                      disabled="{!v.isSubmitted}"
+                    >
+                      <option value=""></option>
+                      <aura:iteration items="{!v.lstMdContacts}" var="c">
+                        <option value="{!c.Id}">{!c.Name}</option>
+                      </aura:iteration>
+                    </lightning:select>
+                  </td>
+                  <td data-label="MD2">
+                    <lightning:select
+                      name="md2Picklist"
+                      onchange=""
+                      value="{!li.timesheetLineItem.CT_PE__MD_2__c}"
+                      class="label-hidden"
+                      disabled="{!v.isSubmitted}"
+                    >
+                      <option value=""></option>
+                      <aura:iteration items="{!v.lstMdContacts}" var="c">
+                        <option value="{!c.Id}">{!c.Name}</option>
+                      </aura:iteration>
+                    </lightning:select>
+                  </td>
+                </aura:renderIf>
+                <aura:iteration items="{!li.columnValues}" var="c">
+                  <td data-label="{!c}">
+                    <div class="slds-truncate" title="{!c}">{!c}</div>
+                  </td>
+                </aura:iteration>
+                <aura:renderIf
+                  isTrue="{!!v.timesheetType.CT_PE__Show_Unit_Picklist__c}"
+                >
+                  <td data-label="% of Week">
+                    <lightning:input
+                      type="number"
+                      name="unitInput"
+                      value="{!li.timesheetLineItem.CT_PE__Units__c}"
+                      class="input-small label-hidden"
+                      onchange="{!c.onChangeUnit}"
+                      disabled="{!v.isSubmitted}"
+                    />
+                  </td>
+                </aura:renderIf>
+                <aura:renderIf
+                  isTrue="{!v.timesheetType.CT_PE__Show_Unit_Picklist__c}"
+                >
+                  <td data-label="Hours">
+                    <lightning:select
+                      name="hoursPicklist"
+                      value="{!li.timesheetLineItem.CT_PE__Units__c}"
+                      label="{!index}"
+                      variant="label-hidden"
+                      class="label-hidden"
+                      onchange="{!c.onChangeUnit}"
+                      disabled="{!v.isSubmitted}"
+                    >
+                      <aura:iteration items="{!v.unitPicklist}" var="p">
+                        <option value="{!p}">{!p}</option>
+                      </aura:iteration>
+                    </lightning:select>
+                  </td>
+                </aura:renderIf>
+                <td class="" scope="col">
+                  <aura:renderIf
+                    isTrue="{!and(index!=v.lineItems.length-1,!v.isSubmitted)}"
+                  >
+                    <div
+                      onclick="{!c.deleteRow}"
+                      id="{!'delete-'+index}"
+                      style="cursor: pointer"
+                    >
+                      <lightning:icon
+                        iconName="utility:close"
+                        size="xx-small"
+                        alternativeText="Delete"
+                      />
+                    </div>
+                  </aura:renderIf>
+                </td>
+              </tr>
+            </aura:iteration>
+          </tbody>
+          <aura:renderIf isTrue="{!v.timesheetType.CT_PE__Show_Total__c}">
+            <tfoot>
+              <tr class="slds-hint-parent">
+                <th class="" scope="col" style="text-align: right">
+                  <div class="slds-truncate" title="Total:">Total:</div>
+                </th>
+                <th
+                  class=""
+                  scope="col"
+                  colspan="{!if(and(v.timesheetType.CT_PE__Show_MDs__c,v.timesheetType.CT_PE__Show_Categories__c), v.columnLabels.length+4, if(v.timesheetType.CT_PE__Show_MDs__c, v.columnLabels.length+3, if(v.timesheetType.CT_PE__Show_Categories__c,v.columnLabels.length+2,v.columnLabels.length+1)))}"
+                >
+                  <aura:renderIf
+                    isTrue="{!v.timesheetType.CT_PE__Time_Allocation_Unit__c=='Percent'}"
+                  >
+                    <div
+                      aura:id="redText"
+                      class="slds-hide"
+                      style="color: red; text-align: right; font-weight: bold"
+                    >
+                      MUST ADD TO 100%
+                    </div>
+                  </aura:renderIf>
+                </th>
+                <aura:renderIf
+                  isTrue="{!v.timesheetType.CT_PE__Time_Allocation_Unit__c=='Percent'}"
+                >
+                  <td
+                    data-label="% of Week"
+                    style="width: 1%; text-align: center; padding: 0"
+                  >
+                    <div class="slds-truncate" title="total">{!v.total}%</div>
+                  </td>
+                </aura:renderIf>
+                <aura:renderIf
+                  isTrue="{!v.timesheetType.CT_PE__Time_Allocation_Unit__c=='Hour'}"
+                >
+                  <td
+                    data-label="Hours"
+                    style="width: 1%; text-align: center; padding: 0"
+                  >
+                    <div class="slds-truncate" title="total">{!v.total}</div>
+                  </td>
+                </aura:renderIf>
+              </tr>
+            </tfoot>
+          </aura:renderIf>
+        </table>
+        <aura:renderIf isTrue="{!v.timesheetType.CT_PE__Show_Confirmation__c}">
+          <div class="slds-box" style="border: none">
+            <lightning:input
+              aura:id="confirmCheckbox"
+              type="checkbox"
+              value="confirmCheckbox"
+              class="inline-block header-input"
+              checked="{!v.timesheet.CT_PE__Confirmed__c}"
+              disabled="{!v.isSubmitted}"
+            />
+            <label>{!v.timesheetType.CT_PE__Confirmation_Text__c}</label>
+          </div>
+        </aura:renderIf>
+
+        <div class="slds-col modal-footer slds-modal__footer">
+          <!--{!or(v.isSubmitted,and(greaterthan(v.timesheetPeriod.End__c,today),timesheetType.Submit_Window__c=='After Period End'))}-->
+          <lightning:buttonGroup>
+            <lightning:button
+                    aura:id="copylastweek2"
+                    label="Copy From Previous Week"
+                    class="slds-hide bottomCopyFrom"
+                    onclick="{!c.copyFromPreviousButton}"
+            />
+          </lightning:buttonGroup>
+          <aura:renderIf isTrue="{!v.timesheetType.CT_PE__Show_Submit__c}">
+            <lightning:button
+              variant="brand"
+              label="Submit"
+              onclick="{! c.submitClick }"
+              disabled="{!v.isSubmitted || !v.canSubmit || v.disableSave}"
+              title="{!if(v.canSubmit, '','Can not submit until designated submit date.')}"
+            />
+          </aura:renderIf>
+          <lightning:button
+            variant="brand"
+            label="{!if(v.timesheetType.CT_PE__Show_Save_Draft__c, 'Save Draft', 'Save')}"
+            onclick="{! c.saveClick }"
+            disabled="{!or(v.isSubmitted,v.disableSave)}"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="slds-col slds-size_1-of-4">
+      <div class="slds-card slds-m-top_x-small" style="background-color: white">
+        <div class="slds-card__header slds-grid">
+          <header class="slds-media slds-media_center slds-has-flexi-truncate">
+            <div class="slds-media__figure">
+              <span class="slds-icon_container" title="instructions">
+                <lightning:icon
+                  iconName="standard:record"
+                  size="small"
+                  alternativeText="Instructions"
+                />
+                <span class="slds-assistive-text">instructions</span>
+              </span>
+            </div>
+            <div class="slds-media__body">
+              <h2 class="slds-card__header-title">
+                <span style="font-weight: bold">Instructions</span>
+              </h2>
+            </div>
+          </header>
+        </div>
+        <div class="slds-box" style="border: none">
+          <ui:outputRichText
+            class="slds-text-longform"
+            value="{!v.timesheetType.CT_PE__Instructions__c}"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</aura:component>

@@ -1,0 +1,10 @@
+<!--
+ - Created by duytran on 5/25/22.
+ -->
+
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+    <lightning:unsavedChanges aura:id="unsaved" label="Attributes Manager"
+                              onsave="{!c.handleSave}"
+                              ondiscard="{!c.handleDiscard}" />
+    <c:attributesManager aura:id="attrManager" recordId="{!v.recordId}" onchange="{!c.handleChanges}"></c:attributesManager>
+</aura:component>

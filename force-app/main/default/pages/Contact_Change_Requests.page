@@ -1,0 +1,5 @@
+<apex:page showHeader="true" sidebar="true" docType="html-5.0">
+    <apex:form >
+        <CT_UI:S1SmartTabs smartLists="Contact_Change_Approval;Contact_Merge_Request;Contact_Change_Delete;Contact_Change_History;Contact_Merge_Request_History"/>
+    </apex:form>
+</apex:page>

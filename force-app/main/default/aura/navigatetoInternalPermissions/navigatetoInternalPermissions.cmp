@@ -1,0 +1,18 @@
+<aura:component controller="RIO_InternalPermissionsController"
+	implements="flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,lightning:isUrlAddressable,force:lightningQuickAction">
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="objectName" type="String"/>
+    <aura:attribute name="MainTabName" type="String"/>
+	<aura:attribute name="tbName" type="List"/>
+    <aura:attribute name="headerVal" type="String"/>
+    <aura:attribute name="headerDetails" type="Map"/>
+    <aura:attribute name="contextHdr" type="String"/>
+    <aura:attribute name="contextHdrFlds" type="String"/>
+    <aura:attribute name="isChild" type="boolean" default="false"/>
+    <aura:handler name="init" action="{!c.navigateToInternalPermissionsCmp}" value="{!this}" />
+    <aura:if isTrue="{!v.isChild}">
+    	<c:internalPermissions recordId="{!v.recordId}"
+                                objName="{!v.objectName}"
+                                MainTab="{!v.MainTabName}"/>
+     </aura:if>
+</aura:component>

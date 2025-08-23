@@ -1,0 +1,26 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" controller="CompletedMAToastController" >
+    <aura:attribute name="maFlag" type="Integer" />
+    <aura:attribute name="maLink" type="String" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <aura:if isTrue="{!equals(v.maFlag,0)}">
+        <header class="slds-modal__header slds-card slds-theme_success slds-theme_alert-texture">
+            <h1 class="slds-text-heading_medium slds-p-bottom_small" id="prompt-heading-id">Please Provide Investment Bank Fees Paid By KKR (Not By Portfolio Company)</h1>
+            <div class="slds-grid slds-grid_reverse slds-gutters_x-small">
+                <div class="slds-col">
+                    <span>
+                        <div class="slds-text-align_left"><a href="javascript:void(0)" onclick="{!c.onClick}">Click here (Click 'New' on next page)</a></div>
+                        <div class="slds-text-align_left"><a href="javascript:void(0)" onclick="{!c.onClick2}">Click here</a></div>
+                    </span>
+                </div>
+                <div class="slds-col">
+                    <span>
+                        <div class="slds-text-align_right">Fees Paid: </div>
+                        <div class="slds-text-align_right">No Fees Paid: </div>
+                    </span>
+                </div>
+            </div>
+        </header>        
+    </aura:if>
+</aura:component>

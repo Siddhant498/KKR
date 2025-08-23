@@ -1,0 +1,12 @@
+<apex:page showHeader="true" sidebar="true" docType="html-5.0">
+    <apex:form >
+        <CT_UI:S1SmartTabs forceMobileLayout="{!IF($User.UITheme=='Theme4t','true','false')}" smartLists="VCs_Tab_AsiaHybrid_NGT;VCs_Tab_AsiaHybrid_All" manageFor="0"/>
+    </apex:form>
+    <apex:outputPanel rendered="{!$User.UITheme=='Theme4t'}">
+    <style>
+        .lookupHoverDetail{
+            display:none!important;
+        }
+    </style>
+    </apex:outputPanel>
+</apex:page>

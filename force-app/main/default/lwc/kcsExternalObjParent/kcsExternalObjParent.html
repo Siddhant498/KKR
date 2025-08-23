@@ -1,0 +1,23 @@
+<template>
+    <lightning-card title="Market Hub Data">
+        <c-kcs-external-obj-tab record-id={recordId}    
+                                rec-type-name={listRecordTypeCoInvest}
+                                order-columns={coInvestColumnsForCoInvest}
+                                section-record-type-name ="Co-Invest"                  
+                                section-name="Co-Invest Deals:">
+        </c-kcs-external-obj-tab>
+        <c-kcs-external-obj-tab record-id={recordId}   
+                                rec-type-name={listRecordTypeDebt}
+                                order-columns={coInvestColumnsForDebtStructure}
+                                section-record-type-name ="Debt"          
+                                section-name="Debt Capital Markets Deals:">
+        </c-kcs-external-obj-tab>
+        <c-kcs-external-obj-tab record-id={recordId}   
+                                rec-type-name={listRecordTypeStructure}
+                                order-columns={coInvestColumnsForDebtStructure}
+                                section-record-type-name ="Structured Markets"               
+                                section-name="Structured Capital Markets:">
+        </c-kcs-external-obj-tab> 
+    </lightning-card>
+
+</template>

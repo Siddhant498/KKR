@@ -1,0 +1,334 @@
+<template>
+    <lightning-card icon-name={iconName} variant="narrow">
+        <!--<div slot="title">{lableName}</div>-->
+        <div slot="actions"></div>
+        <div slot="footer"></div>
+
+        <template if:true={showOwner}>
+            <div class="slds-grid slds-grid_vertical">
+                <div class="slds-col">
+                    <div class="slds-float_right">
+                        <div style='width: 200px; float: right; margin-top: -15%;'>
+                            <c-custom-lookup label="Manage As" selected-icon-name="standard:user" object-label="User"
+                                object-api-name="User" field-api-name="Name" other-field-api-name="Email"
+                                default-id={currentUserId1} default-name={userName}
+                                check-disable-manage-as={disableManageAs}
+                                onvalueselected={handleValueSelectedOnAccount}>
+                            </c-custom-lookup> <!-- FECS-11027:check-disable-manage-as variable Added-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+
+        <!-- Modal Popup -->
+        <template if:true={isModalOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading"
+                class="slds-modal slds-fade-in-open custom-modal">
+                <div class="slds-modal__container custom-modal-container">
+
+                    <!-- Header with Centered Title and Right-Aligned Restore Default Button -->
+                    <header class="slds-modal__header slds-grid slds-grid_vertical-align-center">
+                        <div class="slds-col slds-text-align_center slds-size_9-of-12">
+                            <h2 id="modal-heading" class="slds-text-heading_medium" style="margin-left:120px">Manage
+                                Settings</h2>
+                        </div>
+
+                        <!-- Restore Default Button -->
+                        <div class="slds-col slds-text-align_right slds-size_3-of-12">
+                            <lightning-button variant="base" style="margin-right: 16px" label="Restore Default"
+                                class="restore-default-btn" onclick={handleRestoreDefault}>
+                            </lightning-button>
+                        </div>
+                    </header>
+
+                    <div class="slds-modal__content slds-p-around_medium slds-scrollable_y custom-modal-content">
+                        <!-- Columns Section -->
+                        <div class="slds-p-around_xx-small slds-theme_shade"
+                            style="border-radius: 0.25rem; padding: 0.25rem; margin-left:10px">
+                            <h3 class="slds-text-heading_small slds-m-bottom_xx-small">Columns</h3>
+                        </div>
+                        &nbsp;
+                        <!-- Header Row for Columns -->
+                        <div class="slds-grid slds-grid_align-spread slds-p-bottom_small">
+                            <div class="slds-col slds-size_5-of-12" style="margin-left:30px">
+                                Field API Name
+                            </div>
+                            <div class="slds-col slds-size_7-of-12" style="margin-left:15px">
+                                Header Label
+                            </div>
+                        </div>
+
+                        <!-- Fields Layout -->
+                        <template for:each={displayModalPopupColumns} for:item="column" for:index="index">
+                            <div class="slds-grid slds-gutters_xx-small slds-p-around_x-small slds-m-bottom_xx-small"
+                                key={column.fieldName}>
+
+                                <!-- Field Name Dropdown with Inline Header -->
+                                <div class="slds-col slds-size_5-of-12 divshift">
+                                    <lightning-combobox style="margin-top: -10%" value={column.fieldName}
+                                        data-field={column.fieldName} data-index={index} options={columnObjectInfo}
+                                        onchange={handleColumnFieldChange}>
+                                    </lightning-combobox>
+                                </div>
+
+                                <!-- Header Label Input with Inline Header -->
+                                <div class="slds-col slds-size_5-of-12 divshift">
+                                    <lightning-input style="margin-top: -10%" type="text" value={column.label}
+                                        data-field={column.fieldName} data-index={index}
+                                        onchange={handleColumnLabelChange}>
+                                    </lightning-input>
+                                </div>
+
+                                <!-- Remove Action (X Icon) -->
+                                <div class="slds-col slds-size_2-of-12 slds-align_absolute-center"
+                                    style="margin-top:-2.75%">
+                                    <lightning-button-icon class="divaction" variant="bare" icon-name="utility:close"
+                                        alternative-text="Remove Field" data-field={column.fieldName} data-index={index}
+                                        onclick={handleRemoveColumn}>
+                                    </lightning-button-icon>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Add Field Button to add column -->
+                        <div class="slds-m-top_medium" style="margin-left:10px">
+                            <lightning-button variant="neutral" label="Add Column" onclick={handleAddColumn}>
+                            </lightning-button>
+                        </div>
+                        </br>
+
+                        <!-- Filters Section -->
+                        <div class="slds-p-around_xx-small slds-theme_shade slds-m-top_xx-small"
+                            style="border-radius: 0.25rem; padding: 0.25rem; margin-left:10px">
+                            <h3 class="slds-text-heading_small slds-m-bottom_xx-small">
+                                Filters
+                                <span style="display: inline-flex; align-items: center; font-size: 0.75rem; color: #6a6a6a;">
+                               <lightning-icon style="margin-left:5.5px; margin-right: -10px;" icon-name="utility:info" size="x-small"
+                                alternative-text="Info" class="slds-m-left_xx-small"
+                                title="Maximum of six filters allowed">
+                               </lightning-icon>
+                                <span style="margin-left: 0.75rem; font-size: 0.75rem;">Maximum of six filters allowed</span>
+                                </span>
+                            </h3>
+                        </div>
+                        &nbsp;
+
+                        <template for:each={displayModalPopupFilter} for:item="filter" for:index="index">
+                            <div class="slds-grid slds-gutters_xx-small slds-p-around_x-small slds-m-bottom_xx-small"
+                                key={filter.apiName}>
+                                <div class="slds-col slds-size_5-of-12 divshift">
+                                    <lightning-combobox style="margin-top: -10%" value={filter.apiName}
+                                        data-field={filter.apiName} data-index={index} options={filterObjectInfo}
+                                        onchange={handleFilterNameChange}>
+                                    </lightning-combobox>
+                                </div>
+
+                                <div class="slds-col slds-size_5-of-12 divshift">
+                                    <lightning-input style="margin-top: -10%" type="text" value={filter.label}
+                                        data-field={filter.apiName} data-index={index}
+                                        onchange={handleFilterLabelChange}>
+                                    </lightning-input>
+                                </div>
+
+                                <div class="slds-col slds-size_2-of-12 slds-align_absolute-center"
+                                    style="margin-top:-2.75%">
+                                    <lightning-button-icon class="divaction" variant="bare" icon-name="utility:close"
+                                        alternative-text="Remove Filter" data-field={filter.apiName} data-index={index}
+                                        onclick={handleRemoveFilter}>
+                                    </lightning-button-icon>
+                                </div>
+                            </div>
+                        </template>
+
+                        <!-- Add Field Button to add filter-->
+                        <div class="slds-m-top_medium" style="margin-left:10px">
+                            <lightning-button variant="neutral" label="Add Filter" onclick={handleAddFilter}>
+                            </lightning-button>
+                        </div>
+                        &nbsp;
+
+                        <div class="slds-p-around_xx-small slds-theme_shade slds-m-top_xx-small"
+                            style="border-radius: 0.25rem; padding: 0.25rem; margin-left:10px">
+                            <h3 class="slds-text-heading_small slds-m-bottom_xx-small">
+                                Paging
+                                <span style="display: inline-flex; align-items: center; font-size: 0.75rem; color: #6a6a6a;">
+                               <lightning-icon style="margin-left:5.5px; margin-right: -10px;" icon-name="utility:info" size="x-small"
+                                alternative-text="Info" class="slds-m-left_xx-small"
+                                title="Maximum of six filters allowed">
+                               </lightning-icon>
+                                <span style="margin-left: 0.75rem; font-size: 0.75rem;">Select a value from 10 to 500</span>
+                                </span>
+                            </h3>
+                        </div>
+                        <!-- Create a row with two columns -->
+                        <lightning-layout horizontal-align="start">
+                            <lightning-layout-item size="6">
+                                <lightning-input label="List Size" type="number" value={listSize}
+                                    onchange={handleNumberChange} class="small-input"
+                                    disabled={enableContinuousScrolling}>
+                                </lightning-input>
+                            </lightning-layout-item>
+
+                            <!-- Second column with the checkbox input field -->
+                            <lightning-layout-item size="6">
+                                <lightning-input label="Enable Continuous Scrolling" type="checkbox"
+                                    checked={enableContinuousScrolling} onchange={handleCheckboxChange}
+                                    class="adjust-input" disabled={isCheckboxDisabled}>
+                                </lightning-input>
+                            </lightning-layout-item>
+                        </lightning-layout>
+                    </div>
+
+                    <footer class="slds-modal__footer slds-grid slds-grid_align-center">
+                        <lightning-button variant="neutral" label="Cancel" onclick={handleCloseModal}>
+                        </lightning-button>
+                        <lightning-button class="slds-m-left_small" variant="brand" label="Save" onclick={saveSettings}>
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <!-- Widget Section with Conditional Styling -->
+        <template if:true={widgetRequired}>
+            <div class="slds-grid slds-grid_vertical slds-p-horizontal_x-small">
+                <div class="slds-col slds-size_4-of-6 slds-float_left">
+                    <c-dynamic-list-view-widgets onfiltersreset={handleFiltersReset} onfieldchange={handleFieldChange}
+                        onfiltermetadatapassed={handleMetadataFetched} object-name-selected={objectNameSelected}
+                        manage-filter-settings={filterManageSettingsApplicable}
+                        widget-filter-info={displayModalPopupFilter} filter-object-name={objectName}
+                        onload={handleChildLoaded} onwidgetstylerequired={handleWidgetstyle}
+                        is-owner-enabled={showOwner}>
+                    </c-dynamic-list-view-widgets>
+                </div>
+            </div>
+        </template>
+        </br>
+
+        <!-- Button Section with Conditional Padding -->
+        <div class="slds-grid slds-grid_vertical slds-grid_align-start" style={manageButtonStyle}>
+            <div class="slds-col">
+                <div class="slds-float_right">
+                    <span style="display: inline-block">
+                        <lightning-input type="text" variant="standard" name="search" label=""
+                            placeholder="search here..." value={searchKey} onchange={handleSearchInput} class="slds-m-right_small">
+                        </lightning-input>
+                    </span>
+
+                    <span style="display: inline-block">
+                        <lightning-button variant="brand" label="Search" title="search" onclick={handleSearch} class="slds-m-right_small">
+                        </lightning-button>
+
+                        <!-- Conditional Custom and Standard Buttons -->
+                        <template lwc:if={customButtons}>
+                            <template for:each={formatCustomButtons} for:item="button">
+                                <lightning-button variant="brand" label={button.label} title={button.label} data-original={button.original} onclick={handleCustomButton} class="slds-m-right_small" key={button.key}></lightning-button>
+                            </template>
+                        </template>
+                        <template lwc:if={standardButtonExist}>
+                            <template for:each={standardButtons} for:item="button">
+                                <lightning-button variant="brand" label={button} title={button} onclick={handleStandardButton} class="slds-m-right_small" key={button}></lightning-button>
+                            </template>
+                        </template>
+                        <lightning-button-icon variant="base" size="small" icon-name="utility:refresh" alternative-text="Refresh Datatable" onclick={handleRefresh}></lightning-button-icon>
+                        &nbsp;&nbsp;<!-- New Icon, placed after the refresh button -->
+                        <lightning-button-icon variant="base" size="small" icon-name="utility:settings"  alternative-text="Manage Settings" if:true={ManageSettingsVisible} onclick={handleOpenModal}></lightning-button-icon>
+                        &nbsp;&nbsp;
+                        <lightning-button-icon variant="border-filled" size="small" icon-name="utility:download" alternative-text="Download Excel" if:true={isVisible} onclick={exportData} class="custom-download-button"></lightning-button-icon>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Datatable Section -->
+        <div>
+            <br>
+            <!--<lightning-datatable key-field="Id" data={recordsToDisplay} columns={displayColumns}
+                onsave={handleClickSave} draft-values={draftValues} sorted-by={sortBy} sorted-direction={sortDirection}
+                onsort={doSorting} hide-checkbox-column>
+            </lightning-datatable-->
+
+            <!-- New data table..-->
+            <div>
+                <c-lwc-lookup-custom-datatable-type 
+                    key-field="Id" 
+                    data={recordsToDisplay} 
+                    columns={displayColumns}
+                    onvaluechange={handlePicklistValueChange} 
+                    onlookupchanged={lookupChanged} 
+                    draft-values={draftValues}
+                    sorted-by={sortBy} 
+                    sorted-direction={sortDirection} 
+                    onsort={doSorting} 
+                    onsave={handleClickSave}
+                    oncancel={handleCancel}
+                    enable-infinite-loading 
+                    hide-checkbox-column
+                    show-row-number-column >
+                </c-lwc-lookup-custom-datatable-type>
+            </div>
+            <br>
+        </div>
+
+        <!-- Pagination and Record Count Section -->
+        <template if:false={hidePagination}>
+            <div class="slds-grid slds-grid_vertical-align-center slds-grid_align-spread" style="padding-top: 0.5em;">
+                <div class="slds-col">
+                    <div class="slds-list_inline slds-p-bottom_xx-small">
+                        <label class="slds-text-color_weak slds-p-horizontal_x-small" for="recordsPerPage">Page Size:</label>
+                        <!--<div class="slds-select_container">
+                        <select class="slds-select" id="recordsPerPage" onchange={handleRecordsPerPage} value={pageSize}>
+                            <template for:each={pageSizeOptions} for:item="option">
+                                <option key={option} value={option}>{option}</option>
+                            </template> 
+                        </select>
+                    </div>
+                </div>
+            </div>-->
+                        <template if:true={listSizeApplicable}>
+                            <!-- Show text instead of dropdown when listSize is set -->
+                            <span class="slds-badge slds-p-horizontal_small">{pageSize}</span>
+                            <lightning-button label="Reset" onclick={resetPageSize} class="slds-m-left_small">
+                            </lightning-button>
+                        </template>
+
+                        <template if:false={listSizeApplicable}>
+                            <!-- Show dropdown when listSize is empty -->
+                            <div class="slds-select_container">
+                                <select class="slds-select" data-id="recordsPerPage" onchange={handleRecordsPerPage} value={pageSize}>
+                    <template for:each={pageSizeOptions} for:item="option">
+                        <option key={option} value={option}>{option}</option>
+                    </template> 
+                </select>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <div class="slds-align_absolute-center" style="height:5rem">
+                    <lightning-button disabled={bDisableFirst} icon-name="utility:jump_to_left" label="First"
+                        class="slds-p-horizontal_x-small" alternative-text="first page" onclick={firstPage}>
+                    </lightning-button>
+                    <lightning-button disabled={bDisableFirst} icon-name="utility:chevronleft" label="Previous"
+                        alternative-text="Previous" onclick={previousPage}></lightning-button>
+                    &nbsp;
+                    <span class="slds-badge">Showing {pageNumber} &nbsp;of&nbsp; {totalPages} &nbsp;&nbsp;Page(s)</span>
+                    &nbsp;
+                    <lightning-button disabled={bDisableLast} icon-name="utility:chevronright" label="Next"
+                        alternative-text="Next" onclick={nextPage} class="slds-p-horizontal_x-small"
+                        icon-position="right">
+                    </lightning-button>
+                    <lightning-button disabled={bDisableLast} icon-name="utility:jump_to_right" label="Last"
+                        alternative-text="last page" onclick={lastPage} icon-position="right"></lightning-button>
+                </div>
+                <div class="slds-clearfix">
+                    <div class="slds-float_right">
+                        <span class="slds-badge"> Total Records: {totalRecords}</span>
+                    </div>
+                </div>
+            </div>
+        </template>
+    </lightning-card>
+</template>

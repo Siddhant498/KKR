@@ -1,0 +1,76 @@
+<!--
+  @description       : 
+  @author            : Hymavathi Pogili
+  @last modified on  : 04-23-2024
+  @last modified by  : Hymavathi Pogili
+-->
+<template>
+    <!--<lightning-card  variant="Narrow"  title="Multi Custom Lookup" icon-name="standard:account"> -->
+        <div class="slds-form-element">
+            <div class="slds-form-element__control">
+                <div class="slds-combobox_container">
+                    <div class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                            <template if:true={contactFlag}>
+                                <lightning-input class="FlagClass" style="font-size:16px !important" type="search" variant="standard" data-id="inputAdditionalWatches"
+                                label={label} placeholder={placeHolder} onchange={handleChange} value={additionalWatchers} disabled={isDisabled} field-level-help="Add individuals that should get updates on the status of the ticket"></lightning-input>
+                            </template>
+                            <template if:true={watcherFlag}>
+                                <lightning-input class="FlagClass" style="font-size:16px !important" type="search" variant="standard" data-id="inputDistributionList"
+                                label={label} placeholder={placeHolder} onchange={changeHandler} value={distributionList} disabled={isDisabled} field-level-help="Add distribution list that should get updates on the status of the ticket"></lightning-input>
+                            </template>
+                        </div>
+                        <template lwc:if={showPillContainer}>
+                            <lightning-pill-container items={selectedRecords} class="pillerClass" style="font-size:16px !important" onitemremove={handleItemRemove}>
+                            </lightning-pill-container>
+                        </template>
+                        <template if:true={hasRecords}>
+                            <div id="listbox-id-2" class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" role="listbox" tabindex="0" aria-busy="false">
+                                <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <template for:each={lstOfRecords} for:item="output">
+                                    <li key={output.Id} role="presentation" class="slds-listbox__item" onclick={clickHandler} >
+                                        <div id="option16" class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta" role="option">
+                                            <span class="slds-media__figure slds-listbox__option-icon">
+                                                <span class="slds-icon_container slds-icon-standard-account">
+                                                    <lightning-icon icon-name={iconName} size="small" alternative-text={output.Name}></lightning-icon>
+                                                </span>
+                                            </span>
+                                            <span class="slds-media__body">
+                                                <span class="slds-listbox__option-text slds-listbox__option-text_entity" data-recid = {output.Id}>{output.Name}{lessThanSymbol}{output.Email}{graterThanSymbo}</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                                </ul>
+                            </div>
+                        </template>
+                         <template lwc:if={showGroupPillContainer}>
+                            <lightning-pill-container items={selectedWatcherRecords} class="pillerClass" style="font-size:16px !important" onitemremove={handleGroupItemRemove}>
+                            </lightning-pill-container>
+                        </template>
+                        <template lwc:if={hasWatcherRecords}>
+                            <div id="listbox-id-3" class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" role="listbox" tabindex="0" aria-busy="false">
+                                <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <template for:each={lstOfWatchers} for:item="record">
+                                    <li role="presentation" class="slds-listbox__item" onclick={clickWatcherHandler} key={record.Id}>
+                                        <div id="option17" class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta" role="option">
+                                            <span class="slds-media__figure slds-listbox__option-icon">
+                                                <span class="slds-icon_container slds-icon-standard-account">
+                                                    <lightning-icon icon-name={iconName} size="small" alternative-text={record.Name}></lightning-icon>
+                                                </span>
+                                            </span>
+                                            <span class="slds-media__body">
+                                                <span class="slds-listbox__option-text slds-listbox__option-text_entity" data-recordid = {record.Id}>{record.Name}{lessThanSymbol}{record.Email__c}{graterThanSymbo}</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                                </ul>
+                            </div>
+                        </template>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!--</lightning-card> -->
+</template>

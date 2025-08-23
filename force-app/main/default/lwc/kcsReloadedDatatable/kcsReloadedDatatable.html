@@ -1,0 +1,58 @@
+<template>
+    <lightning-card title={title} icon-name="standard:opportunity">
+        <template lwc:if={isRegularDataTable}>
+        <lightning-layout multiple-rows >
+
+            <lightning-layout-item size="3" flexibility="auto" padding="horizontal-small" class="slds-text-align_left">
+            </lightning-layout-item>
+
+            <lightning-layout-item size="9" flexibility="auto" padding="horizontal-small" class="slds-text-align_right">                       
+                <div class="container">
+                    Note: To access full pipeline record you can click Edit action.
+                <lightning-button-icon class="slds-m-left_x-small" variant="brand" icon-name="utility:refresh" onclick={initializer} alternative-text="Refresh" title="Refresh"></lightning-button-icon>
+                <!-- Your Lightning Datatable goes here -->
+                </div>
+            </lightning-layout-item>
+        </lightning-layout>
+    </template>
+        <div class="slds-var-p-around_small">
+            <!--lightning-record-edit-form object-api-name="Opportunity">
+                <span class="slds-form-element__label slds-text-title_bold">Select Account</span>
+                <lightning-input-field field-name="AccountId" variant="label-hidden" onchange={handleChange}>
+                </lightning-input-field>
+            </lightning-record-edit-form-->
+            <!--div>
+                <span
+                    class="slds-form-element__label slds-text-title_bold slds-var-p-top_small slds-var-p-bottom_small">Related
+                    Opportunities</span>
+            </div-->
+            <template lwc:if={showTable}>
+                <div style="max-height: 530px; overflow-y: auto;" onitemregister={handleRegisterItem}>
+
+                    <c-kcs-custom-data-table class="slds-max-medium-table_stacked" 
+                        onvaluechange={handleValueChange}
+                        oncellchange={handleCellChange} 
+                        data={records} 
+                        columns={columns} 
+                        show-row-number-column="false"
+                        key-field="Id"
+                        draft-values={draftValues} 
+                        onsave={handleSave}
+                        onrowaction={handleRowAction} 
+                        onrowselection={handleRowSelection}
+                        selected-rows={selectedRows}
+                        hide-checkbox-column={IsHideCheckBox}
+                        data-record="Id" 
+                        onedit={handleEdit}
+                        oncancel={handleCancel}
+                        sorted-by="Name">
+                    </c-kcs-custom-data-table>
+                
+                </div>
+            </template>
+        </div>
+        <div class="showSpinner" if:true={showSpinner}>
+            <lightning-spinner alternative-text="Loading" variant="brand"></lightning-spinner>
+        </div>
+    </lightning-card>
+</template>

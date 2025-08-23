@@ -1,0 +1,64 @@
+/**
+ * Created by duytran on 5/9/22.
+ */
+.attr-mng-container {
+    background-color: white;
+    border-radius: 0.25rem;
+}
+.attr-tree {
+    background-color: var(--lwc-brandBackgroundPrimary, rgb(238, 244, 255));
+    border-radius: 0.25rem 0 0 0.25rem;
+}
+.attr-content {
+    border-radius: 0 0.25rem 0.25rem 0;
+}
+
+.select-all-button {
+    cursor: pointer;
+    color: var(--lwc-brandAccessible, rgb(1, 118, 211));
+}
+.select-all-button:hover {
+    color: var(--lwc-brandAccessibleActive, rgb(1, 68, 134));
+}
+
+div[data-disabled="false"] > .attr-item-selection label {
+    font-weight: bold;
+    cursor: pointer;
+}
+div[data-disabled="false"] > .attr-item-selection > div {
+    cursor: pointer;
+}
+div[data-disabled="false"] > .attr-item-selection:hover {
+    background-color: rgb(243, 242, 242);
+}
+.attr-item-description {
+    color: #818181;
+}
+div[data-disabled="true"] > .attr-item-selection label, div[data-disabled="true"] > .attr-item-description {
+    font-style: italic;
+}
+
+.preview-container {
+    min-width: 50%;
+    z-index: 90;
+    left: unset;
+    transform: translateY(2rem);
+    float: unset;
+    background-color: var(--lwc-brandLight,rgb(238, 244, 255));
+}
+/* START : KS1-4343 Changes */
+.record-container {
+    display: flex;
+    align-items: center;
+}
+.bold-label {
+    font-weight: bold;
+}
+.modal-footer {
+    text-align: right; /* Align content to the right */
+}
+
+.save-button {
+    margin-top: 10px; /* Adjust margin as needed */
+}
+/* END : KS1-4343 Changes */

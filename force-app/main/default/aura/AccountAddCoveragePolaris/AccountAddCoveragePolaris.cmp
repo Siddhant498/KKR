@@ -1,0 +1,7 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId">
+    <aura:attribute name="smartAdderName" type="String" default="AccountAddCoveragePolaris"/>
+    <aura:attribute name="defaultValues" type="String" default="{!'companyId='+v.recordId}"/>
+    
+    <aura:handler event="force:closeQuickAction" action="{!c.handleQuickActionClose}"/>
+    <CT_UI:SmartAdder smartAdderName="{! v.smartAdderName }" recordId="{! v.recordId }" defaultValues="{! v.defaultValues }" displaySaveAndNew="true"/>
+</aura:component>

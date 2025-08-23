@@ -1,0 +1,204 @@
+<template>
+    <lightning-card>
+        <div class="slds-scrollable_y" style="max-height:85vh;" tabindex="0">
+            <lightning-record-edit-form object-api-name="KCS_Activity__c" record-id={recordId} data-id="form"
+                density="comfy">
+                <div class={className1}>
+                    <div class={className}>
+                        <p class="slds-text-title_bold headerLine slds-var-p-top_medium slds-border_bottom">
+                            Highlights
+                        </p>
+
+                        <div class="slds-box slds-box_x-small subjectBox slds-p-top_small">
+                            <lightning-card title="Subject">
+                                <lightning-input-field field-name="KCS_Subject_Line_Prefix__c" value={subjectValue}
+                                    disabled="true" required>
+                                </lightning-input-field>
+                                <lightning-input-field field-name="KCS_Append_to_Subject__c">
+                                </lightning-input-field>
+                            </lightning-card>
+                        </div>
+
+                        <div class="slds-p-left_medium slds-p-right_large">
+                            <lightning-record-picker
+                                label="Host"
+                                placeholder="Search People"
+                                object-api-name="User"
+                                value={userName}
+                                required>
+                            </lightning-record-picker>
+
+                        </div>
+
+                        <!-- <lightning-input-field class="highlightInput" field-name="KCS_Originator__c" value={userName}
+                            data-id="originator" required>
+                        </lightning-input-field> -->
+
+                        <div class="slds-p-right_large">
+                            <lightning-input-field class="highlightInput" field-name="KCS_ActivityDate__c"
+                                onchange={handleDateChange} required>
+                            </lightning-input-field>
+
+                            <lightning-input-field class="highlightInput" field-name="KCS_End_Date_Time__c">
+                            </lightning-input-field>
+                        </div>
+                        
+                        <div class="slds-p-right_xx-small">
+
+                            <lightning-input-field class="highlightInput" field-name="KCS_Country__c" required>
+                            </lightning-input-field>
+
+                            <lightning-input-field class="highlightInput" field-name="KCS_Location__c">
+                            </lightning-input-field>
+
+                            <lightning-input-field class="highlightInput" field-name="KCS_Meeting_Type__c"
+                                onchange={handleActMeetingType} required>
+                            </lightning-input-field>
+
+                            <lightning-input-field class="highlightInput" field-name="KCS_Meeting_Format__c" required>
+                            </lightning-input-field>
+
+                            <template if:true={outlookFlag}>
+                                <div class="slds-p-right_xx-small">
+                                    <lightning-input-field field-name="KCS_Notes__c">
+                                    </lightning-input-field>
+                                    <lightning-input-field field-name="KCS_Meeting_Details__c">
+                                    </lightning-input-field>
+                                </div>
+                            </template>
+                        </div>
+
+                    </div>
+
+                    <div class={className}>
+                        <p class="slds-text-title_bold headerLine slds-var-p-top_medium slds-border_bottom">
+                            Attendees
+                        </p>
+
+                        <div class="slds-p-right_x-small">
+                            <c-kcs-acc-search-multi-select act-record-id={recordId} parent-record-id={accountId}
+                                object-name='Account' label='Related Companies' placeholder='Search for Related Companies'
+                                data-custom-id="account" onaccselected={handleAccRecords}
+                                onchangeidentified={changesIdentified}>
+                            </c-kcs-acc-search-multi-select>
+
+                            <c-kcs-int-att-search-multi-select act-record-id={recordId} object-name='Contact'
+                                parent-record-id={contactId} label='Internal Attendees'
+                                placeholder='Search the Name of Internal Attendees' onintselected={handleIntRecords}
+                                onsendid={handleId} onchangeidentified={changesIdentified}>
+                            </c-kcs-int-att-search-multi-select>
+
+                            <template if:true={showSpinner}>
+                                <lightning-spinner alternative-text="Publishing" size="large"></lightning-spinner>
+                            </template>
+
+                            <c-kcs-ext-att-search-multi-select act-record-id={recordId} object-name='Contact'
+                                label='External Attendees' selected-acc-ids={selectedAccountIds}
+                                placeholder='Search the Name of External Attendees' onextselected={handleExtRecords}
+                                onchangeidentified={changesIdentified} is-required={externalAttendeesRequired}>
+                            </c-kcs-ext-att-search-multi-select>
+
+                            <template if:true={isDataLoaded}>
+                                <c-kcs-product-search-multi-select act-record-id={recordId}
+                                    object-name='KCS_Fund_Product__c' label='Related Products'
+                                    placeholder='Search for Related Products' onpdtselected={handlePdtRecords}
+                                    onchangeidentified={changesIdentified} oninitialproductrequired={handleInitialProduct}>
+                                </c-kcs-product-search-multi-select>
+                            </template>
+
+                            <div class="slds-m-around_small">
+                                <template if:true={isProjectLotus}>
+                                    <lightning-input-field field-name="KCS_Severity__c" required onchange={handleSeverity}>
+                                    </lightning-input-field>
+                                    <label class="custom-checkbox-label" style="display: flex; align-items: center;">
+                                        <lightning-input-field class="custom-checkbox-input"
+                                            field-name="KCS_2024_commitment_s_likely_to_be__c" variant="label-hidden"
+                                            onchange={changesIdentified}></lightning-input-field>
+                                        <div class="slds-form-element__label" style="margin-left: 10px;">
+                                            2024 commitment(s) likely to be delayed (please tag all relevant pipelines
+                                            affected above)
+                                        </div>
+                                    </label>
+                                </template>
+                            </div>
+
+                            <c-kcs-opp-search-multi-select act-record-id={recordId} object-name='Opportunity' from-opp=true
+                                parent-record-id={oppId} label='Related Pipelines' selected-account-ids={selectedAccountIds}
+                                selected-acc-ids={selectedAccIds} selected-prdt-ids={selectedPrdtIds}
+                                com-removed={comRemoved} prdt-removed={prdtRemoved}
+                                placeholder='Search for Related Pipelines' onselected={handleRecords} onsendid={handleId}
+                                onchangeidentified={changesIdentified}>
+                            </c-kcs-opp-search-multi-select>
+
+                        </div>
+
+                        <div class="slds-m-around_small slds-p-left_xx-small">
+                            <label class="custom-checkbox-label" style="display: flex; align-items: center;">
+                                <lightning-input-field class="custom-checkbox-input"
+                                    field-name="KCS_Solutions_Related__c" variant="label-hidden">
+                                </lightning-input-field>
+                                <div class="slds-form-element__label" style="margin-left: 10px;">
+                                    Solutions Enabled
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="slds-m-around_small slds-p-left_xx-small">
+                            <label class="custom-checkbox-label" style="display: flex; align-items: center;">
+                                <lightning-input-field class="custom-checkbox-input"
+                                    field-name="KCS_Servicing_Related__c" variant="label-hidden">
+                                </lightning-input-field>
+                                <div class="slds-form-element__label" style="margin-left: 10px;">
+                                    Servicing Related
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <template if:false={outlookFlag}>
+                    <div class="slds-p-right_xx-small">
+                        <lightning-input-field class="highlightInput" field-name="KCS_Notes__c">
+                        </lightning-input-field>
+
+                        <lightning-input-field class="highlightInput" field-name="KCS_Meeting_Details__c">
+                        </lightning-input-field>
+                    </div>
+                </template>
+            </lightning-record-edit-form>
+        </div>
+
+        <div slot="footer">
+            <lightning-button class="slds-m-right_medium" label="Close" onclick={handleClose}></lightning-button>
+            <lightning-button class="slds-m-right_medium" variant="brand" label="Delete" name="Delete_interation"
+                onclick={handledelete}> </lightning-button>
+            <lightning-button variant="brand" label="Save Interaction" name="Save_As_Draft" onclick={handleSubmit}>
+            </lightning-button>
+        </div>
+    </lightning-card>
+
+    <template if:true={showConfirmModal}>
+        <section role="dialog" tabindex="0" class="slds-modal slds-fade-in-open slds-modal_small"
+            style="margin:0 auto; height:100%">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Are you sure you want to close?</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p>Any unsaved meeting notes will be lost. What would you like to do?</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_brand footerBtn" onclick={handleSaveAndClose}>
+                        Save Interaction
+                    </button>
+                    <button class="slds-button slds-button_neutral footerBtn" onclick={handleGoBack}>
+                        Go Back
+                    </button>
+                    <button class="slds-button slds-button_neutral footerBtn" onclick={handleCloseWithoutSaving}>
+                        Close Without Saving
+                    </button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

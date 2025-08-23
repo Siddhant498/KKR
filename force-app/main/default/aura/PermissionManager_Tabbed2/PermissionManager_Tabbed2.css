@@ -1,0 +1,15 @@
+.THIS .table-mode-btn {
+    margin-bottom:0.3rem;
+}
+
+.THIS .slds-spinner_container {
+    top:-2rem;
+}
+
+.THIS .processing-table .slds-spinner_container {
+    top:0!important;
+}
+
+.THIS {
+    background-color:white;
+}

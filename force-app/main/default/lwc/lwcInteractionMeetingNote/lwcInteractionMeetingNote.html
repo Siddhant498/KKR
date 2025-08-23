@@ -1,0 +1,122 @@
+<template>
+    <lightning-accordion
+        allow-multiple-sections-open
+        active-section-name={activeSections}
+    >
+        <lightning-accordion-section name="A" label="Information" class="accordianstyle">
+            <div class="slds-form" role="list">
+                <div class="slds-form__row">
+                </div>
+            </div>
+            <div class="slds-form" role="list">
+                <div class="slds-form__row">
+                    <div class="slds-form__item" role="listitem">
+                      <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_stacked slds-hint-parent">
+                        <template if:true={emailFound}>
+                          <span class="slds-form-element__label"><b>Original Email Body</b></span>
+                        </template>
+                        <template if:false={emailFound}>
+                          <span class="slds-form-element__label"><b>Note</b></span>
+                        </template>
+                          <div class="slds-form-element__control">
+                            <div class="slds-form-element__static">
+                              <lightning-formatted-rich-text
+                                  value={note}>
+                              </lightning-formatted-rich-text>
+                            </div>
+                          </div>
+                      </div>
+                    </div>
+                    <div class="slds-form__item" role="listitem">
+                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_stacked slds-hint-parent">
+                          <span class="slds-form-element__label">Interaction</span>
+                          <div class="slds-form-element__control">
+                            <div class="slds-form-element__static">
+                                <a href={interaction} type="text" target="_blank" rel="noopener noreferrer">{interactionName}</a>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </lightning-accordion-section>
+        <lightning-accordion-section name="B" label="System Information" class="accordianstyle">
+            <div class="slds-form" role="list">
+                <div class="slds-form__row">
+                    <div class="slds-form__item" role="listitem">
+                      <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_stacked slds-hint-parent">
+                        <span class="slds-form-element__label">Created By</span>
+                        <div class="slds-form-element__control">
+                          <div class="slds-form-element__static">
+                            <lightning-formatted-text value={createdBy}></lightning-formatted-text>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="slds-form__item" role="listitem">
+                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_stacked slds-hint-parent">
+                          <span class="slds-form-element__label">Last Modified By</span>
+                          <div class="slds-form-element__control">
+                            <div class="slds-form-element__static">
+                                <lightning-formatted-text value={lastModifiedBy}></lightning-formatted-text>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="slds-form" role="list">
+              <div class="slds-form__row">
+                  <div class="slds-form__item" role="listitem">
+                    <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_stacked slds-hint-parent">
+                      <span class="slds-form-element__label">Author Name</span>
+                      <div class="slds-form-element__control">
+                        <div class="slds-form-element__static">
+                          <lightning-formatted-text value={authorName}></lightning-formatted-text>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="slds-form__item" role="listitem">
+                      <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_stacked slds-hint-parent">
+                        <span class="slds-form-element__label">Author Email</span>
+                        <div class="slds-form-element__control">
+                          <div class="slds-form-element__static">
+                              <lightning-formatted-text value={authorEmail}></lightning-formatted-text>
+                          </div>
+                        </div>
+                      </div>
+                  </div>
+              </div>
+            </div> -->
+            <div class="slds-form" role="list">
+                <div class="slds-form__row">
+                    <div class="slds-form__item" role="listitem">
+                      <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_stacked slds-hint-parent">
+                        <span class="slds-form-element__label">Created Date</span>
+                        <div class="slds-form-element__control">
+                          <div class="slds-form-element__static">
+                            <lightning-formatted-date-time value={createdDate} year="numeric" month="numeric" day="numeric" hour="2-digit"
+                            minute="2-digit" time-zone-name="short">
+                            </lightning-formatted-date-time>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="slds-form__item" role="listitem">
+                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_stacked slds-hint-parent">
+                          <span class="slds-form-element__label">Last Modified Date</span>
+                          <div class="slds-form-element__control">
+                            <div class="slds-form-element__static">
+                                <lightning-formatted-date-time value={createdDate} year="numeric" month="numeric" day="numeric" hour="2-digit"
+                                minute="2-digit" time-zone-name="short">
+                                </lightning-formatted-date-time>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </lightning-accordion-section>
+    </lightning-accordion>
+</template>

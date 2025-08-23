@@ -1,0 +1,146 @@
+<template>
+    <template if:false={filterApplied}>
+        <div style='background-color:white; position: relative;'>
+            <div class="card_header">
+                ACTIVITIES
+                <template if:false={isMobile}>
+                    <!--<div class='New_Activity_Button'>
+                        <lightning-button label="New Activity"></lightning-button>
+                    </div> -->
+                </template>            
+                <br />
+                <a onclick={navigateToRecordPage} class='actName'>
+                    {activityRecName}
+                </a>
+    
+            </div>
+            <template if:true={isMobile}>                
+                <div class="tab">
+                    <br/>
+                    <lightning-layout>
+                        <lightning-layout-item size="5">
+                            <div style="float: right" >
+                                <lightning-icon icon-name="action:new" size="medium" alternative-text="New Activity" title="New Activity" onclick={newActivityMobile}></lightning-icon>
+                                <br/>
+                                &nbsp;&nbsp;New
+                            </div>                        
+                        </lightning-layout-item>
+                        <lightning-layout-item size="2" ></lightning-layout-item>
+                        <lightning-layout-item size="5">
+                            <div style="float: left;" >
+                                <lightning-icon icon-name="action:filter" size="medium" alternative-text="Filter" title="Filter Activities" onclick={addFilterMobile}></lightning-icon>
+                                <br/>
+                                &nbsp;&nbsp;Filter
+                            </div>                        
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    <br/>
+                    <lightning-layout>
+                        <lightning-layout-item size="6">
+                            <button class={upTabLinkClassMob} onclick={upcomingTabHandler}>Upcoming</button>
+                        </lightning-layout-item>
+                        <lightning-layout-item size="6">
+                            <button class={pastTabLinkClassMob} onclick={pastTabHandler}>&nbsp;&nbsp;&nbsp; Past &nbsp;&nbsp;&nbsp;</button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </template>
+            <template if:false={isMobile}>
+                <div class="c-container">
+                    <lightning-layout>
+                        <!-- <lightning-layout-item size="2" padding="around-small">
+                            <div>
+                                <lightning-input class="desktopInput" aria-autocomplete="list" role="textbox" onclick={openDropdownGroups} onkeydown={preventKeyBoardManuever}
+                                autocomplete="off" placeholder="Search..." label="Groups(s)" value={groupsDefVal}  >
+                                </lightning-input>              
+                                <template if:true={showDropdownGroups} >
+                                    <c-multiple-checkbox-pick-list options ={groupPickListOptions} onclosecheckbox={openDropdownGroups} onapplyfilter={applyGroups} value={groupsOptions} ></c-multiple-checkbox-pick-list>
+                                </template>
+                            </div>
+                        </lightning-layout-item>
+                        -->
+                        <!--
+                        <lightning-layout-item size="2" padding="around-small">
+                            <div>
+                                <lightning-input class="desktopInput" aria-autocomplete="list" role="textbox" onclick={openDropdownActivityType}
+                                autocomplete="off" placeholder="Search..." label="Activity Type" value={activityTypeDefVal} onkeydown={preventKeyBoardManuever}>
+                                </lightning-input>              
+                                <template if:true={showDropdownActivityType} >
+                                    <c-multiple-checkbox-pick-list options ={activityTypePickListOptions} onclosecheckbox={openDropdownActivityType} onapplyfilter={applyActivityType} value={activityTypeOptions} ></c-multiple-checkbox-pick-list>
+                                </template>
+                            </div>
+                        </lightning-layout-item>
+                        -->
+                        <!--
+                       <template if:true={isPwsProfile}>
+                               <lightning-layout-item size="2" padding="around-small">
+                                   <div>
+                                       <lightning-input class="desktopInput" aria-autocomplete="list" role="textbox" onclick={openDropdownPwsSubtype}
+                                       autocomplete="off" placeholder="Search..." label="PWS Subtype" value={pwsSubtypeDefVal} onkeydown={preventKeyBoardManuever}>
+                                       </lightning-input>
+                                       <template if:true={showDropdownPwsSubtype} >
+                                           <c-multiple-checkbox-pick-list options ={pwsSubtypePickListOptions} onclosecheckbox={openDropdownPwsSubtype} onapplyfilter={applyPwsSubtype} value={pwsSubtypeOptions} ></c-multiple-checkbox-pick-list>
+                                       </template>
+                                   </div>
+                               </lightning-layout-item>
+
+                           </template>
+                            -->
+                            <lightning-layout-item size="2" padding="around-small">
+                                <div>
+                                    <lightning-input class="desktopInput" aria-autocomplete="list" role="textbox" onclick={openDropdownDateRange}
+                                    autocomplete="off" placeholder="Search..." label="Date Range" value={dateDefVal} data-name='dateValue' name='dateValue' onkeydown={preventKeyBoardManuever}>
+                                    </lightning-input>
+                                    <template if:true={showDropdownDateRange} >
+                                        <c-multiple-checkbox-pick-list field-name='' is-upcoming-activities={isUpcoming} onclosecheckbox={openDropdownDateRange} onapplyfilter={applyDates} value={dateOption} onstartdate={applyStartDate} onenddate={applyEndDate} showdatebox start-date={startDate} end-date={endDate}></c-multiple-checkbox-pick-list>
+                                    </template>
+                                </div>
+                            </lightning-layout-item>
+                        <!--
+                        <lightning-layout-item size="2" padding="around-small">
+                                <div class="followupNotes" >
+                                    <p>
+                                        <lightning-input type="checkbox" label="Follow Up Notes" onchange ={onClickFollowUpNotes} data-my-id="followUpNotes" ></lightning-input>
+                                    </p>
+                                </div>
+                            </lightning-layout-item>
+                            -->
+                            <lightning-layout-item padding="around-small" >
+                                <div class="followupNotes" >
+                                    <p class="field-title" title="Reset Filter"></p>
+                                    <p>
+                                        <a onclick={resetFilters} >Reset Filter</a>
+                                    </p>
+                                </div>
+                            </lightning-layout-item>
+                        </lightning-layout>
+
+                    </div>
+                    <div class="tab">
+                        <button class={upTabLinkClass} onclick={upcomingTabHandler}>Upcoming</button>
+                        <button class={pastTabLinkClass} onclick={pastTabHandler}>&nbsp;&nbsp;&nbsp; Past &nbsp;&nbsp;&nbsp;</button>
+                    </div>
+                </template>
+
+                <!--<div class="slds-p-around_medium">
+                    <lightning-layout>
+                        <lightning-layout-item size="11">
+                            <input type="text" placeholder='Search within Activities (ex: "Fundraising")' class="activitySearch" id='searchString' name="search" data-id="overview">
+                        </lightning-layout-item>
+                        <lightning-layout-item size="1">
+                            <lightning-button label="Search" onclick={handleSearch}></lightning-button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>-->
+            <!--<hr class="hrTextSearchClass" > -->
+            <div>
+                <template if:true={isUpcoming} >
+                    <c-activity-timeline-activities objectname={objectApiName} record-id={recordId} show-buttons="false" upcomingpast-limit={upcomingActivitiesCount} upcoming="true" load-more-count={loadMoreCount} order={upcomingActivitiesOrder} field-set={recordConfigurationPage} oncustomevent={handleCount} upcoming-limit-view-all={upcomingActivitiesCount} past-limit-view-all={pastActivitiesCount}  upcoming-order-view-all={upcomingActivitiesOrder} past-order-view-all={pastActivitiesOrder} show-header={showHeader} called-from-view-all={calledFromViewAll} callhandlerefreshfromparent = {loadActivities}></c-activity-timeline-activities>
+                </template>
+                <template if:false={isUpcoming}>
+                    <c-activity-timeline-activities objectname={objectApiName} record-id={recordId} show-buttons="false" upcomingpast-limit={pastActivitiesCount} upcoming="false" load-more-count={loadMoreCount} order={pastActivitiesOrder} field-set={recordConfigurationPage} oncustomevent={handleCount} upcoming-limit-view-all={upcomingActivitiesCount} past-limit-view-all={pastActivitiesCount}  upcoming-order-view-all={upcomingActivitiesOrder} past-order-view-all={pastActivitiesOrder} show-header={showHeader} called-from-view-all={calledFromViewAll} callhandlerefreshfromparent = {loadActivities}  ></c-activity-timeline-activities>
+                </template>
+            </div>
+        </div>
+    </template>    
+</template>

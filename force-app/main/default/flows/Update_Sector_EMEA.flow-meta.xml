@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>49.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <processMetadataValues>
+            <name>index</name>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </processMetadataValues>
+        <name>myDecision</name>
+        <label>myDecision</label>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>myDecision4</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>default</defaultConnectorLabel>
+        <rules>
+            <name>myRule_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_myRule_1</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_1_A1</targetReference>
+            </connector>
+            <label>Update Dead - False (Asia Infra)</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <processMetadataValues>
+            <name>index</name>
+            <value>
+                <numberValue>1.0</numberValue>
+            </value>
+        </processMetadataValues>
+        <name>myDecision4</name>
+        <label>myDecision4</label>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>default</defaultConnectorLabel>
+        <rules>
+            <name>myRule_5</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_myRule_5</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_5_A1</targetReference>
+            </connector>
+            <label>Update Dead - False (Energy)</label>
+        </rules>
+    </decisions>
+    <description>ALWAYS ACTIVE</description>
+    <formulas>
+        <processMetadataValues>
+            <name>originalFormula</name>
+            <value>
+                <stringValue>CASE([CT_PE__Project__c].Phase_Infra__c,
+&quot;Monitoring&quot;, &quot;Monitor - On Hold&quot;,
+&quot;Early&quot;, &quot;Tracked&quot;,
+&quot;Active&quot;, &quot;Active Evaluation&quot;,
+&quot;Phase 1&quot;, &quot;Active Evaluation&quot;,
+&quot;Phase 2a&quot;, &quot;High Priority&quot;,
+&quot;Phase 2&quot;, &quot;Priority&quot;,
+&quot;Phase 2b&quot;, &quot;High Priority&quot;,
+&quot;Signed&quot;, &quot;Completed&quot;,
+&quot;Portfolio&quot;, &quot;Portfolio&quot;,
+&quot;Ex-Portfolio&quot;, &quot;Ex-Portfolio&quot;,
+&quot;&quot;
+)</stringValue>
+            </value>
+        </processMetadataValues>
+        <name>formula_2_myRule_1_A1_0540935085</name>
+        <dataType>String</dataType>
+        <expression>CASE({!myVariable_current.Phase_Infra__c},
+&quot;Monitoring&quot;, &quot;Monitor - On Hold&quot;,
+&quot;Early&quot;, &quot;Tracked&quot;,
+&quot;Active&quot;, &quot;Active Evaluation&quot;,
+&quot;Phase 1&quot;, &quot;Active Evaluation&quot;,
+&quot;Phase 2a&quot;, &quot;High Priority&quot;,
+&quot;Phase 2&quot;, &quot;Priority&quot;,
+&quot;Phase 2b&quot;, &quot;High Priority&quot;,
+&quot;Signed&quot;, &quot;Completed&quot;,
+&quot;Portfolio&quot;, &quot;Portfolio&quot;,
+&quot;Ex-Portfolio&quot;, &quot;Ex-Portfolio&quot;,
+&quot;&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <processMetadataValues>
+            <name>originalFormula</name>
+            <value>
+                <stringValue>CASE([CT_PE__Project__c].Phase_Infra__c,
+&quot;Monitoring&quot;, &quot;Monitor - On Hold&quot;,
+&quot;Early&quot;, &quot;Tracked&quot;,
+&quot;Active&quot;, &quot;Active Evaluation&quot;,
+&quot;Phase 1&quot;, &quot;Active Evaluation&quot;,
+&quot;Phase 2a&quot;, &quot;High Priority&quot;,
+&quot;Phase 2&quot;, &quot;Priority&quot;,
+&quot;Phase 2b&quot;, &quot;High Priority&quot;,
+&quot;Signed&quot;, &quot;Completed&quot;,
+&quot;Portfolio&quot;, &quot;Portfolio&quot;,
+&quot;Ex-Portfolio&quot;, &quot;Ex-Portfolio&quot;,
+&quot;&quot;
+)</stringValue>
+            </value>
+        </processMetadataValues>
+        <name>formula_3_myRule_1_A1_7667026490</name>
+        <dataType>String</dataType>
+        <expression>CASE({!myVariable_current.Phase_Infra__c},
+&quot;Monitoring&quot;, &quot;Monitor - On Hold&quot;,
+&quot;Early&quot;, &quot;Tracked&quot;,
+&quot;Active&quot;, &quot;Active Evaluation&quot;,
+&quot;Phase 1&quot;, &quot;Active Evaluation&quot;,
+&quot;Phase 2a&quot;, &quot;High Priority&quot;,
+&quot;Phase 2&quot;, &quot;Priority&quot;,
+&quot;Phase 2b&quot;, &quot;High Priority&quot;,
+&quot;Signed&quot;, &quot;Completed&quot;,
+&quot;Portfolio&quot;, &quot;Portfolio&quot;,
+&quot;Ex-Portfolio&quot;, &quot;Ex-Portfolio&quot;,
+&quot;&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <processMetadataValues>
+            <name>originalFormula</name>
+            <value>
+                <stringValue>CASE([CT_PE__Project__c].DLA__c,
+&quot;Screened&quot;, &quot;Tracked&quot;,
+&quot;Full Analysis&quot;, &quot;Active Evaluation&quot;,
+&quot;IC / Bid&quot;, &quot;High Priority&quot;,
+&quot;Bid&quot;, &quot;High Priority&quot;,
+&quot;IC&quot;, &quot;Priority&quot;,
+&quot;Transacted&quot;, &quot;Completed&quot;,
+&quot;Portfolio&quot;, &quot;Portfolio&quot;,
+&quot;Ex-Portfolio&quot;, &quot;Ex-Portfolio&quot;,
+&quot;&quot;
+)</stringValue>
+            </value>
+        </processMetadataValues>
+        <name>formula_6_myRule_5_A1_2687725866</name>
+        <dataType>String</dataType>
+        <expression>CASE({!myVariable_current.DLA__c},
+&quot;Screened&quot;, &quot;Tracked&quot;,
+&quot;Full Analysis&quot;, &quot;Active Evaluation&quot;,
+&quot;IC / Bid&quot;, &quot;High Priority&quot;,
+&quot;Bid&quot;, &quot;High Priority&quot;,
+&quot;IC&quot;, &quot;Priority&quot;,
+&quot;Transacted&quot;, &quot;Completed&quot;,
+&quot;Portfolio&quot;, &quot;Portfolio&quot;,
+&quot;Ex-Portfolio&quot;, &quot;Ex-Portfolio&quot;,
+&quot;&quot;
+)</expression>
+    </formulas>
+    <formulas>
+        <processMetadataValues>
+            <name>originalFormula</name>
+            <value>
+                <stringValue>AND(
+[CT_PE__Project__c].Dead_Infra__c=FALSE, 
+ISCHANGED([CT_PE__Project__c].Dead_Infra__c ) ,
+[CT_PE__Project__c].RecordType.Name = &quot;Infrastructure&quot;
+
+) </stringValue>
+            </value>
+        </processMetadataValues>
+        <name>formula_myRule_1</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+{!myVariable_current.Dead_Infra__c}=FALSE, 
+ISCHANGED({!myVariable_current.Dead_Infra__c} ) ,
+{!myVariable_current.RecordType.Name} = &quot;Infrastructure&quot;
+
+)</expression>
+    </formulas>
+    <formulas>
+        <processMetadataValues>
+            <name>originalFormula</name>
+            <value>
+                <stringValue>AND(
+[CT_PE__Project__c].Dead_Infra__c=FALSE, 
+ISCHANGED([CT_PE__Project__c].Dead_Infra__c ) ,
+[CT_PE__Project__c].RecordType.Name = &quot;Energy&quot;
+
+) </stringValue>
+            </value>
+        </processMetadataValues>
+        <name>formula_myRule_5</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+{!myVariable_current.Dead_Infra__c}=FALSE, 
+ISCHANGED({!myVariable_current.Dead_Infra__c} ) ,
+{!myVariable_current.RecordType.Name} = &quot;Energy&quot;
+
+)</expression>
+    </formulas>
+    <interviewLabel>Update_Sector_EMEA-6_InterviewLabel</interviewLabel>
+    <label>Update Sector - EMEA &amp; Asia Infra</label>
+    <processMetadataValues>
+        <name>ObjectType</name>
+        <value>
+            <stringValue>CT_PE__Project__c</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>ObjectVariable</name>
+        <value>
+            <elementReference>myVariable_current</elementReference>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OldObjectVariable</name>
+        <value>
+            <elementReference>myVariable_old</elementReference>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>TriggerType</name>
+        <value>
+            <stringValue>onAllChanges</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Workflow</processType>
+    <recordUpdates>
+        <processMetadataValues>
+            <name>evaluationType</name>
+            <value>
+                <stringValue>always</stringValue>
+            </value>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>extraTypeInfo</name>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>isChildRelationship</name>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>reference</name>
+            <value>
+                <stringValue>[CT_PE__Project__c]</stringValue>
+            </value>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>referenceTargetField</name>
+        </processMetadataValues>
+        <name>myRule_1_A1</name>
+        <label>Update Phase</label>
+        <locationX>100</locationX>
+        <locationY>200</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <processMetadataValues>
+                <name>implicit</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </processMetadataValues>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>myVariable_current.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>Picklist</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Pipeline Status</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideReferenceTo</name>
+                <value>
+                    <stringValue></stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>Formula</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>CT_PE__Status__c</field>
+            <value>
+                <elementReference>formula_2_myRule_1_A1_0540935085</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>Picklist</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Status (Asia Infra)</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideReferenceTo</name>
+                <value>
+                    <stringValue></stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>Formula</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Status_AsiaInfra__c</field>
+            <value>
+                <elementReference>formula_3_myRule_1_A1_7667026490</elementReference>
+            </value>
+        </inputAssignments>
+        <object>CT_PE__Project__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <processMetadataValues>
+            <name>evaluationType</name>
+            <value>
+                <stringValue>always</stringValue>
+            </value>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>extraTypeInfo</name>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>isChildRelationship</name>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>reference</name>
+            <value>
+                <stringValue>[CT_PE__Project__c]</stringValue>
+            </value>
+        </processMetadataValues>
+        <processMetadataValues>
+            <name>referenceTargetField</name>
+        </processMetadataValues>
+        <name>myRule_5_A1</name>
+        <label>Update DLA</label>
+        <locationX>500</locationX>
+        <locationY>200</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <processMetadataValues>
+                <name>implicit</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </processMetadataValues>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>myVariable_current.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>Picklist</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Pipeline Status</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideReferenceTo</name>
+                <value>
+                    <stringValue></stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>Formula</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>CT_PE__Status__c</field>
+            <value>
+                <elementReference>formula_6_myRule_5_A1_2687725866</elementReference>
+            </value>
+        </inputAssignments>
+        <object>CT_PE__Project__c</object>
+    </recordUpdates>
+    <startElementReference>myDecision</startElementReference>
+    <status>Active</status>
+    <variables>
+        <name>myVariable_current</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>CT_PE__Project__c</objectType>
+    </variables>
+    <variables>
+        <name>myVariable_old</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>CT_PE__Project__c</objectType>
+    </variables>
+</Flow>

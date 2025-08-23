@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>KS1-4097 Employee Shadow  update</description>
+        <name>Employee_Shadow_update</name>
+        <label>Employee Shadow  update</label>
+        <locationX>182</locationX>
+        <locationY>695</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Associated_Employee_Shadow__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Account.AssociatedEmployee_Shadow__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>KCS_Mailing_Country_To_Contact_Country</name>
+        <label>Mailing Country To Contact Country</label>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Country__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Kcs_MailingCountry</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Company_and_Employee_shadow_changed</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_Check_In_Owner</name>
+        <label>Update Check-In Owner</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Check_In_Owner__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Company_and_Employee_shadow_changed</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Company and Employee shadow changed ,External_Contact,FA_Contact,Internal_Contact,CPG_Contact</description>
+        <name>Company_and_Employee_shadow_changed</name>
+        <label>Company and Employee shadow changed</label>
+        <locationX>314</locationX>
+        <locationY>587</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Employee_shadow_changed</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Id</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.Account.Id</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.AssociatedEmployee_Shadow__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Associated_Employee_Shadow__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Employee_Shadow_update</targetReference>
+            </connector>
+            <label>Employee shadow changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>KCS_Check_In_Owner_Check</name>
+        <label>Check In Owner Check</label>
+        <locationX>314</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Company_and_Employee_shadow_changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Set_Check_In_Owner</name>
+            <conditionLogic>(1 AND 2 AND (4 OR 5)) OR (1 AND 3 AND 6)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Check_In_Date__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Check_In_Date__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Check_In_Owner__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue></stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Check_In_Owner__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Check_In_Owner__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Check_In_Owner</targetReference>
+            </connector>
+            <label>Set Check-In Owner</label>
+        </rules>
+        <rules>
+            <name>KCS_Set_Contact_Country</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.MailingCountry</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.MailingCountry</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>KCS_Mailing_Country_To_Contact_Country</targetReference>
+            </connector>
+            <label>Set Contact Country</label>
+        </rules>
+    </decisions>
+    <description>KS-4097 When company changed on  contact  , this flow has changes to  populate employee shadow on contact for All record types( including Internal/FA/CPG/Mailing contact) record Type from Company employee shadow.
+KS1-2632 In Assignment &quot;KCS_Mailing_Country_To_Contact_Country&quot; Added formula field to check the condition mailing country is either US or USA to United States and  remaining cases it will work as it is.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>IsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <description>KS1-2632 If User enters MailingCountry = “US” or “USA” to “United States</description>
+        <name>Kcs_MailingCountry</name>
+        <dataType>String</dataType>
+        <expression>IF({!$Record.MailingCountry} = &apos;US&apos; || {!$Record.MailingCountry} = &apos;USA&apos; , &apos;United States&apos;, {!$Record.MailingCountry})</expression>
+    </formulas>
+    <interviewLabel>Contact Flow - Before Update - Check-In Owner {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact Flow - Before Update - Check-In Owner</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>KCS_Check_In_Owner_Check</targetReference>
+        </connector>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

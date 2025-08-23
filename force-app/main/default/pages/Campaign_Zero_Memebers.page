@@ -1,0 +1,3 @@
+<apex:page standardController="Campaign">
+    <apex:outputPanel style="text-align:center;font-size:15px;color:white;background-color:red;width:100%;display:block"> The Contact Count is set to 0. Please reset this campaign so members can properly be added.</apex:outputPanel>
+</apex:page>

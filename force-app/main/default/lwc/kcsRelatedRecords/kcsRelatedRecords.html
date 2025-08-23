@@ -1,0 +1,84 @@
+<template>
+    <lightning-card title={internalAttendeesTitle} if:true={internalContacts} variant="narrow">
+        <template if:true={internalContacts.length}>
+            <lightning-datatable
+                key-field="Id"
+                data={internalContacts}
+                columns={contactColumns}
+                hide-checkbox-column="true"
+                onrowaction={handleRowClick}
+                class="slds-table slds-table_cell-buffer slds-m-around_medium">
+            </lightning-datatable>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+        <!--template if:false={internalContacts.length}>
+            <p class="slds-text-color_default slds-p-around_medium">No Internal Contacts found.</p>
+        </template-->
+    </lightning-card>
+
+    <lightning-card title={externalAttendeesTitle} if:true={externalContacts} variant="narrow">
+        <template if:true={externalContacts.length}>
+            <lightning-datatable
+                key-field="Id"
+                data={externalContacts}
+                columns={contactColumns}
+                hide-checkbox-column="true"
+                onrowaction={handleRowClick}
+                class="slds-table slds-table_cell-buffer slds-m-around_medium">
+            </lightning-datatable>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+    </lightning-card>
+
+    <lightning-card title={relatedCompaniesTitle} if:true={relatedAccounts} variant="narrow">
+        <template if:true={relatedAccounts.length}>
+            <lightning-datatable
+                key-field="Id"
+                data={relatedAccounts}
+                columns={accountColumns}
+                hide-checkbox-column="true"
+                onrowaction={handleRowClick}
+                class="slds-table slds-table_cell-buffer slds-m-around_medium">
+            </lightning-datatable>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+    </lightning-card>
+
+    <lightning-card title={relatedPipelinesTitle} if:true={relatedOpportunities} variant="narrow">
+        <template if:true={relatedOpportunities.length}>
+            <lightning-datatable
+                key-field="Id"
+                data={relatedOpportunities}
+                columns={opportunityColumns}
+                hide-checkbox-column="true"
+                onrowaction={handleRowClick}
+                class="slds-table slds-table_cell-buffer slds-m-around_medium">
+            </lightning-datatable>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+    </lightning-card>
+
+    <lightning-card title={relatedProductsTitle} if:true={relatedFundProducts} variant="narrow">
+        <template if:true={relatedFundProducts.length}>
+            <lightning-datatable
+                key-field="Id"
+                data={relatedFundProducts}
+                columns={fundProductColumns}
+                hide-checkbox-column="true"
+                onrowaction={handleRowClick}
+                class="slds-table slds-table_cell-buffer slds-m-around_medium">
+            </lightning-datatable>
+        </template>
+        <template if:true={error}>
+            <p class="slds-text-color_error">{error}</p>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,3 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="public">
+	<CT_UI:LEXSmartTabs SmartLists="Contact_Change_Approval;Contact_Merge_Request;Contact_Change_Delete;Contact_Change_History;Contact_Merge_Request_History;Contact_Change_Archive;Contact_Change_Archive_History" manageFor="true" showHeader="false" manageForFilter="" parameters="containerType=Regular"/>
+</aura:component>

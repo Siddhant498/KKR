@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <interviewLabel>(CPG) [Trade] Populate Sale on Trade {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>(CPG) [Sales / Reds] Populate Sale on Trade</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Copy_1_of_Populate_Sale_on_Trade</name>
+        <label>Copy 1 of Populate Sale on Trade</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Smartlist_Query_Match__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Smartlist_Query_Match__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Sale__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Trade__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Copy_1_of_Populate_Sale_on_Trade</targetReference>
+        </connector>
+        <filterFormula>AND(CONTAINS({!$Record.CompositeKey__c}, &quot;US_SALES&quot;),ISNEW()) 
+|| 
+AND(CONTAINS({!$Record.CompositeKey__c}, &quot;US_SALES&quot;), OR(ISCHANGED({!$Record.Fund_AKA__c}),ISCHANGED({!$Record.Company_CKA__c}),ISCHANGED({!$Record.Date__c}),ISCHANGED({!$Record.Amount__c})))</filterFormula>
+        <object>Sales__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

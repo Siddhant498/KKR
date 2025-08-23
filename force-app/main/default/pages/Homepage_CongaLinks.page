@@ -1,0 +1,12 @@
+<apex:page showHeader="false" sidebar="false" lightningStylesheets="true" controller="Homepage_CongaLinks_Controller">
+    <div>
+        <apex:repeat value="{!links}" var="l">
+            <div>
+                <apex:outputLink value="{!l.URL__c}"
+                        target="_blank">
+                    {!l.Label__c}
+                </apex:outputLink>
+            </div>
+        </apex:repeat>
+    </div>
+</apex:page>

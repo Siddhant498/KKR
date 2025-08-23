@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+     <isExposed>true</isExposed>
+  <targets>
+        <target>lightning__FlowScreen</target> 
+        <target>lightning__RecordPage</target> 
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+           <property name="accountId" type="String" label="Account Id" />
+         <!--   <property name="opportunityId" type="String" label="Opportunity Id" />
+            <property name="isValid" type="Boolean" role="outputOnly" />
+            <property name="isUserSelectedValid" type="Boolean" role="outputOnly" />
+            <property name="isRoleValid" type="Boolean" role="outputOnly" />-->
+             <property name="isValidtsplit" type="Boolean" />
+             <property name="isValid" type="Boolean" role="outputOnly" />
+             <property name="selectedTerritorysplitJSON" type="String" role="outputOnly" label="Selected Territorysplit JSON" />
+       <!--  role="outputOnly" <property
+            name = "selectedTerritorysplitlist"
+            label= "selectedTerritorysplit list"
+            role = "outputOnly"
+            type = "@salesforce/schema/Pipeline_Regional_Split__c"/>-->
+            <!-- Output property to send selected team members back to the Flow -->
+          </targetConfig>
+         
+        <!-- <targetConfig targets="lightning__RecordPage">
+            <property name="accountId" type="String" label="Account Id" />
+        </targetConfig> -->
+    </targetConfigs>
+</LightningComponentBundle>

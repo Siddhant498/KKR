@@ -1,0 +1,77 @@
+<template>
+    <div class="slds-box boxBackgroundColor loader" style="padding:0px;" data-height={boxSize}>
+        <!-- Base Component-->
+        <!-- <lightning-icon icon-name="utility:product_transfer" size="small" class="slds-m-left_small slds-m-top_xx-small"></lightning-icon> -->
+        <template if:true={showBaseComponent}>
+            <c-external-integration-base-component 
+                    title-name={titleName}
+                    show-button={showButton}
+                    no-match-found={noMatchFound}
+                    button-name-to-search={buttonNameToSearch}
+                    onsearchopen={openSearchComponent}
+            ></c-external-integration-base-component>
+        </template>
+            
+        <!-- Table Component with NGT Info -->
+        <template if:true={showTableComponentWithExternalObject}>
+            <c-external-integration-table-for-base
+                record-id={recordId}
+                company-found-from-main-component={companyRecordWithExtRecordFromApex}
+                onshowspinner={openSpinnerComponent}
+                onstopspinner={stopSpinnerComponent}
+                onshowhidecomponents={showHideComponent}
+                onperformcallout={performCalloutHandler}
+                onrefreshpage={refreshPage}
+            ></c-external-integration-table-for-base>
+        </template>
+
+            <!-- Search Component -->
+            <template if:true={showSearchComponent}>
+                <c-external-integration-search-component
+                    title-name={titleName}
+                    company-name={companyName}
+                    website={website}
+                    billing-country={billingCountry}
+                    onbaseopen={openBaseComponent}
+                    onshowspinner={openSpinnerComponent}
+                    onshowresults={showResultsFromSearchComponent}
+                    oncleartable={clearTableHandler}
+                ></c-external-integration-search-component>
+            </template>
+
+            <!-- Spinner Component -->
+            <template if:true={showSpinner}>
+                <c-lwc-spinner-loader
+                    spinner-text={spinnerText}
+                    size="medium"
+                    variant="base"
+                ></c-lwc-spinner-loader>
+            </template>
+
+            <!-- Test For James -->
+            <template if:true={messageForLikelyMatch}>
+                <c-external-integration-message 
+                    msg-for-not-found={msgForLikelyMatch}>
+                </c-external-integration-message>
+            </template>
+
+            <!-- Table Component With NGT Info and Other data-->
+            <template if:true={showTableFromSearchComponent}>
+                <c-external-integration-table-data-from-search
+                    record-id={recordId}
+                    company-found-from-main-component={companyRecordForSearchComponent}
+                    companies-from-search-component={companiesFromSearchComponent}
+                    onshowhidecomponents={showHideComponent}
+                    onperformcallout={performCalloutHandler}
+                >
+                </c-external-integration-table-data-from-search>
+            </template>
+
+            <!-- Component to Show if no data was found -->
+            <template if:true={messageFound}>
+                <c-external-integration-message 
+                    msg-for-not-found={msgForNotFound}>
+                </c-external-integration-message>
+            </template>
+    </div>
+</template>

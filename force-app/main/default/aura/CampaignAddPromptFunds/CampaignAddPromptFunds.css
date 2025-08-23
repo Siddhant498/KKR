@@ -1,0 +1,27 @@
+.THIS {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.THIS.modal-header {
+    position: absolute;
+    left: 0;
+    z-index: 4100;
+}
+
+.THIS.modal-body {
+    max-height: 500px !important;
+    overflow: hidden;
+    overflow-y: auto;
+    padding-top: 60px;
+}
+
+.THIS.modal-footer {
+    left: 0;
+    z-index: 4100;
+}
+
+.THIS.slds-modal__footer {
+    border-bottom-right-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+    border-bottom-left-radius: var(--lwc-borderRadiusMedium, 0.25rem);
+}

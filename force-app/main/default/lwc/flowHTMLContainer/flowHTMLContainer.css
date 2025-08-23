@@ -1,0 +1,6 @@
+:host {
+    display: block;
+    max-width: 100%; /* Set maximum width to 100% of the container */
+    height: auto; /* Let the height adjust according to content */
+    overflow: auto; /* Optional: add scrollbars if content overflows */
+}

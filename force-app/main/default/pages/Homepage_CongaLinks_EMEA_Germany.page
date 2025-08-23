@@ -1,0 +1,43 @@
+<apex:page showHeader="false" sidebar="false" lightningStylesheets="true">
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L0U000000ejjF&QueryId=[EMEADEALBB]a1F0U000000OHF6%3Fpv0%3DBinding+Bids,[EMEADEALELIM]a1F0U000000OHFV,[EMEADEALFRB]a1F0U000000OHF6%3Fpv0%3DFirst+Round+Bids,[EMEADEALED]a1F0U000000OHF6%3Fpv0%3DEarly+Diligence,[EMEADEALOH]a1F0U000000OHF6%3Fpv0%3DOn+Hold,[EMEADEALCOMP]a1F0U000000OHF6%3Fpv0%3DCompleted&TemplateId=a1N0U000000McLC&DS7=3" 
+               id="EMEA_Deal_Report_All" 
+               target="_blank">
+           All Deals (Excel)
+       </apex:outputLink>
+   </div>
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L0U000000f5Iq&QueryId=[EMEADEALBB]a1F0U000000OPQQ%3Fpv0%3DBinding+Bids~pv1%3D(HQ_Country__c+=+'Germany'+OR+HQ_Country__c+=+'Austria')+AND+Industry_Team__c+<>+'TMT',[EMEADEALOH]a1F0U000000OPQQ%3Fpv0%3DOn+Hold~pv1%3D(HQ_Country__c+=+'Germany'+OR+HQ_Country__c+=+'Austria')+AND+Industry_Team__c+<>+'TMT',[EMEADEALCOMP]a1F0U000000OPQQ%3Fpv0%3DCompleted~pv1%3D(HQ_Country__c+=+'Germany'+OR+HQ_Country__c+=+'Austria')+AND+Industry_Team__c+<>+'TMT',[EMEADEALELIM]a1F0U000000OPQV%3Fpv0%3D(HQ_Country__c+=+'Germany'+OR+HQ_Country__c+=+'Austria')+AND+Industry_Team__c+<>+'TMT',[EMEADEALFRB]a1F0U000000OPQQ%3Fpv0%3DFirst+Round+Bids~pv1%3D(HQ_Country__c+=+'Germany'+OR+HQ_Country__c+=+'Austria')+AND+Industry_Team__c+<>+'TMT',[EMEADEALED]a1F0U000000OPQQ%3Fpv0%3DEarly+Diligence~pv1%3D(HQ_Country__c+=+'Germany'+OR+HQ_Country__c+=+'Austria')+AND+Industry_Team__c+<>+'TMT',[CHAITEST]a1F0U000000OPQQ%3Fpv0%3DBinding+Bids~pv1%3D(HQ_Country__c+=+'Germany'+OR+HQ_Country__c+=+'Austria')+AND+Industry_Team__c+<>+'TMT'&TemplateId=a1N0U000000Mfez&DS7=3" 
+               id="EMEA_Deal_Report_Germany" 
+               target="_blank">
+           Germany Deals (Excel)
+       </apex:outputLink>
+   </div>
+   <div>
+   &nbsp;
+   </div>
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L0U000000f20K&QueryId=[INT]a1F0U000000OMSt,[HP]a1F0U000000OMSo&TemplateId=a1N0U000000MfbH&DS7=3" 
+               id="EMEA_Company_Report_All" 
+               target="_blank">
+           All Companies (Excel)
+       </apex:outputLink>
+   </div>
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L0U000000f6xu&QueryId=[INT]a1F0U000000OVGk,[HP]a1F0U000000OVGp,[UNINT]a1F0U000000OVyr,[UNK]a1F0U000000OVyw&TemplateId=a1N0U000000Mj3s&DS7=3" 
+               id="EMEA_Company_Report_Germany" 
+               target="_blank">
+           Germany Companies (Excel)
+       </apex:outputLink>
+   </div>
+   <div>
+   &nbsp;
+   </div>
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L0U000000f7QtUAI&QueryId=[CO]a1F0U000000OW3V,[INT]a1F0U000000OW3a,[SP]a1F0U000000OW3f&TemplateId=a1N0U000000Mj4l&DS7=3" 
+               id="EMEA_Activity_Report_All" 
+               target="_blank">
+           Activities Last 7 Days (Excel)
+       </apex:outputLink>
+   </div>
+</apex:page>

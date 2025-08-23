@@ -1,0 +1,3 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName" access="global">
+    <CT_PE:Activity_New_Task buttonName="Interaction_CPGNEWInteraction_Task" passedRecordId="{!v.recordId}"/>
+</aura:component>

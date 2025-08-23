@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_list_Size</name>
+        <label>Check list Size</label>
+        <locationX>314</locationX>
+        <locationY>360</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Check_list_is_not_equal_to_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Contact_Attribute_Record</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Delete_Contact_Attribute_Record</targetReference>
+            </connector>
+            <label>Check list is not equal to null</label>
+        </rules>
+    </decisions>
+    <description>The flow is scheduled to runs daily at a specific time.
+Gets all Contact Attribute records where kcs delete equals to true.
+If  get records collection is not null then proceed and delete all records in the collection.</description>
+    <environments>Default</environments>
+    <interviewLabel>KCS Delete Rejected Contact Attribute Record {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>KCS Delete Rejected Contact Attribute Record</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Log_Exception</name>
+        <label>Log Exception</label>
+        <locationX>314</locationX>
+        <locationY>576</locationY>
+        <inputAssignments>
+            <field>Component_Name__c</field>
+            <value>
+                <stringValue>KCS Delete Rejected Contact Attribute Record</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Error_Message__c</field>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>KKR_Application__c</field>
+            <value>
+                <stringValue>KCS</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Log_Level__c</field>
+            <value>
+                <stringValue>Error</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <stringValue>Error From KCS Delete Rejected Contact Attribute Record</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Object_Name__c</field>
+            <value>
+                <stringValue>Contact Attribute</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>status__c</field>
+            <value>
+                <stringValue>Failed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Transaction_Error_Log__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordDeletes>
+        <name>Delete_Contact_Attribute_Record</name>
+        <label>Delete Contact Attribute Record</label>
+        <locationX>50</locationX>
+        <locationY>468</locationY>
+        <faultConnector>
+            <targetReference>Log_Exception</targetReference>
+        </faultConnector>
+        <inputReference>Get_Contact_Attribute_Record</inputReference>
+    </recordDeletes>
+    <recordLookups>
+        <name>Get_Contact_Attribute_Record</name>
+        <label>Get Contact Attribute Record</label>
+        <locationX>314</locationX>
+        <locationY>252</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_list_Size</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>KCS_Delete__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Contact_Attribute__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Contact_Attribute_Record</targetReference>
+        </connector>
+        <schedule>
+            <frequency>Daily</frequency>
+            <startDate>2024-05-17</startDate>
+            <startTime>10:00:00.000Z</startTime>
+        </schedule>
+        <triggerType>Scheduled</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

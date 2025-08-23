@@ -1,0 +1,54 @@
+<apex:page standardController="Contact" showHeader="false" sidebar="false" applyHtmlTag="false" docType="html-5.0" html-style="height: 100%">
+
+    <!-- Values to Edit -->
+    <apex:variable var="smartAdderName" value="ContactAddCoverage"/>
+    <apex:variable var="defaultValues" value="contactId={!Contact.Id}"/>
+
+
+    <apex:form >
+        <CT_UI:S1SmartAdder smartAdder="{!smartAdderName}" addModal="false" showLabel="false" callbackOnSave="onSave();" attributeId="smartAdder" showButtons="false" defaults="{!defaultValues}"/>
+    </apex:form>
+
+    <script type='text/javascript' src='/canvas/sdk/js/publisher.js'></script>
+    <apex:includeScript value="{!URLFOR($Resource.CT_UI__UI_Resources_V2, 'jquery/jquery-1.12.4.min.js')}" />
+    <apex:includeScript value="{!URLFOR($Resource.CT_UI__UI_Resources_V2, 'jquery/jquery-ui-1.11.4.min.js')}" />
+
+    <script>
+        var j$ = jQuery.noConflict();
+        var canSave = false;
+        Sfdc.canvas.publisher.subscribe({
+            name: "publisher.showPanel",
+            onData: function(e) {
+                //Sfdc.canvas.publisher.resize( { height : "500px" } );
+            }
+        });
+        Sfdc.canvas.publisher.subscribe({ 
+            name: "publisher.post",
+            onData: function(e) {
+                if (canSave) {
+                    smartAdderCallSave();
+                }
+            }
+        });
+
+        j$(document).ready(function(){
+            setTimeout(function(){
+                canSave = true; 
+                Sfdc.canvas.publisher.publish({name:"publisher.setValidForSubmit", payload:"true"});
+            }, 5000);
+        });
+
+        function onSave() {
+            console.log('called save');
+            if (!j$('[id$="errorMessages"]').html()) {
+                Sfdc.canvas.publisher.publish({ name: "publisher.close",
+                        payload:{ refresh:"true" }});
+            }
+        }
+    </script>
+    <style>
+        .slds-modal>div, .slds-modal__content{
+            height:100%;
+        }
+    </style>
+</apex:page>

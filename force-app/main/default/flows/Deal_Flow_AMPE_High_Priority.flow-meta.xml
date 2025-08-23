@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Copy_1_of_Set_Probability_Monitor</name>
+        <label>Copy 1 of Set Probability Monitor</label>
+        <locationX>490</locationX>
+        <locationY>911</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Probability_of_Closing__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>1.5</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Portfolio_Add_On_Set</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Copy_2_of_Set_Probability_Active</name>
+        <label>Copy 2 of Set Probability Active</label>
+        <locationX>754</locationX>
+        <locationY>911</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Probability_of_Closing__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>5</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Portfolio_Add_On_Set</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_PNP_to_Blank</name>
+        <label>Set PNP to Blank</label>
+        <locationX>622</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.PnP__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Monitor_or_Active_Eval</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Portfolio_Add_On_Checkbox</name>
+        <label>Set Portfolio Add On Checkbox</label>
+        <locationX>138</locationX>
+        <locationY>1295</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Portfolio_Add_On__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Portfolio_Checkbox_No</name>
+        <label>Set Portfolio Checkbox No</label>
+        <locationX>402</locationX>
+        <locationY>1295</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Portfolio_Add_On__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Set_Priority_Field</name>
+        <label>Set Priority Field</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.PnP__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Priority</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Check_Portfolio_Add_On_Set</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_AMPE_High_Priority_Deal</name>
+        <label>Check AMPE High Priority Deal</label>
+        <locationX>402</locationX>
+        <locationY>395</locationY>
+        <defaultConnector>
+            <targetReference>Check_CRG_TMT_PECORE</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not AMPE High Priority Deal</defaultConnectorLabel>
+        <rules>
+            <name>AMPE_High_Priority_Deal_CRG_TMT_PECORE</name>
+            <conditionLogic>((1 or 9) and 2) or (3 and 4 and (5 or 6)) or (7 and 8)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Health Care PE/Core</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Review_Timing_HC__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Advanced</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Private Equity - CRG</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CT_PE__Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active Evaluation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Timing_CRG__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Next 12 Months</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Timing_CRG__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>13+ Months Away</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Private Equity - TMT</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status_TMT__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Advanced</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Health_Care_Growth</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Priority_Field</targetReference>
+            </connector>
+            <label>AMPE High Priority Deal (CRG,TMT,PECORE)</label>
+        </rules>
+        <rules>
+            <name>AMPE_High_Priority_Deal_Industrials_FIG</name>
+            <conditionLogic>(1 or 2) and 3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Private Capital Investment</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Private Equity - Industrials</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.PnP__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Priority</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Portfolio_Add_On_Set</targetReference>
+            </connector>
+            <label>AMPE High Priority Deal (Industrials,FIG)</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Check if the deal record type is ampe highpriority rt</description>
+        <name>Check_AMPE_Priority_RT</name>
+        <label>Check AMPE Priority RT</label>
+        <locationX>798</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Not AMPE Priority Deal</defaultConnectorLabel>
+        <rules>
+            <name>AMPE_Priority_Deal_RT</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Private Equity - CRG</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Private Equity - TMT</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Private Capital Investment</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Health Care PE/Core</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Private Equity - Industrials</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Health_Care_Growth</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_AMPE_High_Priority_Deal</targetReference>
+            </connector>
+            <label>AMPE Priority Deal RT</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_CRG_TMT_PECORE</name>
+        <label>Check CRG, TMT, PECORE</label>
+        <locationX>754</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Check_Monitor_or_Active_Eval</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CRG_TMT_PECORE</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Private Equity - TMT</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Private Equity - CRG</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Health Care PE/Core</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Health_Care_Growth</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_PNP_to_Blank</targetReference>
+            </connector>
+            <label>CRG/TMT/PECORE</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Monitor_or_Active_Eval</name>
+        <label>Check Monitor or Active Eval</label>
+        <locationX>754</locationX>
+        <locationY>803</locationY>
+        <defaultConnector>
+            <targetReference>Check_Portfolio_Add_On_Set</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Monitor_PS</name>
+            <conditionLogic>(1 AND 5) OR 2 OR 3 OR 4</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.CT_PE__Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Monitor</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Review_Timing_HC__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Early</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Review_Timing_HC__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Forward Pipeline</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status_TMT__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Monitor</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Private Equity - CRG</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_1_of_Set_Probability_Monitor</targetReference>
+            </connector>
+            <label>Monitor PS</label>
+        </rules>
+        <rules>
+            <name>Active_Eval_PS</name>
+            <conditionLogic>(1 AND 8) OR 2 OR 3 OR 4 OR 5 OR 6 OR 7</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.CT_PE__Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active Evaluation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Review_Timing_HC__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Intermediate</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RT_FIG__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>2nd Round Active Deals</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RT_FIG__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active Process / Proprietary Engagement</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RT__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>2nd Round Active Deals</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RT__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active (Ongoing process, NDA in place, Imminent NDA receipt, Active proprietary review)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status_TMT__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Active</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Private Equity - CRG</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Copy_2_of_Set_Probability_Active</targetReference>
+            </connector>
+            <label>Active Eval PS</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Portfolio_Add_On_Set</name>
+        <label>Check Portfolio Add On Set</label>
+        <locationX>402</locationX>
+        <locationY>1187</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Portfolio_Add_On_YES</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Is_Add_on__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Yes</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Portfolio_Add_On__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Portfolio_Add_On_Checkbox</targetReference>
+            </connector>
+            <label>Portfolio Add On YES (checkbox no)</label>
+        </rules>
+        <rules>
+            <name>Check_Add_on_No_and_Checkbox_Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Is_Add_on__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>No</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Portfolio_Add_On__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Portfolio_Checkbox_No</targetReference>
+            </connector>
+            <label>Check Add on No and Checkbox Yes</label>
+        </rules>
+    </decisions>
+    <description>Updated to include logic for HCSG</description>
+    <environments>Default</environments>
+    <interviewLabel>Deal Flow - AMPE High Priority {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Deal Flow - AMPE High Priority</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>672</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_AMPE_Priority_RT</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Primary_Office_Region__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Americas</stringValue>
+            </value>
+        </filters>
+        <object>CT_PE__Project__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

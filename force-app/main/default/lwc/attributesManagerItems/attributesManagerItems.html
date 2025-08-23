@@ -1,0 +1,38 @@
+<!--
+ - Created by duytran on 5/9/22.
+ -->
+
+<!-- Attributes Manager Items -->
+<template>
+    <ul class={ulClass} role={ulRole}>
+        <template for:each={items} for:item="attrGroup" for:index="attrIndex">
+            <li if:true={attrGroup.show} key={attrGroup.recordId} role="treeitem"
+                aria-level={level} aria-expanded={attrGroup.expanded} aria-selected={attrGroup.selected}>
+                <div class="slds-tree__item"
+                     data-index={attrIndex} data-has-children={attrGroup.hasChildren} data-attrgroup={attrGroup.parentAttrGroupName}
+                     onclick={selectItem} data-leftlabel={attrGroup.leftLabel}> 
+                     <!-- Added attrgroup and leftlabel to the above tag as part of KS1-4343 changes -->
+                    <lightning-button-icon icon-name="utility:chevronright" size="small" variant="bare"
+                                           class="slds-m-right_x-small" name={attrIndex}
+                                           onclick={toggleItemExpansion}></lightning-button-icon>
+                    <div class="slds-tree__item-label slds-p-right_x-small">
+                        <lightning-icon if:true={attrGroup.iconName} icon-name={attrGroup.iconName}
+                                        class="slds-m-right_x-small" size="x-small"></lightning-icon>
+                        <span>{attrGroup.leftLabel}<mark>{attrGroup.searchLabel}</mark>{attrGroup.rightLabel}</span>
+                    </div>
+
+                    <template if:true={attrGroup.userDefined}>
+                        <div class="slds-grid slds-grid_align-end slds-grow slds-p-right_small">
+                            <lightning-button-icon class="user-defined-button" icon-name="utility:add" size="x-small"
+                                                   onclick={fireUserDefinedCreationEvent}></lightning-button-icon>
+                        </div>
+                    </template>
+                </div>
+                <template if:true={attrGroup.expanded}>
+                    <c-attributes-manager-items items={attrGroup.children} level={nextLevel} parent-index={attrIndex}
+                                                onitem_interaction={handleItemInteraction}></c-attributes-manager-items>
+                </template>
+            </li>
+        </template>
+    </ul>
+</template>

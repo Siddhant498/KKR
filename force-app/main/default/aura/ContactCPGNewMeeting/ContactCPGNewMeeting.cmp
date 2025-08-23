@@ -1,0 +1,3 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName" access="global">
+    <CT_PE:Activity_New_Meeting buttonName="Contact_CPGInteraction_Meeting_Button" passedRecordId="{!v.recordId}"/>
+</aura:component>

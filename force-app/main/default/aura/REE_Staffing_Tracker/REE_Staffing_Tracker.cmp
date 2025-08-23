@@ -1,0 +1,335 @@
+<aura:component
+        controller="REE_Staffing_Tracker_Handler"
+        implements="force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:appHostable,lightning:isUrlAddressable"
+        access="global"
+>
+    <aura:attribute name="contact" type="Contact" />
+    <aura:attribute name="lstContacts" type="Contact[]" />
+    <aura:attribute name="lstDeals" type="CT_PE__Project__c[]" />
+    <aura:attribute name="lstIntensity" type="String[]" />
+    <aura:attribute name="lstRank" type="String[]" />
+    <aura:attribute name="timesheetType" type="CT_PE__Timesheet_Type__c" />
+    <aura:attribute name="timesheetPeriod" type="CT_PE__Timesheet_Period__c" />
+    <aura:attribute name="timesheetPeriodId" type="String" />
+    <aura:attribute name="timesheet" type="CT_PE__Timesheet__c" />
+    <aura:attribute name="lineItems" type="CT_PE__Timesheet_Line_Item__c[]" />
+    <aura:attribute name="columnLabels" type="String[]" />
+    <aura:attribute name="columnNames" type="String[]" />
+    <aura:attribute name="timesheetPicklist" type="List" />
+    <aura:attribute name="staffingPicklist" type="String[]" />
+    <aura:attribute name="nullMds" type="String[]" />
+    <aura:attribute name="total" type="Double" />
+    <aura:attribute name="hasPreviousTimesheets" type="Boolean" default="true" />
+    <aura:attribute name="disableSave" type="Boolean" default="false" />
+    <aura:attribute name="hasUnsavedChanges" type="Boolean" default="false" />
+    <aura:attribute name="generateReportURL" type="String" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+    <lightning:unsavedChanges
+            aura:id="unsaved"
+            label="Timesheet"
+            onsave="{!c.handleSave}"
+    />
+
+    <lightning:spinner
+            size="medium"
+            variant="brand"
+            aura:id="loadingSpinner"
+            class="slds-hide"
+    />
+    <div class="slds-page-header">
+        <div class="slds-page-header__row">
+            <div class="slds-page-header__col-title">
+                <div class="slds-media">
+                    <div class="slds-media__figure">
+            <span class="slds-icon_container" title="timesheet">
+              <lightning:icon
+                      iconName="standard:timesheet"
+                      size="medium"
+                      alternativeText="REE Staffing Tracker"
+              />
+            </span>
+                    </div>
+                    <div class="slds-media__body">
+                        <div class="slds-page-header__name">
+                            <div class="slds-page-header__name-title">
+                                <h1>
+                  <span
+                          class="slds-page-header__title slds-truncate"
+                          title="REE Staffing Tracker"
+                  >REE Staffing Tracker</span
+                  >
+                                </h1>
+                            </div>
+                        </div>
+                        <p class="slds-page-header__name-meta">
+                            REE Staffing Tracker
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slds-page-header__row slds-page-header__row_gutters">
+            <div class="slds-page-header__col-details">
+                <ul class="slds-page-header__detail-row">
+                    <li class="slds-page-header__detail-block" style="max-width: 100%; display:flex; align-items: center">
+                        <div>
+                        Week of: <span style="font-weight: bold"><ui:outputDate value="{!v.timesheetPeriod.CT_PE__Start__c}"/></span>
+                        </div>
+                    </li>
+                        <li>
+                            <lightning:buttonGroup>
+                                <aura:renderIf isTrue="{!not(empty(v.generateReportURL))}">
+                                    <lightning:button
+                                            variant="brand"
+                                            label="Generate Report"
+                                            onclick="{! c.generateReport }"
+                                    />
+                                </aura:renderIf>
+                                <lightning:button
+                                        aura:id="copylastweek"
+                                        label="Copy From Previous Week"
+                                        class="slds-hide"
+                                        onclick="{!c.copyFromPreviousButton}"
+                                />
+                            </lightning:buttonGroup>
+                        </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div>
+        <div>
+            <div
+                    class="slds-box slds-box_x-small slds-m-top_x-small"
+                    style="background-color: white; padding: 0"
+            >
+                <table
+                        class="slds-table slds-table_cell-buffer slds-table_bordered"
+                        style="margin: auto"
+                >
+                    <thead>
+                    <tr class="slds-line-height_reset">
+                        <th class="slds-border_right" scope="col" colspan="3" style="text-align: center;"></th>
+                        <th class="slds-border_right" scope="col" colspan="4" style="text-align: center;">DEAL COVERAGE</th>
+                        <th class="" scope="col" colspan="4" style="text-align: center;">INPUT REQUIRED THIS WEEK</th>
+                        <th class="" scope="col"></th>
+                    </tr>
+                    <tr class="slds-line-height_reset">
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="PRIORITY">RANK</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="PRIORITY">PRIORITY</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="DEAL">DEAL</div>
+                        </th>
+                        <th class="slds-border_left" scope="col">
+                            <div class="slds-truncate" title="DEAL LEAD">DEAL LEAD</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="EXECUTION">EXECUTION</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="U/W">U/W</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="FURTHER SUPPORT">FURTHER SUPPORT</div>
+                        </th>
+                        <th class="slds-border_left" scope="col">
+                            <div class="slds-truncate" title="DEAL LEAD">DEAL LEAD</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="EXECUTION">EXECUTION</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="U/W">U/W</div>
+                        </th>
+                        <th class="" scope="col">
+                            <div class="slds-truncate" title="FURTHER SUPPORT">FURTHER SUPPORT</div>
+                        </th>
+                        <th class="" scope="col"></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <aura:iteration items="{!v.lineItems}" var="li" indexVar="index">
+                        <tr class="slds-hint-parent">
+                            <td data-label="rank" style="min-width:90px">
+                                <lightning:select
+                                        name="rankPicklist"
+                                        onchange=""
+                                        value="{!li.Rank__c}"
+                                        class="label-hidden"
+                                >
+                                    <option value=""></option>
+                                    <aura:iteration items="{!v.lstRank}" var="c">
+                                        <option value="{!c}">{!c}</option>
+                                    </aura:iteration>
+                                </lightning:select>
+                            </td>
+                            <td data-label="priority">
+                                <lightning:select
+                                        name="priorityPicklist"
+                                        onchange=""
+                                        value="{!li.Priority__c}"
+                                        class="label-hidden"
+                                >
+                                    <option value=""></option>
+                                    <aura:iteration items="{!v.lstIntensity}" var="c">
+                                        <option value="{!c}">{!c}</option>
+                                    </aura:iteration>
+                                </lightning:select>
+                            </td>
+                            <th data-label="Deal" scope="row">
+                                <lightning:select
+                                        name="projectPicklist"
+                                        onchange="{!c.onChangeProject}"
+                                        value="{!li.CT_PE__Related_Project__c}"
+                                        label="{!index}"
+                                        variant="label-hidden"
+                                        class="label-hidden"
+                                >
+                                    <option value=""></option>
+                                    <aura:iteration items="{!v.lstDeals}" var="d">
+                                        <option value="{!d.Id}">{!d.Name}</option>
+                                    </aura:iteration>
+                                </lightning:select>
+                            </th>
+                            <td data-label="dealLead" class="slds-border_left">
+                                <lightning:select
+                                        name="dealLeadPicklist"
+                                        onchange=""
+                                        value="{!li.Deal_Lead__c}"
+                                        class="label-hidden"
+                                >
+                                    <option value=""></option>
+                                    <aura:iteration items="{!v.lstContacts}" var="c">
+                                        <option value="{!c.Id}">{!c.Name}</option>
+                                    </aura:iteration>
+                                </lightning:select>
+                            </td>
+                            <td data-label="execution">
+                                <lightning:select
+                                        name="executionPicklist"
+                                        onchange=""
+                                        value="{!li.Execution__c}"
+                                        class="label-hidden"
+                                >
+                                    <option value=""></option>
+                                    <aura:iteration items="{!v.lstContacts}" var="c">
+                                        <option value="{!c.Id}">{!c.Name}</option>
+                                    </aura:iteration>
+                                </lightning:select>
+                            </td>
+                            <td data-label="uw">
+                                <lightning:select
+                                        name="uwPicklist"
+                                        onchange=""
+                                        value="{!li.U_W__c}"
+                                        class="label-hidden"
+                                >
+                                    <option value=""></option>
+                                    <aura:iteration items="{!v.lstContacts}" var="c">
+                                        <option value="{!c.Id}">{!c.Name}</option>
+                                    </aura:iteration>
+                                </lightning:select>
+                            </td>
+                            <td data-label="furtherSupport">
+                                <lightning:select
+                                        name="furtherSupportPicklist"
+                                        onchange=""
+                                        value="{!li.Further_Support__c}"
+                                        class="label-hidden"
+                                >
+                                    <option value=""></option>
+                                    <aura:iteration items="{!v.lstContacts}" var="c">
+                                        <option value="{!c.Id}">{!c.Name}</option>
+                                    </aura:iteration>
+                                </lightning:select>
+                            </td>
+                            <td data-label="dealLeadIntensity" class="slds-border_left">
+                                <lightning:select
+                                        name="dealLeadIntensityPicklist"
+                                        onchange=""
+                                        value="{!li.Deal_Lead_Intensity__c}"
+                                        class="label-hidden"
+                                >
+                                    <option value=""></option>
+                                    <aura:iteration items="{!v.lstIntensity}" var="c">
+                                        <option value="{!c}">{!c}</option>
+                                    </aura:iteration>
+                                </lightning:select>
+                            </td>
+                            <td data-label="executionIntensity">
+                                <lightning:select
+                                        name="executionIntensityPicklist"
+                                        onchange=""
+                                        value="{!li.Execution_Intensity__c}"
+                                        class="label-hidden"
+                                >
+                                    <option value=""></option>
+                                    <aura:iteration items="{!v.lstIntensity}" var="c">
+                                        <option value="{!c}">{!c}</option>
+                                    </aura:iteration>
+                                </lightning:select>
+                            </td>
+                            <td data-label="uwIntensity">
+                                <lightning:select
+                                        name="uwIntensityPicklist"
+                                        onchange=""
+                                        value="{!li.U_W_Intensity__c}"
+                                        class="label-hidden"
+                                >
+                                    <option value=""></option>
+                                    <aura:iteration items="{!v.lstIntensity}" var="c">
+                                        <option value="{!c}">{!c}</option>
+                                    </aura:iteration>
+                                </lightning:select>
+                            </td>
+                            <td data-label="furtherSupportIntensity">
+                                <lightning:select
+                                        name="furtherSupportIntensityPicklist"
+                                        onchange=""
+                                        value="{!li.Further_Support_Intensity__c}"
+                                        class="label-hidden"
+                                >
+                                    <option value=""></option>
+                                    <aura:iteration items="{!v.lstIntensity}" var="c">
+                                        <option value="{!c}">{!c}</option>
+                                    </aura:iteration>
+                                </lightning:select>
+                            </td>
+                            <td class="" scope="col">
+                                <aura:renderIf
+                                        isTrue="{!index!=v.lineItems.length-1}"
+                                >
+                                    <div
+                                            onclick="{!c.deleteRow}"
+                                            id="{!'delete-'+index}"
+                                            style="cursor: pointer"
+                                    >
+                                        <lightning:icon
+                                                iconName="utility:close"
+                                                size="xx-small"
+                                                alternativeText="Delete"
+                                        />
+                                    </div>
+                                </aura:renderIf>
+                            </td>
+                        </tr>
+                    </aura:iteration>
+                    </tbody>
+                </table>
+                <div class="slds-col modal-footer slds-modal__footer">
+                    <lightning:button
+                            variant="brand"
+                            label="Save"
+                            onclick="{! c.saveClick }"
+                    />
+                </div>
+            </div>
+        </div>
+    </div>
+</aura:component>

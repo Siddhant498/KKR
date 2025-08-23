@@ -1,0 +1,13 @@
+<template>
+    <lightning-tabset>
+        <template for:each={tabs} for:item="tab">
+            <lightning-tab 
+                key={tab.value} 
+                label={tab.label} 
+                value={tab.value} 
+                onactive={handleTabChange}>
+                <c-dynamic-list-view object-name-selected={tab.value} current-active-tab={currentTab}></c-dynamic-list-view>
+            </lightning-tab>
+        </template>
+    </lightning-tabset>
+</template>

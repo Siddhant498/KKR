@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>Assign Approval Date field value as today&apos;s date.</description>
+        <name>Assign_Approval_Date</name>
+        <label>Assign Approval Date</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.KCS_Approval_Date__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>vTodayDate</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_New</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Key_Contact</name>
+        <label>Assign Key Contact</label>
+        <locationX>314</locationX>
+        <locationY>995</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.KCS_Key_Contact__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Related_Pipeline__r.KCS_Key_Contact__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Kcs_Solutions_Related__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Related_Pipeline__r.KCS_Solutions_Related__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Kcs_Consultant_Involved__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ConsultantInvolvedInPipeline</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Kcs_Co_Investment_Deal__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Related_Pipeline__r.KCS_Coinvestment_Deal_Name__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Product_is_Linked</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Key_Contact_to_Null</name>
+        <label>Assign Key Contact to Null</label>
+        <locationX>50</locationX>
+        <locationY>995</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.KCS_Key_Contact__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Check_Product_is_Linked</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Visibility_as_Blank</name>
+        <label>Assign Visibility as Blank</label>
+        <locationX>314</locationX>
+        <locationY>1295</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.KCS_Visibility__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_Visibility_from_KCS_product</name>
+        <label>Assign Visibility from KCS product</label>
+        <locationX>50</locationX>
+        <locationY>1295</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.KCS_Visibility__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.KCS_Product__r.KCS_Visibility__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_X_Sell_Status</name>
+        <label>Assign X Sell Status</label>
+        <locationX>182</locationX>
+        <locationY>695</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.X_Sell_Status_Override__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Related_Pipeline__r.X_Sell_Status__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_Related_Pipeline_Exist</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>To update the approval date field value to null if the approval status field value is unchecked.</description>
+        <name>Update_Approval_Date_as_blank</name>
+        <label>Update Approval Date as blank</label>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.KCS_Approval_Date__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+        <connector>
+            <targetReference>Is_New</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_Product_is_Linked</name>
+        <label>Check Product is Linked</label>
+        <locationX>314</locationX>
+        <locationY>1187</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Product_is_linked</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.KCS_Product__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Visibility_from_KCS_product</targetReference>
+            </connector>
+            <label>Product is linked</label>
+        </rules>
+        <rules>
+            <name>Product_is_not_linked</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.KCS_Product__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Visibility_as_Blank</targetReference>
+            </connector>
+            <label>Product is not linked</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_New</name>
+        <label>Is New</label>
+        <locationX>314</locationX>
+        <locationY>587</locationY>
+        <defaultConnector>
+            <targetReference>Is_Related_Pipeline_Exist</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>True</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>IsCreate</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Related_Pipeline__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Related_Pipeline__r.X_Sell_Status__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_X_Sell_Status</targetReference>
+            </connector>
+            <label>True</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Related_Pipeline_Exist</name>
+        <label>Is Related Pipeline Exist?</label>
+        <locationX>314</locationX>
+        <locationY>887</locationY>
+        <defaultConnector>
+            <targetReference>Check_Product_is_Linked</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>No</name>
+            <conditionLogic>1 AND 2 AND (3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Related_Pipeline__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Related_Pipeline__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Related_Pipeline__r.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>KCS_Consultant</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Related_Pipeline__r.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>KCS_Investor</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Key_Contact_to_Null</targetReference>
+            </connector>
+            <label>No</label>
+        </rules>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>(1 OR 2) AND (3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Related_Pipeline__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Related_Pipeline__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Related_Pipeline__r.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>KCS_Investor</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Related_Pipeline__r.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>KCS_Consultant</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Key_Contact</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>KS1-3420 : Approval status decision.</description>
+        <name>KCS_Approval_Status_Decision</name>
+        <label>Approval Status Decision</label>
+        <locationX>314</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Is_New</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>KCS_Approval_Status_Checked</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Approval_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Approval_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Approval_Date</targetReference>
+            </connector>
+            <label>Approval Status Checked</label>
+        </rules>
+        <rules>
+            <name>KCS_Approval_Status_Unchecked</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Approval_Status__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Approval_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Approval_Date_as_blank</targetReference>
+            </connector>
+            <label>Approval Status Unchecked</label>
+        </rules>
+    </decisions>
+    <description>1. Trigger the flow when sales record is created and when it&apos;s updated.
+2.Create a formula variable &apos;IsCreate&apos; that uses the ISNEW() function to check if this is a new record creation.
+3.Add the Decision Element &apos;Is New&apos; to check if record is New and has &apos;Related Pipeline&apos; populated and the &apos;X-Sell Status&apos;
+  field of related pipeline is also populated.
+  If all three conditions are met, Add an assignment element to set &apos;X-Sell Status&apos; field value of &apos;Related Pipeline&apos; to the &apos;X Sell 
+  Status Override&apos; field of the triggering sales record.
+4.Add Second Decision element (Is Related Pipeline Exist?) to check if &apos;Related Pipeline&apos; is changed to null for either 
+  &apos;KCS_Investor&apos; or &apos;KCS_Consultant&apos;. If yes, then Add an assignment element where &apos; &apos;Key Contact&apos; field of triggering sales record 
+  is set to a blank. Else If &apos;Related Pipeline&apos; is changed  or not null for either &apos;KCS_Investor&apos; or &apos;KCS_Consultant&apos;, then Add an 
+  assignment element to set &apos;Key Contact&apos; field value of &apos;Related Pipeline&apos; to &apos;Key Contact&apos; field of triggering sales record.
+5.Add Third Decision element (Check Product Is Linked) to check if the &apos;product&apos; field of the triggering record is null or not,
+   (1) If the &apos;Product&apos; field is null i.e.., Product is not linked, Add an Assignment element where &apos;Visibility&apos; field of triggering sales record 
+        is set to blank.
+   (2) If the &apos;Product&apos; field is not null i.e.., Product is linked, Add an assignment element where &apos;Visibility&apos; field value of linked Product is 
+        assigned to the &apos;Visibility&apos; field of the triggering sales record.
+6. KS1-3420 - Update Approval date field value if the approval status is checked on the record.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>ConsultantInvolvedInPipeline</name>
+        <dataType>Boolean</dataType>
+        <expression>IF( ISPICKVAL({!$Record.Related_Pipeline__r.KCS_Consultant_Third_Party_Involved__c}, &quot;Yes&quot;), true, false)</expression>
+    </formulas>
+    <formulas>
+        <name>IsCreate</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <description>KS1-3420 Formula variable to get the Today&apos;s date value.</description>
+        <name>vTodayDate</name>
+        <dataType>Date</dataType>
+        <expression>TODAY()</expression>
+    </formulas>
+    <interviewLabel>KCS Sales - Before Save - Automation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>KCS Sales - Before Save - Automation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>KCS_Approval_Status_Decision</targetReference>
+        </connector>
+        <object>Sales__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>KeyContactID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>TotalAmountCurrentCY</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>2</scale>
+    </variables>
+    <variables>
+        <name>TriggeredSalesRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Sales__c</objectType>
+    </variables>
+</Flow>

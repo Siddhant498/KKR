@@ -1,0 +1,34 @@
+public with sharing class Constants {
+    public static final String PLACEHOLDER_CONTACT_LASTNAME = 'Placeholder';
+    public static final String CAMPAIGN_GENERATE_CONTACT_STATUS_CHANGED_NOT_RUN = 'Changed - Not Run';
+    public static final String CAMPAIGN_GENERATE_CONTACT_STATUS_COMPLETE = 'Complete';
+    public static final String CAMPAIGN_GENERATE_CONTACT_STATUS_IN_PROGRESS = 'In Progress';
+    public static final String CAMPAIGN_GENERATE_CONTACT_STATUS_NOT_RUN = 'Not Run';
+    public static final String CAMPAIGN_GENERATE_CONTACT_STATUS_DELETING_CAMPAIGN_MEMBERS = 'Deleting Campaign Members';
+    public static final String CAMPAIGN_GENERATE_CONTACT_STATUS_DELETING_MAILING_RECIPIENTS = 'Deleting Mailing Recipients';
+    public static final String CAMPAIGN_GENERATE_CONTACT_STATUS_GENERATING_CAMPAIGN_MEMBERS = 'Generating Campaign Members';
+    public static final String CAMPAIGN_GENERATE_CONTACT_STATUS_GENERATING_MAILING_RECIPIENTS = 'Generating Mailing Recipients';
+    public static final String CAMPAIGN_GENERATE_CONTACT_STATUS_GENERATING_LEADS = 'Generating Leads';
+    public static final String CAMPAIGN_GENERATE_CONTACT_STATUS_GENERATING_CONTACTS = 'Generating Contacts';
+    public static final String CAMPAIGN_GENERATE_CONTACT_STATUS_COUNTING_CAMPAIGN_MEMBERS = 'Counting Campaign Members';
+    public static final String CAMPAIGN_GENERATE_CONTACT_STATUS_COUNTING_MAILING_RECIPIENTS = 'Counting Mailing Recipients';
+    public static final String CAMPAIGN_GENERATE_CONTACT_STATUS_PENDING_CST_REVIEW = 'Pending CST Review';
+    public static final String CAMPAIGN_MEMBER_STATUS_COMPLETED = 'Completed';
+    public static final String CAMPAIGN_STATUS_CAMPAIGN_SENT = 'Campaign Sent';
+    public static final String CAMPAIGN_STATUS_CONTACTS_CONFIRMED = 'Contacts Confirmed';
+    public static final String CAMPAIGN_STATUS_CONTACTS_GENERATED = 'Contacts Generated';
+    public static final String CAMPAIGN_STATUS_JOURNEY_LINKED = 'Journey Linked';
+    public static final String CAMPAIGN_STATUS_MEMBERS_ADDED = 'Members Added';
+    public static final String CASE_STATUS_CLOSED = 'Closed';
+    public static final String CASE_STATUS_RESOLVED = 'Resolved';
+    public static final String COMPANY_INTEREST_LEVEL_HIGH_PRIORITY_NEAR_TERM = 'High Priority - Near Term';
+    public static final String DEAL_CURATED_STATUS_INCLUDE = 'Include';
+    public static final String DEAL_CURATED_STATUS_REMOVED = 'Remove';
+    public static final String DEAL_RECORD_TYPE_NAME_EURPORE = 'Europe';
+    public static final String DEAL_STAGE_EARLY_DILIGENCE = 'Early Diligence';
+    public static final String DEAL_STAGE_FIRST_ROUND_BIDS = 'First Round Bids';
+    public static final String DEAL_STAGE_BINDING_BIDS = 'Binding Bids';
+    public static final String DEAL_STAGE_COMPLETED = 'Completed';
+    public static final String CST_REVIEWED_DM = 'DM - CST Reviewed';
+    public static final String CST_REVIEWED_MC = 'MC - CST Reviewed';
+}

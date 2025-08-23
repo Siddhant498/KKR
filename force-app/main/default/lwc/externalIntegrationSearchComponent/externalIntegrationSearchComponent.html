@@ -1,0 +1,40 @@
+<template>
+    <div style="padding:0px;">
+        <div class="slds-box titleBackgroundColor slds-clearfix slds-grid slds-theme_default">
+            <span class="slds-float_left">
+                <lightning-icon
+                icon-name="standard:product_transfer"
+                size="medium"
+                class="slds-m-bottom_xx-small slds-m-left_x-small slds-m-top_xx-small"
+                alternative-text="NGT Connector">
+                </lightning-icon>
+            </span>
+            <span class="slds-col slds-size_5-of-12 slds-float_left slds-m-left_x-small slds-m-top_x-small">
+                <strong class="slds-text-heading_medium">
+                    {titleName}
+                </strong>
+            </span>
+            <span class="slds-col slds-size_6-of-12 slds-m-top_x-small slds-float_left">
+            </span>
+        </div>
+        <div class="slds-grid slds-gutters slds-m-top_small slds-p-bottom_x-small">
+            <div class="slds-col slds-size_1-of-12"></div>
+            <div class="slds-col slds-size_1-of-12"></div>
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-input label="Company Name" value={companyName} name="companyName" onkeydown={inputHandler} onchange={inputHandler} minlength={minLength}></lightning-input>
+            </div>
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-input label="Company Website" value={website} name="companyWebsite" onkeydown={inputHandler} onchange={inputHandler} minlength={minLength}></lightning-input>
+            </div>
+            <div class="slds-col slds-size_2-of-12">
+                <lightning-input label="HQ Country" value={billingCountry} name="companyCountry" onkeydown={inputHandler} onchange={inputHandler} minlength={minLength}></lightning-input>
+            </div>
+            <lightning-button-group class="slds-size_4-of-12 slds-col slds-m-top_large slds-m-left_medium slds-p-horizontal_xx-small">
+                <!-- <button class="slds-button slds-button_brand" onclick={searchForCompanies}>Search</button> -->
+                <lightning-button label="Search" onclick={searchForCompanies} variant="brand"></lightning-button>
+                <lightning-button label="Clear Values" onclick={clearHandler} icon-name="utility:clear"></lightning-button>
+                <lightning-button label="Back" onclick={showBaseComponent} icon-name="utility:skip_back"></lightning-button>
+            </lightning-button-group>
+        </div>
+    </div>
+</template>

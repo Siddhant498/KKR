@@ -1,0 +1,3 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,force:hasSObjectName" access="global">
+    <CT_PE:Activity_New_Email buttonName="Contact_CPGNEWInteraction_Email_Button" passedRecordId="{!v.recordId}"/>
+</aura:component>

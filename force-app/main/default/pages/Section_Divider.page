@@ -1,0 +1,3 @@
+<apex:page >
+    <apex:outputPanel style="text-align:center;font-size:15px;color:white;background-color:blue;display:block; padding:0"></apex:outputPanel>
+</apex:page>

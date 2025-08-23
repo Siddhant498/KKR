@@ -1,0 +1,374 @@
+<template>
+     <template if:true={showSpinner}>
+        <lightning-spinner alternative-text="Loading" variant="brand" size="large"></lightning-spinner>
+        </template> 
+    <template if:true={showFirstScreen}>
+        <lightning-card title="Bulk Coverage Update" icon-name="standard:account">
+            <div class="action-radio-group slds-m-top_medium">
+                <label class="slds-text-title_bold slds-m-left_medium slds-m-bottom_medium">Action</label><br />
+                <div class="slds-radio-button-group slds-m-left_medium slds-m-top_medium" style="display: flex;">
+                    <lightning-input type="radio" label="Add RM" value="addRM" checked={addRM} onchange={handleActionChange} name="action" class="slds-m-right_medium"> </lightning-input>
+                    <lightning-input type="radio" label="Remove RM" value="removeRM" checked={removeRM} onchange={handleActionChange} name="action"> </lightning-input>
+                </div>
+            </div>
+            <lightning-record-edit-form object-api-name="AccountTeamMember">
+                <template if:true={removeRM}>
+                    <div class="slds-m-left_medium slds-m-top_medium slds-m-right_medium">
+                        <label for="removeRMid">Select RM to Remove</label>
+                        <lightning-input-field id="removeRMid" aria-placeholder="search RM" field-name="UserId" variant="label-hidden" value={removeRMId} onchange={handleChange} data-name="removeRM"></lightning-input-field>
+                    </div>
+                </template>
+                <template if:true={addRM}>
+                    <div class ="slds-m-around_medium">
+                        <label for="newRMid" class="slds-form-element__label"><abbr class="slds-required"  title="Required">*</abbr>RM</label>
+                        <lightning-input-field id="newRMid" field-name="UserId" variant="label-hidden" value={newRMId} onchange={handleChange} data-name="newRM" class="slds-m-bottom_medium" ></lightning-input-field>
+                        <label for="newPriRoleid"  class="slds-form-element__label"><abbr class="slds-required"  title="Required">*</abbr>RM Primary Role</label>
+                        <lightning-input-field id="newPriRoleid" field-name="TeamMemberRole" variant="label-hidden" value={newRMPrimRole} onchange={handleChange} data-name="newPriRole" class="slds-m-bottom_medium"></lightning-input-field>
+                    </div>
+                </template>
+            </lightning-record-edit-form>
+            <div class ="slds-grid slds-grid_align-spread slds-p-around_small">
+                <div class="slds-col">
+                    <lightning-button label="Cancel" onclick={handleCancel} variant="neutral"></lightning-button>
+                </div>
+                <div class="slds-col slds-text-align_right">
+                    <lightning-button label="Next" onclick={handleNext} variant="brand" disabled={isNextDisabled}></lightning-button>
+                </div>
+            </div>
+        </lightning-card>
+    </template>
+    <template if:true={showSecondScreen}>
+        <lightning-card title="Add RM" icon-name="standard:team_member">
+            <div style="display:inline-block;">
+                <h2 class="filter-heading slds-m-left_medium" style ="font-size: 18px; font-weight: bold; margin-top:15px;">Filters</h2>
+            </div>
+            <div data-id = "exeTeamMemWithoutPriExcel" style="float:inline-end;">
+                <lightning-button variant="brand" class="slds-m-left_x-small slds-float_right slds-m-top_medium slds-m-right_medium" label="Export Excel" title="Export Excel" onclick={handleExportExcelAddRM} ></lightning-button>
+            </div>
+            <div style="display:flex">
+                <div class="slds-grid" style="width:100%">
+                    <div class="slds-m-around_medium slds-col slds-size_1-of-3">
+                        <lightning-input type="search" label="Company" placeholder="Search by Company Name..." onchange={handleCompanyChangeAddRM}></lightning-input>
+                    </div>
+                    <div class="slds-m-around_medium slds-col slds-size_1-of-3">
+                        <lightning-input type="search" label="Current RM" placeholder="Search the Current RM..." onchange={handleCurrentRMChangeAddRM} value={searchRM} ></lightning-input>
+                    </div>
+                    <div class="slds-m-around_medium slds-col slds-size_1-of-3">
+                        <lightning-combobox label="Territory" options={territoryOptions} onchange={handleTerritoryChangeAddRM} value={selectedTerritoryValue}></lightning-combobox>
+                    </div>
+                </div>
+            </div>
+            <div style="display:inline-block;">
+                <h2 class="dataTable-heading slds-m-left_medium" style ="font-size: 18px; font-weight: bold; margin-top:15px;">Existing Coverage (Primary)</h2>
+                <p class="slds-m-left_medium">List of Companies where the RM already has the Target Role as the Primary Role</p>
+            </div>  
+            <div class="datatable-container slds-m-around_medium slds-scrollable--y">
+                <div class="slds-box">
+                    <lightning-layout >
+                        <lightning-layout-item>
+                            <div style= "max-height: 530px; overflow-y: auto;">
+                                <lightning-datatable key-field="Id" 
+                                    data={recordsToDisplayExiPri} 
+                                    columns={ExstingcolumnsPrimary} 
+                                    hide-checkbox-column="true" 
+                                    is-editable="false" 
+                                    data-id = "exeTeamMemPri" 
+                                    sorted-by={sortedBy} 
+                                    sorted-direction={sortedDirection} 
+                                    onsort={handleSort}>
+                                </lightning-datatable>
+                        </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </div>     
+            <template if:true={filteredexistingTeamMemPri.length}>
+                <c-k-c-s_-paginator 
+                    records={filteredexistingTeamMemPri} 
+                    total-records={filteredexistingTeamMemPri.length} 
+                    onpaginatorchange={handlePaginatorChangeExiPri}
+                    data-id ="exiPriTable">
+                </c-k-c-s_-paginator>
+            </template>  
+            <div style="display:inline-block;">
+                <h2 class="dataTable-heading slds-m-left_medium" style ="font-size: 18px; font-weight: bold; margin-top:15px;">Existing Coverage (Secondary)</h2>
+                <p class="slds-m-left_medium">List of Companies where the RM already has the Target Role as the Secondary Role</p>
+            </div>
+            <div class="datatable-container slds-m-around_medium slds-scrollable--y">
+                <div class="slds-box">
+                    <lightning-layout>
+                        <lightning-layout-item>
+                            <div style= "max-height: 530px; overflow-y: auto;">
+                                <lightning-datatable key-field="Id" 
+                                    data={recordsToDisplayExiSec} 
+                                    columns={ExstingcolumnsSeconadry} 
+                                    hide-checkbox-column="true" 
+                                    is-editable="false" data-id = "exeTeamMemSec" 
+                                    sorted-by={sortedBy} 
+                                    sorted-direction={sortedDirection} 
+                                    onsort={handleSort}> 
+                                </lightning-datatable>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </div>
+            <template if:true={filteredexstingTeamMemSec.length}>
+                <c-k-c-s_-paginator 
+                    records={filteredexstingTeamMemSec} 
+                    total-records={filteredexstingTeamMemSec.length} 
+                    onpaginatorchange={handlePaginatorChangeExiSec}
+                    data-id ="exiSecTable">
+                </c-k-c-s_-paginator>
+            </template> 
+            <div style="display:inline-block;">
+                <h2 class="dataTable-heading slds-m-left_medium" style ="font-size: 18px; font-weight: bold; margin-top:15px;">Existing Coverage (Full)</h2>
+                <p class="slds-m-left_medium">List of Companies where the RM already has a Primary and Secondary Role and cannot be assigned to the Target Role</p>
+            </div>
+            <div class="datatable-container slds-m-around_medium slds-scrollable--y">
+                <div class="slds-box">
+                    <lightning-layout>
+                        <lightning-layout-item>
+                            <div style= "max-height: 530px; overflow-y: auto;">
+                                <lightning-datatable key-field="Id"
+                                    data={recordsToDisplayExiPriAndSec} 
+                                    columns={ExstingcolumnsPrimaryAndSeconadry} 
+                                    hide-checkbox-column="true" 
+                                    is-editable="false" 
+                                    data-id = "exeTeamMemPriAndSec" 
+                                    sorted-by={sortedBy} 
+                                    sorted-direction={sortedDirection} 
+                                    onsort={handleSort}> 
+                                </lightning-datatable>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </div>
+            <template if:true={filteredexistingTeamMemPriAndSec.length}>
+                <c-k-c-s_-paginator 
+                        records={filteredexistingTeamMemPriAndSec} 
+                        total-records={filteredexistingTeamMemPriAndSec.length} 
+                        onpaginatorchange={handlePaginatorChangeExiPriAndSec}
+                        data-id ="exiPriAndSecTable">
+                </c-k-c-s_-paginator>
+            </template> 
+            <div style="display:inline-block;">
+                <h2 class="dataTable-heading slds-m-left_medium" style ="font-size: 18px; font-weight: bold; margin-top:15px;">Target Coverage (New)</h2>
+                <p class="slds-m-left_medium">List of Companies where the RM is NOT already on the Coverage Team</p>
+            </div>
+            <div class="datatable-container slds-m-around_medium slds-scrollable--y">
+                <div class="slds-box">
+                    <lightning-layout>
+                        <lightning-layout-item>
+                            <div style= "max-height: 530px; overflow-y: auto;">
+                                <lightning-datatable key-field="Id" 
+                                    data={recordsToDisplayAddRM} 
+                                    columns={NewColumns} 
+                                    selected-rows={withoutRMTableSelectedRowId} 
+                                    onrowselection={handleSelectedAccount} 
+                                    data-id = "accWithoutRM" 
+                                    name ="accWithoutRM" 
+                                    sorted-by={sortedBy} 
+                                    sorted-direction={sortedDirection} 
+                                    onsort={handleSort} > 
+                                </lightning-datatable>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </div>
+            <template if:true={filteredaccountsWithoutRM.length}>
+                    <c-k-c-s_-paginator 
+                        records={filteredaccountsWithoutRM} 
+                        total-records={filteredaccountsWithoutRM.length} 
+                        onpaginatorchange={handlePaginatorChangeAddRM}
+                        selected-row-ids={withoutRMTableSelectedRowId}
+                        data-id ="withoutRMTable">
+                    </c-k-c-s_-paginator>
+            </template> 
+            <div style="display:inline-block;">
+                <h2 class="dataTable-heading slds-m-left_medium" style ="font-size: 18px; font-weight: bold; margin-top:15px;">Target Coverage (Primary)</h2>
+                <p class="slds-m-left_medium"> List of Companies where the RM is already on the Coverage Team. The Target Role will become the Primary Role and the Primary Role will become the Secondary Role</p>
+            </div>
+            <div class="datatable-container slds-m-around_medium slds-scrollable--y">
+                <div class="slds-box">
+                    <lightning-layout>
+                        <lightning-layout-item>
+                            <div style= "max-height: 530px; overflow-y: auto;">
+                                <lightning-datatable key-field="Id" 
+                                    data={recordsToDisplayAddRM1} 
+                                    columns={NewColumnsPri} 
+                                    selected-rows={WithouPrimaryTableSelectedRowId} 
+                                    onrowselection={handleSelectedPrimaryRole} 
+                                    data-id = "exeTeamMemWithoutPri" 
+                                    name ="exeTeamMemWithoutPri" 
+                                    sorted-by={sortedBy} 
+                                    sorted-direction={sortedDirection} 
+                                    onsort={handleSort} > 
+                                </lightning-datatable>
+                            </div>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </div>
+            <template if:true={filteredexistingTeamMemWithoutPri.length}>
+                <c-k-c-s_-paginator records={filteredexistingTeamMemWithoutPri} 
+                    total-records={filteredexistingTeamMemWithoutPri.length} 
+                    onpaginatorchange={handlePaginatorChangeAddRM1}
+                    selected-row-ids={WithouPrimaryTableSelectedRowId}
+                    data-id ="withoutPriTable">
+                </c-k-c-s_-paginator> 
+            </template>
+            <div style="display:inline-block;">
+                <h2 class="dataTable-heading slds-m-left_medium" style ="font-size: 18px; font-weight: bold; margin-top:15px;">Target Coverage (Secondary)</h2>
+                <p class="slds-m-left_medium">List of Companies where the RM is already on the Coverage Team. The Target Role will become the Secondary Role</p>
+            </div>
+            <div class="datatable-container slds-m-around_medium slds-scrollable--y">
+                <div class="slds-box">
+                    <lightning-layout>
+                        <lightning-layout-item>
+                            <div style= "max-height: 530px; overflow-y: auto;">
+                                <lightning-datatable key-field="Id" 
+                                    data={recordsToDisplayAddRM2} 
+                                    columns={NewColumnsSec} 
+                                    selected-rows={withoutSecondaryTableSelectedRowId} 
+                                    onrowselection={handleSelectedSecondaryRole} 
+                                    data-id = "exeTeamMemWithoutSec" 
+                                    name = "exeTeamMemWithoutSec" 
+                                    sorted-by={sortedBy} 
+                                    sorted-direction={sortedDirection} 
+                                    onsort={handleSort}> 
+                                </lightning-datatable>
+                            </div> 
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </div>
+            </div>
+            <template if:true={filteredexstingTeamMemWithoutSec.length}>
+                <c-k-c-s_-paginator records={filteredexstingTeamMemWithoutSec} 
+                    total-records={filteredexstingTeamMemWithoutSec.length} 
+                    onpaginatorchange={handlePaginatorChangeAddRM2}
+                    selected-row-ids={withoutSecondaryTableSelectedRowId}
+                    data-id ="withoutSecTable">
+                </c-k-c-s_-paginator> 
+            </template> 
+            <div class ="slds-grid slds-grid_align-spread slds-p-around_small">
+                <div class="slds-col">
+                    <lightning-button label="Cancel" onclick={handleCancel} variant="neutral"></lightning-button>
+                </div>
+                <div class="slds-col slds-text-align_right">
+                    <lightning-button label="Previous" onclick={handlePrevious} variant="neutral" ></lightning-button>
+                    <lightning-button label="Submit" onclick={handleSave} variant="brand" class = "slds-m-left_small"></lightning-button>
+                </div>
+            </div>
+        </lightning-card>
+    </template>
+    <template if:true={showRemoveRMscreen} >
+        <lightning-card title="Remove RM" icon-name="standard:team_member">
+            <div class="datatable-container slds-m-around_medium">
+                <lightning-layout >
+                    <lightning-layout-item class="slds-col slds-size_1-of-1 slds-m-right_medium">
+                        <label for="searchField" class="slds-form-element__label slds-text-title_bold">
+                        Filters
+                        </label> 
+                    </lightning-layout-item>
+                </lightning-layout>
+                <lightning-layout >
+                    <lightning-layout-item class="slds-col slds-size_2-of-6 slds-m-right_medium">
+                        <lightning-input type="search" label="Company" placeholder="Search by Company Name..." onchange={handleCompanyChange} value={searchKey} ></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item class="slds-col slds-size_2-of-6 slds-m-right_medium">
+                        <lightning-input type="search" label="Current RM" placeholder="Search the current RM..." onchange={handleCurrentRMChange} value={searchcurrentRM} ></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item class="slds-col slds-size_2-of-6m ">
+                        <lightning-combobox label="Territory" options={territoryOptions} onchange={handleTerritoryChangeRM} value={selectedTerritoryValue}></lightning-combobox>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+            <div class="datatable-container slds-m-around_medium">
+                <lightning-layout >
+                    <lightning-layout-item class="slds-col slds-size_12-of-12">
+                        <div style="display:inline-block;">
+                            <h2 class="dataTable-heading " style ="font-size: 18px; font-weight: bold;">Existing Coverage</h2>
+                            <p>List of Companies where the Target RM has a Primary and/or Secondary Role on the Coverage Team</p>
+                        </div>
+                        <div style="float:inline-end;">
+                            <lightning-button variant="brand" class="slds-m-left_x-small slds-float_right" label="Export Excel" title="Export Excel" onclick={handleExportExcel}></lightning-button>
+                        </div>
+                        <div  class="slds-box datatable-container slds-m-around_medium slds-scrollable--y" style="max-height: 530px; overflow-y: auto;">
+                            <template if:true={recordsToDisplay.length}>
+                                <lightning-datatable key-field="Id" 
+                                    data={recordsToDisplay} 
+                                    columns={columnsOnRemoveRM} 
+                                    selected-rows={selectedCompanyIds}
+                                    onrowselection={handleSelectedRows} 
+                                    sorted-by={sortBy}
+                                    sorted-direction={sortDirection}
+                                    onsort={doSorting}> 
+                                </lightning-datatable>
+                            </template>
+                            <template if:false={recordsToDisplay.length}>
+                                <div class="slds-align_absolute-center slds-p-around_medium" style ="margin-top:30px;">
+                                    No records found.
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+            <c-k-c-s_-paginator 
+                records={filteredcompaniesWithRM} 
+                total-records={filteredcompaniesWithRM.length} 
+                onpaginatorchange={handlePaginatorChange}
+                selected-row-ids={selectedCompanyIds}
+                page-size="100">
+            </c-k-c-s_-paginator>
+            <!--  -->
+        </lightning-card>
+        <div class ="slds-grid slds-grid_align-spread slds-p-around_small">
+            <div class="slds-col">
+                <lightning-button label="Cancel" onclick={handleCancel} variant="neutral"></lightning-button>
+            </div>
+            <div class="slds-col slds-text-align_right">
+                <lightning-button label="Previous" onclick={handlePrevious} variant="neutral" ></lightning-button>
+                <lightning-button label="Submit" onclick={handleRemoveLogic} variant="brand" class = "slds-m-left_small"></lightning-button>
+            </div>
+        </div>
+    </template>
+    <template if:true={showThirdScreen}>
+        <section role="diaalog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Confirmation</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p>{newRMName} will be added to {selectedRowsCount} Coverage Teams. Are you sure you want to proceed?</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="No" onclick={handleNoAddRM} variant="neutral" class="slds-float_left"></lightning-button>
+                    <lightning-button label="Yes" onclick={handleConfirmAddRM} variant="brand"></lightning-button>
+                </footer>
+            </div>
+          
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <template if:true={showRemoveConfirmation}>
+        <section role="diaalog" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Confirmation</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p>Are you sure you want to remove the account team member for all the selected companies?</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="No" onclick={handleNo} variant="neutral" class="slds-float_left"></lightning-button>
+                    <lightning-button label="Yes" onclick={handleRemoveConfirm} variant="brand"></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

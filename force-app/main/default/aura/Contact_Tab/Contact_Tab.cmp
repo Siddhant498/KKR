@@ -1,0 +1,3 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="public">
+	<CT_UI:LEXSmartTabs SmartLists="External_Contacts;Internal_Contacts;FA_Contacts;Mailing_Only_Contacts;Bounced_Contacts" manageFor="true" showHeader="false" manageForFilter="" parameters="containerType=Regular"/>
+</aura:component>

@@ -1,0 +1,4 @@
+<apex:page standardController="Contact">
+    <apex:outputPanel style="text-align:center;font-size:15px;color:white;background-color:red;display:block;" rendered="{!Contact.Recordtype.Name = 'CPG Contact'}">CPG Contact</apex:outputPanel>
+<apex:outputPanel style="text-align:center;font-size:15px;color:white;background-color:red;display:block;" rendered="{!Contact.Recordtype.Name =='FA Contact' && Contact.RIO_Contact__c == false}">CPG FA Contact</apex:outputPanel>
+</apex:page>

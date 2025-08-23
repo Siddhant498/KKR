@@ -1,0 +1,65 @@
+<!--
+  @description       : 
+  @author            : william.hawkins@cloudtheoryinc.com
+  @group             : 
+  @last modified on  : 2020-11-25
+  @last modified by  : william.hawkins@cloudtheoryinc.com
+  Modifications Log 
+  Ver   Date         Author                               Modification
+  1.0   2020-11-25   william.hawkins@cloudtheoryinc.com   Initial Version
+-->
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader,lightning:actionOverride" access="global" controller="GICS_ModalController">
+    <aura:html tag="style">
+        .slds-p-around--medium {
+        padding: 0rem !important;
+        }
+        .slds-modal__content{
+        overflow-y:hidden !important;
+        height:unset !important;
+        max-height:unset !important;
+        }
+        .cuf-content {
+        padding: 0 0rem !important;
+        }
+    </aura:html>
+    <aura:handler name="xnOptionsEvent" event="c:GICS_Event" action="{!c.processXNEvent}"/>
+    <aura:attribute access="private" name="currentTags" type="String[]" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="recordId" type="Id" />
+    <aura:attribute name="loaded" type="Boolean" default="false" />
+    <aura:attribute name="loadingVar" type="Boolean" default="true" />
+
+    <aura:attribute name="showSpinner" type="Boolean" default="true"/>
+    <aura:if isTrue="{! v.showSpinner }">
+        <lightning:spinner class="slds-align_absolute-center" alternativeText="Loading" size="medium"/>
+    </aura:if>
+
+    <div class="modal-header slds-modal__header slds-size_1-of-1">
+        <span>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-medium-size_1-of-12">
+                    <aura:if isTrue="{!v.loadingVar}">
+
+                        <aura:set attribute="else">
+                              <lightning:helptext
+                                      content="GICS Code is used in multiple business workflows, including Fund and SPN portfolio construction, as well as analysis of sourcing activity distribution in the pipeline from a sector perspective."
+                              />
+                        </aura:set>
+                    </aura:if>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-medium-size_11-of-12">
+                    <h4 class="title slds-text-heading--medium">GICS Code [Global Industry Classification Standard]</h4>
+                </div>
+            </div>
+        </span>
+    </div>
+    <!-- <div class="slds-grid slds-wrap slds-p-around_x-small slds-m-bottom_medium"> -->
+    <!-- <c:GICS_Options aura:id="GICSOptions"/> -->
+    {!v.body}
+    <div class="modal-footer slds-modal__footer slds-size_1-of-1">
+        <lightning:button variant="Brand" class="slds-button" label="Save" onclick="{!c.SaveGICS}"/>
+        <lightning:button variant="Neutral" class="slds-button" label="Cancel" onclick="{!c.handleExit}"/>
+    </div>
+
+
+</aura:component>

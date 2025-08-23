@@ -1,0 +1,220 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner size="large" alternative-text="Loading"></lightning-spinner>
+    </template>
+
+    <div class="modal-header slds-modal__header slds-size_1-of-1">
+        <span>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-small-size_1-of-2 slds-medium-size_11-of-12">
+                    <h4 class="title slds-text-heading--medium">New {recordTypeName}</h4>
+                </div>
+            </div>
+        </span>
+    </div>
+
+    <div class="slds-scrollable scrollerSize">
+        <lightning-record-edit-form object-api-name="CT_PE__Activity__c" record-type-id={interaction.RecordTypeId} onsubmit={onRecordEditFormSubmit}>
+            <div class="slds-grid slds-gutters slds-wrap slds-p-around_medium">
+                <template if:true={isMeeting}>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <lightning-input-field field-name="Name" required></lightning-input-field>
+                        <lightning-input-field field-name="Interaction_Type_CPG__c" required value="Call"></lightning-input-field>
+                        <lightning-input-field field-name="Interaction_Sub_Type__c"></lightning-input-field>
+                        <lightning-input-field field-name="CT_PE__Start_Date_Time__c" required value={startDateTime}></lightning-input-field>
+                        <lightning-input-field field-name="CT_PE__End_Date_Time__c" required value={endDateTime}></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                        <template if:true={isActivityTypeRequired}>
+                            <lightning-input-field field-name="Activity_Type__c" required></lightning-input-field>
+                        </template>
+                        <template if:false={isActivityTypeRequired}>
+                            <lightning-input-field field-name="Activity_Type__c"></lightning-input-field>
+                        </template>
+                        <template if:true={showInteractionReason}>
+                            <lightning-input-field field-name="Interaction_Reason__c"></lightning-input-field>
+                        </template>
+                        <template if:true={showAudience}>
+                            <lightning-input-field field-name="Audience__c"></lightning-input-field>
+                        </template>
+                        <template if:true={showCPGCInteractionFields}>
+                            <lightning-input-field field-name="Number_of_Manually_Captured_Attendees__c"></lightning-input-field>
+                            <lightning-input-field field-name="Number_of_End_Clients__c"></lightning-input-field>
+                        </template>
+                        <lightning-input-field field-name="Location__c"></lightning-input-field>
+                    </div>
+                </template>
+                <template if:true={isTask}>
+                    <div class="slds-col slds-size_1-of-1">
+                        <lightning-input-field field-name="Name" required></lightning-input-field>
+                        <lightning-input-field field-name="CT_PE__Due_Date__c" required></lightning-input-field>
+                        <lightning-input-field field-name="Status_CPG__c" required></lightning-input-field>
+                    </div>
+                </template>
+            </div>
+
+            <template if:true={showEmailBody}>
+                <div class="slds-grid slds-grid_vertical">
+                    <div class="slds-col slds-size_1-of-1 slds-p-top_medium">
+                        <span>
+                            <h3 class="slds-section__title slds-theme_shade">
+                                <span class="slds-truncate slds-p-horizontal_small" title="Section Title">Meeting Notes</span>
+                            </h3>
+                        </span>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-p-around_medium">
+                        <lightning-input-field field-name="CT_PE__Email_Body__c" required></lightning-input-field>
+                    </div>
+                </div>
+            </template>
+
+            <template if:true={showDescription}>
+                <div class="slds-grid slds-grid_vertical">
+                    <div class="slds-col slds-size_1-of-1 slds-p-top_medium">
+                        <span>
+                            <h3 class="slds-section__title slds-theme_shade">
+                                <span class="slds-truncate slds-p-horizontal_small" title="Section Title">Description</span>
+                            </h3>
+                        </span>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-p-around_medium">
+                        <lightning-input-field field-name="CT_PE__Description__c" required></lightning-input-field>
+                    </div>
+                </div>
+            </template>
+
+            <div class="slds-grid slds-grid_vertical slds-hide">
+                <div class="slds-col slds-size_1-of-1 slds-hide">
+                    <button type="submit" label="Save" data-id="btnSubmitForm"></button>
+                </div>
+            </div>
+        </lightning-record-edit-form>
+
+        <div class="slds-grid slds-grid_vertical">
+            <div class="slds-col slds-p-top_medium">
+                <span>
+                    <h3 class="slds-section__title slds-theme_shade">
+                        <span class="slds-truncate slds-p-horizontal_small" title="Section Title">Relationships</span>
+                    </h3>
+                </span>
+            </div>
+            <div class="slds-col slds-p-around_medium">
+                <c-lookup
+                    name="employeeLookup"
+                    label={employeeLookup.label}
+                    placeholder="Search..."
+                    selection={employeeLookup.selectedIds}
+                    errors={employeeLookup.errors}
+                    onsearch={handleLookupSearch}
+                    onselectionchange={handleLookupSelectionChange}
+                    is-multi-entry
+                    required
+                >
+                </c-lookup>
+
+                <c-lookup
+                    name="contactLookup"
+                    label={contactLookup.label}
+                    placeholder="Search..."
+                    selection={contactLookup.selectedIds}
+                    errors={contactLookup.errors}
+                    onsearch={handleLookupSearch}
+                    onselectionchange={handleLookupSelectionChange}
+                    is-multi-entry
+                >
+                </c-lookup>
+
+                <template if:true={isMeeting}>
+                    <c-lookup
+                        name="companyLookup"
+                        label={companyLookup.label}
+                        placeholder="Search..."
+                        selection={companyLookup.selectedIds}
+                        errors={companyLookup.errors}
+                        onsearch={handleLookupSearch}
+                        onselectionchange={handleLookupSelectionChange}
+                        is-multi-entry
+                        required
+                    >
+                    </c-lookup>
+                </template>
+                <template if:false={isMeeting}>
+                    <c-lookup
+                        name="companyLookup"
+                        label={companyLookup.label}
+                        placeholder="Search..."
+                        selection={companyLookup.selectedIds}
+                        errors={companyLookup.errors}
+                        onsearch={handleLookupSearch}
+                        onselectionchange={handleLookupSelectionChange}
+                        is-multi-entry
+                    >
+                    </c-lookup>
+                </template>
+
+                <template if:true={showProducts}>
+                    <div class="requiredAsterisk">* </div>
+                    <div class="slds-form-element__label">Products</div>
+                    <c-lookup
+                    name="fundLookup"
+                    label={fundLookup.label}
+                    placeholder="Search..."
+                    selection={fundLookup.selectedIds}
+                    errors={fundLookup.errors}
+                    onsearch={handleLookupSearch}
+                    onselectionchange={handleLookupSelectionChange}
+                    is-multi-entry
+                    variant="label-hidden"
+                    >
+                    </c-lookup>
+                </template>
+
+
+                <template if:true={showFunds}>
+                    <c-lookup
+                        name="fundLookup"
+                        label={fundLookup.label}
+                        placeholder="Search..."
+                        selection={fundLookup.selectedIds}
+                        errors={fundLookup.errors}
+                        onsearch={handleLookupSearch}
+                        onselectionchange={handleLookupSelectionChange}
+                        is-multi-entry
+                    >
+                    </c-lookup>
+                </template>
+
+                <c-lookup
+                    name="oppLookup"
+                    label={oppLookup.label}
+                    placeholder="Search..."
+                    selection={oppLookup.selectedIds}
+                    errors={oppLookup.errors}
+                    onsearch={handleLookupSearch}
+                    onselectionchange={handleLookupSelectionChange}
+                    is-multi-entry
+                >
+                </c-lookup>
+
+                <template if:true={showBranches}>
+                    <c-lookup
+                        name="branchLookup"
+                        label={branchLookup.label}
+                        placeholder="Search..."
+                        selection={branchLookup.selectedIds}
+                        errors={branchLookup.errors}
+                        onsearch={handleLookupSearch}
+                        onselectionchange={handleLookupSelectionChange}
+                        is-multi-entry
+                    >
+                    </c-lookup>
+                </template>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer slds-modal__footer slds-size_1-of-1">
+        <lightning-button variant="Neutral" class="slds-button" label="Cancel" onclick={onCancel}></lightning-button>
+        <lightning-button variant="Brand" class="slds-button" label={saveButtonLabel} onclick={onSave}></lightning-button>
+    </div>
+</template>

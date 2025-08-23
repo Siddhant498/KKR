@@ -1,0 +1,190 @@
+<template>
+    <lightning-card>
+     <lightning-record-edit-form object-api-name="KCS_Activity__c"  density="comfy">
+        <div class={className1}>
+            <div class={className}>
+                <p class="slds-text-title_bold headerLine slds-var-p-top_medium slds-border_bottom">
+                    Highlights</p>
+                    <div class="slds-box slds-box_x-small">
+                <lightning-card title="Subject" >
+                    <lightning-input-field field-name="KCS_Subject_Line_Prefix__c" value={subjectValue} disabled="true" required>
+                    </lightning-input-field>
+                    <lightning-input-field field-name="KCS_Append_to_Subject__c" value={subjectOutlook}>
+                    </lightning-input-field>
+                </lightning-card>
+            </div>
+                    <lightning-input-field field-name="KCS_Originator__c" value={userName}
+                                     data-id="originator"  required>
+                    </lightning-input-field>
+                    <template if:true={outlookFlag}>
+                        <lightning-input-field field-name="KCS_ActivityDate__c" onchange={handleDateChange} value={parsedStartDateTime}>
+                        </lightning-input-field>
+                        <lightning-input-field field-name="KCS_End_Date_Time__c" value={parsedEndDateTime}>
+                        </lightning-input-field>
+                    </template>
+                    <template if:false={outlookFlag}>
+                        <lightning-input-field field-name="KCS_ActivityDate__c" onchange={handleDateChange}>
+                        </lightning-input-field>
+                        <lightning-input-field field-name="KCS_End_Date_Time__c" >
+                        </lightning-input-field>
+                    </template>
+                    
+                    <lightning-input-field field-name="KCS_Country__c">
+                    </lightning-input-field>
+                    <lightning-input-field field-name="KCS_Location__c">
+                    </lightning-input-field>
+
+                    <lightning-input-field field-name="KCS_Meeting_Type__c" onchange={handleActMeetingType} required>
+                    </lightning-input-field>
+                    
+                    <lightning-input-field field-name="KCS_Meeting_Format__c" required>
+                    </lightning-input-field>
+
+                    <template if:true={outlookFlag}>
+                        <lightning-input-field field-name="KCS_Notes__c">
+                        </lightning-input-field>
+                        
+                        <lightning-input-field field-name="KCS_Meeting_Details__c" value={messageMeetingDetails} >
+                        </lightning-input-field>
+                        
+                    </template>
+                    
+                    
+                    
+                   
+                  
+                                     
+            </div>
+            <div class={className}>
+                <p class="slds-text-title_bold headerLine slds-var-p-top_medium slds-border_bottom">
+                    Attendees</p>
+                    <c-kcs-acc-search-multi-select
+                parent-record-id = {accountId}
+                object-name = 'Account' 
+                label = 'Related Companies'
+                placeholder = 'Search for Related Companies'
+                data-custom-id="account"
+                att-from-outlook = {attendees}
+                onaccselected = {handleAccRecords}
+                onchangeidentified={changesIdentified}
+                ></c-kcs-acc-search-multi-select>
+
+                <template if:true={showSpinner}>
+                    <!-- <div class="slds-is-relative"> -->
+                    <lightning-spinner alternative-text="Publishing" size="large"></lightning-spinner>
+                <!-- </div> -->
+                </template>
+                
+                <c-kcs-int-att-search-multi-select 
+                object-name = 'Contact' 
+                parent-record-id = {intContactId}                
+                att-from-outlook = {attendees}
+                label = 'Internal Attendees'
+                placeholder = 'Search the Name of Internal Attendees'
+                onintselected={handleIntRecords}
+                onsendid={handleId}
+                onchangeidentified={changesIdentified}
+                ></c-kcs-int-att-search-multi-select>
+<!--parent-record-id = {contactId} -->
+                <c-kcs-ext-att-search-multi-select  
+                object-name = 'Contact'
+                parent-record-id = {extContactId}
+                selected-acc-ids = {selectedAccountIds}
+                att-from-outlook = {attendees}
+                label = 'External Attendees'
+                placeholder = 'Search the Name of External Attendees'
+                onextselected={handleExtRecords}
+                onsendid={handleId}
+                onchangeidentified={changesIdentified}
+                is-required={externalAttendeesRequired}
+                ></c-kcs-ext-att-search-multi-select >
+
+            <template if:true={isDataLoaded}>
+                <c-kcs-product-search-multi-select  
+                object-name = 'KCS_Fund_Product__c'
+                label = 'Related Products'
+                placeholder = 'Search for Related Products'
+                onpdtselected={handlePdtRecords}
+                onchangeidentified={changesIdentified}
+                oninitialproductrequired = {handleInitialProduct}
+                ></c-kcs-product-search-multi-select >
+            </template>
+
+                <div class="slds-m-around_small">    
+                    <template if:true={isProjectLotus}>
+                        <lightning-input-field field-name="KCS_Severity__c"  required onchange={handleSeverity}>
+                        </lightning-input-field>
+                        <label class="custom-checkbox-label" style="display: flex; align-items: center;">
+                            <lightning-input-field class="custom-checkbox-input" field-name="KCS_2024_commitment_s_likely_to_be__c" variant="label-hidden"></lightning-input-field>
+                            <div class="slds-form-element__label" style="margin-left: 10px;">
+                                2024 commitment(s) likely to be delayed (please tag all relevant pipelines affected above)
+                            </div>
+                        </label>               
+                    </template>
+                </div> 
+                
+                <c-kcs-opp-search-multi-select
+                object-name = 'Opportunity'
+                from-opp = true
+                parent-record-id = {oppId}
+                selected-account-ids = {selectedAccountIds}
+                selected-acc-ids = {selectedAccIds}
+                selected-prdt-ids = {selectedPrdtIds}
+                com-removed = {comRemoved}
+                prdt-removed = {prdtRemoved}
+                label = 'Related Pipelines'
+                placeholder = 'Search for Related Pipelines'
+                onselected={handleRecords}
+                onsendid={handleId}
+                onchangeidentified={changesIdentified}
+                ></c-kcs-opp-search-multi-select>
+
+                
+                <!--Added as a Part Of Story KS1-3085 -->
+                <div class="slds-m-around_small">     
+                    <label class="custom-checkbox-label" style="display: flex; align-items: center;">
+                        <lightning-input-field class="custom-checkbox-input" field-name="KCS_Servicing_Related__c" variant="label-hidden">
+                        </lightning-input-field>
+                        <div class="slds-form-element__label" style="margin-left: 10px;">
+                            Servicing Related
+                        </div>
+                    </label>
+                </div>
+                <!-- Ending the logic for Story KS1-3085-->
+            </div>
+            <div class={className}>
+                <p class="slds-text-title_bold headerLine slds-var-p-top_medium slds-border_bottom">
+                        Notification List</p>
+                <c-kcs-notification
+                onsenddata={handleDataFromChild}
+                primary-account={primaryAccId}
+                int-att-from-parent={allIntSelectedRecordSet}
+                prjt-lotus-from-parent={projectLotus}
+                onupdateids={handleUpdateIds}
+                selected-id-int-from-parent={idsListForChild}
+                onfilteredresultupdate = {handleFilteredResultUpdate}
+                deleted-value-int = {deletedIds}
+                onchangeidentified={changesIdentified}>
+                </c-kcs-notification>
+
+                <div class="slds-col">
+                    <lightning-button class="slds-m-right_medium" variant="brand" label="Save Interaction" name="Save_As_Draft" onclick={handleSubmit}> </lightning-button>
+                    <lightning-button class="slds-m-center_medium" variant="brand"  label="Save & Email Interaction" name="Publish" onclick={handleSubmit}></lightning-button> 
+                     </div>
+
+                
+            </div>
+            
+    </div> 
+    <template if:false={outlookFlag}>
+        <lightning-input-field field-name="KCS_Notes__c">
+        </lightning-input-field>
+        <lightning-input-field field-name="KCS_Meeting_Details__c" >
+        </lightning-input-field>
+    </template>    
+   
+    </lightning-record-edit-form>
+
+</lightning-card>
+
+</template>

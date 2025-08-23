@@ -1,0 +1,1 @@
+{"requiredAttendees":[{"name":"Test Conn","email":"test@ga.com"}],"optionalAttendees":[{"name":"Test Conn1","email":"testuser@kkr.com.invalid"}]}

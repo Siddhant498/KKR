@@ -1,0 +1,6 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" >
+        <header class="slds-modal__header slds-card slds-theme_success slds-theme_alert-texture">
+            <h1 class="slds-text-heading_medium" id="prompt-heading-id">Please ensure the Law Firm has been approved</h1>
+            <h2 class="slds-text-heading_small" id="prompt-sub-id">To request approval for a law firm, select the 'Add Law Firm' button</h2>
+        </header>    
+</aura:component>

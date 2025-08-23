@@ -1,0 +1,9 @@
+<aura:component description="New_IC_Note_REE" implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader,lightning:actionOverride"
+                access="public" controller="New_IC_Note_Ctrl">
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <div class="slds-align_absolute-center">
+        <h2><i>Retrieving IC Members...</i></h2>
+        <lightning:spinner variant="brand" alternativeText="Retrieving IC Members..."/>
+    </div>
+</aura:component>

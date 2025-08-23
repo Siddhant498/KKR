@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>checking conditions to create Approval contact change request records</description>
+        <name>CheckApproval</name>
+        <label>Check for Approval</label>
+        <locationX>336</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>CheckArchiveRecords</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Approval</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>FormulaTocheckApproval</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Change_Request_Record</targetReference>
+            </connector>
+            <label>Approval</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>checking conditions to create archive contact change request records</description>
+        <name>CheckArchiveRecords</name>
+        <label>CheckArchiveRecords</label>
+        <locationX>336</locationX>
+        <locationY>731</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CheckArchive</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Formula_Archive</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>FetchContactChangeRequest</targetReference>
+            </connector>
+            <label>CheckArchive</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Checking ContactChangeRequest status is Pending, if not create a ContactChangeRequest record</description>
+        <name>CheckContactChangeRequest</name>
+        <label>CheckContactChangeRequest</label>
+        <locationX>182</locationX>
+        <locationY>947</locationY>
+        <defaultConnector>
+            <targetReference>updateArchivetoOldValue</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>CheckIfContactChangeRequestIsPending</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>FetchContactChangeRequest.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>CreateChangeRequestArchiveRecords</targetReference>
+            </connector>
+            <label>CheckIfContactChangeRequestIsPending</label>
+        </rules>
+    </decisions>
+    <description>Added INTL Profile, update for portal email, RIO contact conditions, username condition</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Formula_Archive</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+	OR(
+        {!$Profile.Name} = &apos;KCS-RM&apos;, 
+        {!$Profile.Name} = &apos;KCS-Business Strategy&apos;, 
+        {!$Profile.Name} = &apos;KCS-Product Strategy&apos;
+    ),
+	OR(
+        {!$Record.RIO_Contact__c} = TRUE,
+        {!$Record__Prior.RIO_Contact__c} = TRUE
+    ),
+    ISCHANGED({!$Record.Archived__c}),
+    {!$Record.RecordType.Name} = &quot;External Contact&quot;,    
+    {!$Record.Account.RecordType.Name} = &quot;CKA&quot;,
+    NOT(ISBLANK({!$Record.Account.CKA_ID__c}))
+)</expression>
+    </formulas>
+    <formulas>
+        <name>FormulaTocheckApproval</name>
+        <dataType>Boolean</dataType>
+        <expression>AND( OR(
+    AND(
+OR(
+       {!$Record.RIO_Override__c},
+{!$Record.Web_Access__c} = TRUE),
+        {!$Record.Archived__c} = FALSE,
+        {!$Record.Deleted__c} = FALSE
+    ), 
+    AND(
+        OR(
+            {!$Record.Account.RecordType.Name} = &apos;CKA&apos;,
+            {!$Record.Account.Name} = &quot;KKR&quot;,
+            {!$Record.Account.RecordType.Name} = &quot;FA&quot;
+        ),
+        AND(
+            {!$Record.RecordType.Name}  != &apos;CPG Contact&apos;,
+            {!$Record.RecordType.Name} != &apos;FA Contact&apos;,
+            {!$Record.Archived__c} = FALSE,
+            {!$Record.Deleted__c} = FALSE
+        )
+    ),
+    {!$Record.RecordType.Name} = &quot;Internal Contact&quot;
+) = TRUE,OR( ISCHANGED({!$Record.Portal_Email__c}), ISCHANGED({!$Record.FirstName}), ISCHANGED({!$Record.LastName}), ISCHANGED({!$Record.Portal_Username__c}) ), OR( {!$UserRole.DeveloperName} = &apos;Institutional&apos;, {!$UserRole.DeveloperName} = &apos;Private_Wealth&apos;, {!$Profile.Name} = &apos;Private Wealth INTL&apos;, {!$Profile.Name} = &apos;KCS-RM&apos;, {!$Profile.Name} = &apos;KCS-Product Strategy&apos;, {!$Profile.Name} = &apos;KCS-Business Strategy&apos;))</expression>
+    </formulas>
+    <formulas>
+        <name>PreviousEmail</name>
+        <dataType>String</dataType>
+        <expression>&quot;P: &quot; + {!$Record__Prior.Portal_Email__c} + 
+BR() +
+&quot;C: &quot; + {!$Record__Prior.Email} +
+BR() + 
+&quot;U: &quot; + {!$Record__Prior.Portal_Username__c}</expression>
+    </formulas>
+    <interviewLabel>Contact Flow - After Update - Revert and Create Change Request {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact Flow - After Update - Revert and Create Change Request</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Change_Request_Record</name>
+        <label>Create Change Request Record</label>
+        <locationX>204</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>Revert_Changes_Update</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Contact__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>NewEmail__c</field>
+            <value>
+                <elementReference>$Record.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>NewFirstName__c</field>
+            <value>
+                <elementReference>$Record.FirstName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>NewLastName__c</field>
+            <value>
+                <elementReference>$Record.LastName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PreviousEmail__c</field>
+            <value>
+                <elementReference>PreviousEmail</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PreviousFirstName__c</field>
+            <value>
+                <elementReference>$Record__Prior.FirstName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>PreviousLastName__c</field>
+            <value>
+                <elementReference>$Record__Prior.LastName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RequestType__c</field>
+            <value>
+                <stringValue>Approval</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Requestor__c</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contact_Change_Request__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <description>Create records in &apos;Change Request&apos; object</description>
+        <name>CreateChangeRequestArchiveRecords</name>
+        <label>Create Change Request Archive Records</label>
+        <locationX>50</locationX>
+        <locationY>1055</locationY>
+        <connector>
+            <targetReference>updateArchivetoOldValue</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>ApprovalEmail__c</field>
+            <value>
+                <stringValue>N/A</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ApprovalFirstName__c</field>
+            <value>
+                <stringValue>N/A</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>ApprovalLastName__c</field>
+            <value>
+                <stringValue>N/A</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Archived_Unarchived_Reason__c</field>
+            <value>
+                <elementReference>$Record.Archived_Unarchived_Reason__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Contact__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RequestType__c</field>
+            <value>
+                <stringValue>Archive</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RequestorID__c</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Requestor__c</field>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Contact_Change_Request__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <description>Fetching ContactChangeRequest recods</description>
+        <name>FetchContactChangeRequest</name>
+        <label>FetchContactChangeRequest</label>
+        <locationX>182</locationX>
+        <locationY>839</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>CheckContactChangeRequest</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Contact__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Pending</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact_Change_Request__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Status__c</queriedFields>
+        <queriedFields>Contact__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Revert_Changes_Update</name>
+        <label>Revert Changes</label>
+        <locationX>204</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>CheckArchiveRecords</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>FirstName</field>
+            <value>
+                <elementReference>$Record__Prior.FirstName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>LastName</field>
+            <value>
+                <elementReference>$Record__Prior.LastName</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Portal_Email__c</field>
+            <value>
+                <elementReference>$Record__Prior.Portal_Email__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Portal_Username__c</field>
+            <value>
+                <elementReference>$Record__Prior.Portal_Username__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>updateArchivetoOldValue</name>
+        <label>updateArchivetoOldValue</label>
+        <locationX>182</locationX>
+        <locationY>1247</locationY>
+        <inputAssignments>
+            <field>Archived__c</field>
+            <value>
+                <elementReference>$Record__Prior.Archived__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>210</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>CheckApproval</targetReference>
+        </connector>
+        <object>Contact</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

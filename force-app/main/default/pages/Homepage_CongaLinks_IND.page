@@ -1,0 +1,9 @@
+<apex:page showHeader="false" sidebar="false" lightningStylesheets="true">
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004QJBi&QueryId=[L2NDP]a1F1H000005yfW7,[L2NDN]a1F1H000005yfWC,[LAP]a1F1H000005yfWH,[LAN]a1F1H000005yfWM,[L3MP]a1F1H000005yfWR,[L3MN]a1F1H000005yfWW,[L6M]a1F1H000005yfXZ,[LSC]a1F1H000005yfWg,[LDEAD]a1F1H000005yfWb,[MEX]a1F1H000005yfWl,[M2NDP]a1F1H000005yfWq,[M2NDN]a1F1H000005yfWv,[MAPN]a1F1H000005yfX0,[MAPP]a1F1H000005yfX5,[MANP]a1F1H000005yfXA,[M6M]a1F1H000005yfXF,[M12M]a1F1H000005yfXK,[MOI]a1F1H000005yfXP,[MDEAD]a1F1H000005yfXU&TemplateId=a1N1H000002YE4o&DS7=3&FP0=1&DefaultPDF=1" 
+               id="AMPE_Industrial_Tracker_PDF" 
+               target="_blank">
+           AMPE Industrial Tracker (PDF)
+       </apex:outputLink>
+   </div>
+</apex:page>

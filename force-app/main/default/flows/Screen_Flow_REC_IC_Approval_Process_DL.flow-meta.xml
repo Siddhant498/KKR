@@ -1,0 +1,833 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Show_Success_Toast</name>
+        <label>Show Success Toast</label>
+        <locationX>402</locationX>
+        <locationY>1574</locationY>
+        <actionName>c:LEX_ShowToastFlow</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>mode</name>
+            <value>
+                <stringValue>dismissable</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>duration</name>
+            <value>
+                <stringValue>5</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>message</name>
+            <value>
+                <stringValue>Document uploaded for approval!</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>type</name>
+            <value>
+                <stringValue>success</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>c:LEX_ShowToastFlow</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Deal_Team_Ids</name>
+        <label>Assign Deal Team Ids</label>
+        <locationX>490</locationX>
+        <locationY>1238</locationY>
+        <assignmentItems>
+            <assignToReference>DealTeamid</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Set_Deal_Team_Member_Id.Contact_Employee_ID__c</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>FullDealTeamID</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>DealTeamid</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>FullDealTeamID</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>;</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Set_Deal_Team_Member_Id</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>No_Approval_Level</name>
+        <label>No Approval Level</label>
+        <locationX>292</locationX>
+        <locationY>278</locationY>
+        <defaultConnector>
+            <targetReference>IC_Approval_Request</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Approval_Level_Not_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Deal.Approval_Level_REC__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>ApprovalLevelNotFound</targetReference>
+            </connector>
+            <label>Approval Level Not Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Uploaded_Files</name>
+        <label>Uploaded Files?</label>
+        <locationX>534</locationX>
+        <locationY>878</locationY>
+        <defaultConnector>
+            <targetReference>Error</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Uploaded</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Find_Files_in_Deal_Doc.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Deal_Team_Members</targetReference>
+            </connector>
+            <label>Uploaded?</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>DealRegion</name>
+        <dataType>String</dataType>
+        <expression>CASE(
+{!Get_Deal.Re__c},
+&quot;Europe&quot;, &quot;Europe&quot;,
+&quot;Benelux&quot;, &quot;Europe&quot;,
+&quot;Eastern Europe&quot;, &quot;Europe&quot;,
+&quot;Iberia&quot;, &quot;Europe&quot;,
+&quot;Nordics&quot;, &quot;Europe&quot;,
+&quot;Argentina&quot;, &quot;South America&quot;,
+&quot;Armenia&quot;, &quot;Asia&quot;,
+&quot;Australia&quot;, &quot;Oceania&quot;,
+&quot;Austria&quot;, &quot;Europe&quot;,
+&quot;Azerbaijan&quot;, &quot;Asia&quot;,
+&quot;Bahamas&quot;, &quot;Central America&quot;,
+&quot;Bahrain&quot;, &quot;Middle East&quot;,
+&quot;Bangladesh&quot;, &quot;Asia&quot;,
+&quot;Barbados&quot;, &quot;Central America&quot;,
+&quot;Belarus&quot;, &quot;Europe&quot;,
+&quot;Belgium&quot;, &quot;Europe&quot;,
+&quot;Belize&quot;, &quot;Central America&quot;,
+&quot;Bolivia&quot;, &quot;South America&quot;,
+&quot;Bosnia and Herzegovina&quot;, &quot;Europe&quot;,
+&quot;Botswana&quot;, &quot;Africa&quot;,
+&quot;Brazil&quot;, &quot;South America&quot;,
+&quot;Bulgaria&quot;, &quot;Europe&quot;,
+&quot;Burma&quot;, &quot;Southeast Asia&quot;,
+&quot;Cambodia&quot;, &quot;Southeast Asia&quot;,
+&quot;Cameroon&quot;, &quot;Africa&quot;,
+&quot;Canada&quot;, &quot;North America&quot;,
+&quot;Chile&quot;, &quot;South America&quot;,
+&quot;China&quot;, &quot;China&quot;,
+&quot;Colombia&quot;, &quot;South America&quot;,
+&quot;Costa Rica&quot;, &quot;Central America&quot;,
+&quot;Croatia&quot;, &quot;Europe&quot;,
+&quot;Cuba&quot;, &quot;Central America&quot;,
+&quot;Cyprus&quot;, &quot;Middle East&quot;,
+&quot;Czech Republic&quot;, &quot;Europe&quot;,
+&quot;Denmark&quot;, &quot;Europe&quot;,
+&quot;Dhekelia&quot;, &quot;Middle East&quot;,
+&quot;Ecuador&quot;, &quot;South America&quot;,
+&quot;Egypt&quot;, &quot;Africa&quot;,
+&quot;El Salvador&quot;, &quot;Central America&quot;,
+&quot;Eritrea&quot;, &quot;Africa&quot;,
+&quot;Estonia&quot;, &quot;Europe&quot;,
+&quot;Ethiopia&quot;, &quot;Africa&quot;,
+&quot;Finland&quot;, &quot;Europe&quot;,
+&quot;France&quot;, &quot;Europe&quot;,
+&quot;Gaza Strip&quot;, &quot;Middle East&quot;,
+&quot;Georgia&quot;, &quot;Asia&quot;,
+&quot;Deutschland&quot;, &quot;Europe&quot;,
+&quot;Germany&quot;, &quot;Europe&quot;,
+&quot;Guernsey&quot;, &quot;Europe&quot;,
+&quot;Gibraltar&quot;, &quot;Europe&quot;,
+&quot;Greece&quot;, &quot;Europe&quot;,
+&quot;Guatemala&quot;, &quot;Central America&quot;,
+&quot;Haiti&quot;, &quot;Central America&quot;,
+&quot;Honduras&quot;, &quot;Central America&quot;,
+&quot;Hong Kong&quot;, &quot;China&quot;,
+&quot;Hungary&quot;, &quot;Europe&quot;,
+&quot;Iceland&quot;, &quot;Arctic Region&quot;,
+&quot;India&quot;, &quot;Asia&quot;,
+&quot;Indonesia&quot;, &quot;Southeast Asia&quot;,
+&quot;Iran&quot;, &quot;Middle East&quot;,
+&quot;Iraq&quot;, &quot;Middle East&quot;,
+&quot;Ireland&quot;, &quot;Europe&quot;,
+&quot;Israel&quot;, &quot;Middle East&quot;,
+&quot;Italy&quot;, &quot;Europe&quot;,
+&quot;Jamaica&quot;, &quot;Central America&quot;,
+&quot;Japan&quot;, &quot;Japan&quot;,
+&quot;Jersey&quot;, &quot;Europe&quot;,
+&quot;Jordan&quot;, &quot;Middle East&quot;,
+&quot;Kazakhstan&quot;, &quot;Asia&quot;,
+&quot;Kenya&quot;, &quot;Africa&quot;,
+&quot;North Korea&quot;, &quot;Asia&quot;,
+&quot;Korea, South&quot;, &quot;Korea&quot;,
+&quot;Kosovo&quot;, &quot;Europe&quot;,
+&quot;Kuwait&quot;, &quot;Middle East&quot;,
+&quot;Laos&quot;, &quot;Southeast Asia&quot;,
+&quot;Latvia&quot;, &quot;Europe&quot;,
+&quot;Lebanon&quot;, &quot;Middle East&quot;,
+&quot;Liberia&quot;, &quot;Africa&quot;,
+&quot;Libya&quot;, &quot;Africa&quot;,
+&quot;Liechtenstein&quot;, &quot;Europe&quot;,
+&quot;Lithuania&quot;, &quot;Europe&quot;,
+&quot;Luxembourg&quot;, &quot;Europe&quot;,
+&quot;Macau&quot;, &quot;China&quot;,
+&quot;Macedonia&quot;, &quot;Europe&quot;,
+&quot;Madagascar&quot;, &quot;Africa&quot;,
+&quot;Malaysia&quot;, &quot;Southeast Asia&quot;,
+&quot;Malta&quot;, &quot;Europe&quot;,
+&quot;Mexico&quot;, &quot;North America&quot;,
+&quot;Moldova&quot;, &quot;EuropE&quot;,
+&quot;Monaco&quot;, &quot;Europe&quot;,
+&quot;Mongolia&quot;, &quot;Asia&quot;,
+&quot;Montenegro&quot;, &quot;Europe&quot;,
+&quot;Morocco&quot;, &quot;Africa&quot;,
+&quot;Mozambique&quot;, &quot;Africa&quot;,
+&quot;Namibia&quot;, &quot;Africa&quot;,
+&quot;Nepal&quot;, &quot;Asia&quot;,
+&quot;Netherlands&quot;, &quot;Europe&quot;,
+&quot;New Zealand&quot;, &quot;Oceania&quot;,
+&quot;Nicaragua&quot;, &quot;Central America&quot;,
+&quot;Norway&quot;, &quot;Europe&quot;,
+&quot;Oman&quot;, &quot;Middle East&quot;,
+&quot;Pakistan&quot;, &quot;Asia&quot;,
+&quot;Panama&quot;, &quot;Central America&quot;,
+&quot;Paraguay&quot;, &quot;South America&quot;,
+&quot;Peru&quot;, &quot;South America&quot;,
+&quot;Philippines&quot;, &quot;Southeast Asia&quot;,
+&quot;Poland&quot;, &quot;Europe&quot;,
+&quot;Portugal&quot;, &quot;Europe&quot;,
+&quot;Puerto Rico&quot;, &quot;Central America&quot;,
+&quot;Qatar&quot;, &quot;Middle East&quot;,
+&quot;Romania&quot;, &quot;Europe&quot;,
+&quot;Russia&quot;, &quot;Asia&quot;,
+&quot;Samoa&quot;, &quot;Oceania&quot;,
+&quot;Saudi Arabia&quot;, &quot;Middle East&quot;,
+&quot;Serbia&quot;, &quot;Europe&quot;,
+&quot;Singapore&quot;, &quot;Southeast Asia&quot;,
+&quot;Slovakia&quot;, &quot;Europe&quot;,
+&quot;Slovenia&quot;, &quot;Europe&quot;,
+&quot;Somalia&quot;, &quot;Africa&quot;,
+&quot;South Africa&quot;, &quot;Africa&quot;,
+&quot;Spain&quot;, &quot;Europe&quot;,
+&quot;Sri Lanka&quot;, &quot;Asia&quot;,
+&quot;Sudan&quot;, &quot;Africa&quot;,
+&quot;Suriname&quot;, &quot;South America&quot;,
+&quot;Sweden&quot;, &quot;Europe&quot;,
+&quot;Switzerland&quot;, &quot;Europe&quot;,
+&quot;Syria&quot;, &quot;Middle East&quot;,
+&quot;Taiwan&quot;, &quot;Southeast Asia&quot;,
+&quot;Tajikistan&quot;, &quot;Asia&quot;,
+&quot;Thailand&quot;, &quot;Southeast Asia&quot;,
+&quot;Tunisia&quot;, &quot;Africa&quot;,
+&quot;Turkey&quot;, &quot;Middle East&quot;,
+&quot;Turkmenistan&quot;, &quot;Asia&quot;,
+&quot;Tuvalu&quot;, &quot;Oceania&quot;,
+&quot;Uganda&quot;, &quot;Africa&quot;,
+&quot;Ukraine&quot;, &quot;Europe&quot;,
+&quot;United Arab Emirates&quot;, &quot;Middle East&quot;,
+&quot;United Kingdom&quot;, &quot;Europe&quot;,
+&quot;United States&quot;, &quot;North America&quot;,
+&quot;Uruguay&quot;, &quot;South America&quot;,
+&quot;Uzbekistan&quot;, &quot;Asia&quot;,
+&quot;Venezuela&quot;, &quot;South America&quot;,
+&quot;Vietnam&quot;, &quot;Southeast Asia&quot;,
+&quot;Yemen&quot;, &quot;Middle East&quot;,
+&quot;Zambia&quot;, &quot;Africa&quot;,
+&quot;Zimbabwe&quot;, &quot;Africa&quot;,
+&quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>EuropeDeal</name>
+        <dataType>Boolean</dataType>
+        <expression>IF(OR({!Get_Deal.Europe_Office_Count__c}&gt; 0, {!DealRegion}= &apos;Europe&apos;), TRUE, FALSE)</expression>
+    </formulas>
+    <formulas>
+        <name>MessagefromOriginatorFormatted</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!Message_to_Approvers}),&quot;&quot;,{!Message_to_Approvers})</expression>
+    </formulas>
+    <interviewLabel>Screen Flow: REC IC Approval Process - DL {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Screen Flow: REC IC Approval Process - DL</label>
+    <loops>
+        <name>Set_Deal_Team_Member_Id</name>
+        <label>Set Deal Team Member Id</label>
+        <locationX>402</locationX>
+        <locationY>1118</locationY>
+        <collectionReference>Get_Deal_Team_Members</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Deal_Team_Ids</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Update_Approval_Status_to_Pending</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <name>Create_Deal_Document</name>
+        <label>Create Deal Document</label>
+        <locationX>534</locationX>
+        <locationY>518</locationY>
+        <assignRecordIdToReference>dealdocumentid</assignRecordIdToReference>
+        <connector>
+            <targetReference>IC_Files_Upload</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Approval_Status__c</field>
+            <value>
+                <stringValue>New</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Deal__c</field>
+            <value>
+                <elementReference>Get_Deal.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Type__c</field>
+            <value>
+                <stringValue>IC Approval</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Deal_Document__c</object>
+    </recordCreates>
+    <recordLookups>
+        <name>Find_Files_in_Deal_Doc</name>
+        <label>Find Files in Deal Doc</label>
+        <locationX>534</locationX>
+        <locationY>758</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Uploaded_Files</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>LinkedEntityId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>dealdocumentid</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>ContentDocumentLink</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Deal</name>
+        <label>Get Deal</label>
+        <locationX>292</locationX>
+        <locationY>158</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>No_Approval_Level</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>CT_PE__Project__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Deal_Team_Members</name>
+        <label>Get Deal Team Members</label>
+        <locationX>402</locationX>
+        <locationY>998</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Set_Deal_Team_Member_Id</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CT_PE__Project__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>CT_PE__Project_Team_Member__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Approval_Status_to_Pending</name>
+        <label>Update Approval Status to Pending</label>
+        <locationX>402</locationX>
+        <locationY>1454</locationY>
+        <connector>
+            <targetReference>Show_Success_Toast</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>dealdocumentid</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Approval_Status__c</field>
+            <value>
+                <stringValue>Pending</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Deal_Team_IDs__c</field>
+            <value>
+                <elementReference>FullDealTeamID</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>GA_Doc_Approval_Email_Status__c</field>
+            <value>
+                <stringValue>Submitted</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Message_from_Originator__c</field>
+            <value>
+                <elementReference>MessagefromOriginatorFormatted</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Deal_Document__c</object>
+    </recordUpdates>
+    <screens>
+        <name>ApprovalLevelNotFound</name>
+        <label>ApprovalLevelNotFound</label>
+        <locationX>50</locationX>
+        <locationY>398</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>NotFound</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;color: rgb(255, 0, 0);&quot;&gt;IC Approval Level could not be determined, please reach out to PolarisSupport@kkr.com&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Error</name>
+        <label>Error</label>
+        <locationX>666</locationX>
+        <locationY>998</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>false</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>ErrorIC</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); font-size: 16px; color: rgb(255, 0, 0);&quot;&gt;You must upload a file to continue the approval process. &lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>IC_Approval_Request</name>
+        <label>IC Approval Request</label>
+        <locationX>534</locationX>
+        <locationY>398</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Create_Deal_Document</targetReference>
+        </connector>
+        <fields>
+            <name>ApprovalLevelDisplay</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;strong style=&quot;font-size: 14px;&quot;&gt;IC Approval Level:&lt;/strong&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;font-size: 16px;&quot;&gt;{!Get_Deal.Approval_Level_REC__c}&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Deal.Approval_Level_REC__c</leftValueReference>
+                    <operator>IsNull</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Level1DisplayText</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Requires approval from 1 out of 2 approvers.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>1 AND 2</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Deal.Approval_Level_REC__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Level 1</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>EuropeDeal</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Level1DisplayTextEMEA</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Requires approval from 3 out of 4 approvers.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>1 AND 2</conditionLogic>
+                <conditions>
+                    <leftValueReference>EuropeDeal</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Get_Deal.Approval_Level_REC__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Level 1</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Level2DisplayText</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Requires approval from 3 out of 4 approvers.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Deal.Approval_Level_REC__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Level 2</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>EuropeDeal</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>false</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Level2DisplayTextEMEA</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;color: rgb(68, 68, 68); background-color: rgb(255, 255, 255);&quot;&gt;Requires approval from 4 out of 6 approvers.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Deal.Approval_Level_REC__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Level 2</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>EuropeDeal</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <booleanValue>true</booleanValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>Level3DisplayText</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;Approval request for the IC Memo/Minutes - will require a &lt;strong&gt;single &lt;/strong&gt;approval from the Legal team.&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>1</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Deal.Approval_Level_REC__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Level 3</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>ConfirmationInstruc</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;br&gt;&lt;/p&gt;&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em&gt;Select Next to start uploading your IC Memo and supporting documentation.&lt;/em&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>or</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Deal.Approval_Level_REC__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Level 1</stringValue>
+                    </rightValue>
+                </conditions>
+                <conditions>
+                    <leftValueReference>Get_Deal.Approval_Level_REC__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Level 2</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <fields>
+            <name>ConfirmationInstruc3</name>
+            <fieldText>&lt;p style=&quot;text-align: center;&quot;&gt;&lt;em style=&quot;background-color: rgb(255, 255, 255); color: rgb(68, 68, 68);&quot;&gt;Select Next to start uploading your IC Memo, IC Minutes and supporting documentation.&lt;/em&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+            <visibilityRule>
+                <conditionLogic>and</conditionLogic>
+                <conditions>
+                    <leftValueReference>Get_Deal.Approval_Level_REC__c</leftValueReference>
+                    <operator>EqualTo</operator>
+                    <rightValue>
+                        <stringValue>Level 3</stringValue>
+                    </rightValue>
+                </conditions>
+            </visibilityRule>
+        </fields>
+        <nextOrFinishButtonLabel>Next</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>IC_Files_Upload</name>
+        <label>IC Files Upload</label>
+        <locationX>534</locationX>
+        <locationY>638</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Find_Files_in_Deal_Doc</targetReference>
+        </connector>
+        <fields>
+            <name>Message_to_Approvers</name>
+            <fieldText>Message to Approvers (Email Body)</fieldText>
+            <fieldType>LargeTextArea</fieldType>
+            <isRequired>false</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <fields>
+            <name>ICFileUpload</name>
+            <extensionName>c:LightningFileUploadComponent</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>acceptFileTypes</name>
+                <value>
+                    <stringValue>.pdf, .doc, .docx, .xls, .xlsx</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>files</name>
+                <value>
+                    <elementReference>ICFileUpload.files</elementReference>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>recordId</name>
+                <value>
+                    <elementReference>dealdocumentid</elementReference>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>166</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Deal</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>dealdocumentid</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>DealTeamid</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+    <variables>
+        <name>FullDealTeamID</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>

@@ -1,0 +1,72 @@
+<aura:component controller="KCSMeetingNotesLWCController" implements="force:lightningQuickAction,flexipage:availableForRecordHome,force:hasRecordId,lightning:actionOverride" access="global" >
+
+	<aura:attribute name="recordId" type="String" />
+    <aura:attribute name="actRecordId" type="String" />
+    <aura:attribute name="isVisible" default = "false" type="Boolean" />
+    <aura:attribute name="sourceInitiated" type="String" />
+    <!-- START : KS1-4116 Changes -->
+    <aura:attribute name="showConfirmModal" type="Boolean" default="false" />
+    <aura:attribute name="hasUnsavedChanges" type="Boolean" default="false" />
+    <!-- END : KS1-4116 Changes -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    
+    <aura:if isTrue="{!$Browser.isPhone}">
+        <c:kcsEditInteractionMobile recordId="{!v.actRecordId}"></c:kcsEditInteractionMobile>
+        <aura:set attribute="else">
+            
+            <aura:html tag="style">
+                .slds-modal__container{
+                max-width: 90rem !important;
+                width:100% !important;
+                }
+            </aura:html>
+            
+            <div aura:id="modalBackdrop" class="slds-backdrop slds-backdrop_open"></div>
+            
+            <!-- Modal content -->
+            <aura:if isTrue="{!v.isVisible}">
+                <div aura:id="modalContent" class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container">
+                        <header class="slds-modal__header">
+                            
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick="{!c.handleCloseClick}"> <!-- KS1-4116 Changes -->
+                                <lightning:icon iconName="utility:close" size="small" alternativeText="Close" />
+                            </button>
+                        </header>
+                        <!-- Modal body -->
+                        <div class="slds-modal__content slds-p-around_medium">
+                            
+                    <c:kcsEditMeetingNotes recordId="{!v.actRecordId}" aura:id="meetingNotesLWC" onhasunnsavedchanges="{!c.hasUnsavedChanges}"></c:kcsEditMeetingNotes> <!-- KS1-4116 Changes -->
+                        </div>
+                        <!-- Modal footer -->
+                        <footer class="slds-modal__footer">                    
+                            <lightning:button label="Close" onclick="{!c.handleCloseClick}" />
+                        </footer>
+                    </div>
+                </div>
+            </aura:if>
+    <!-- START : KS1-4116 Changes -->
+            <!-- Confirmation Modal -->
+            <aura:if isTrue="{!v.showConfirmModal}">
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" style="z-index:10002; width:850px; margin:0 auto;">
+                    <div class="slds-modal__container">
+                        <header class="slds-modal__header">
+                            <h2 class="slds-text-heading_medium">Are you sure you want to close?</h2>
+                        </header>
+                        <div class="slds-modal__content slds-p-around_medium">
+                            <p>Any unsaved changes will be lost. What would you like to?</p>
+                        </div>
+                        <footer class="slds-modal__footer">
+                    <lightning:button variant="brand" label="Save Interaction" onclick="{!c.handleSaveAndClose}" class="slds-m-right_small" />
+                    <lightning:button variant="neutral" label="Go Back" onclick="{!c.handleGoBack}" class="slds-m-right_small" />
+                    <lightning:button variant="neutral" label="Close Without Saving" onclick="{!c.closeModal}" />
+                        </footer>
+                    </div>
+                </section>
+                <div class="slds-backdrop slds-backdrop_open" style="z-index:10001;"></div>
+            </aura:if>
+            <!-- END : KS1-4116 Changes -->
+        </aura:set>
+    </aura:if>
+    
+</aura:component>

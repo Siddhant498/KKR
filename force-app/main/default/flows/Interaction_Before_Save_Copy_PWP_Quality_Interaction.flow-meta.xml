@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Copy_PWP_Quality_Interaction</name>
+        <label>Copy PWP Quality Interaction</label>
+        <locationX>176</locationX>
+        <locationY>311</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.PWP_Quality_Interaction_Flow_Copy__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>PWP_Quality_Interaction_Formula</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <environments>Default</environments>
+    <formulas>
+        <name>PWP_Quality_Interaction_Formula</name>
+        <dataType>Boolean</dataType>
+        <expression>ISPICKVAL({!$Record.Interaction_Type_CPG__c}, &apos;Event / Meeting&apos;) || ISPICKVAL({!$Record.Interaction_Sub_Type__c}, &apos;Call (Inbound)&apos;) || ISPICKVAL({!$Record.Interaction_Sub_Type__c}, &apos;Call (Outbound - Connected)&apos;)</expression>
+    </formulas>
+    <interviewLabel>Interaction - Before Save - Copy PWP Quality Interaction {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Interaction - Before Save - Copy PWP Quality Interaction</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Copy_PWP_Quality_Interaction</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Interaction_Type_CPG__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>CT_PE__Activity__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+    <triggerOrder>300</triggerOrder>
+</Flow>

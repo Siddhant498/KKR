@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata" 
+                          fqn="accountContactLookup">
+    <apiVersion>60.0</apiVersion>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__FlowScreen</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="accountId" type="String" label="Account ID"></property>
+            <property name="recordId" type="String" label="Account/Product record ID"></property>
+            <property name="consultantRecordId" type="String" label="Consultant Account ID"></property>
+            <property name="selectedContactId" type="String" label="Selected Contact Id" />
+            <property name="selectedAccountId" type="String" role="outputOnly" />
+            <property name="selectedRecordId" type="String"  />
+            <property name="objectType" type="String" label="object Type"/>
+            <property name="solutionEnabled" type="Boolean" label="Solution Enabled" default="false"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

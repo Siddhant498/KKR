@@ -1,0 +1,28 @@
+<template>
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container modal-size box-shadow slds-border_top" style="z-index: 1000 !important;">
+            <div class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" size="small"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 class="slds-text-heading_medium">Meeting Notes</h2>
+            </div>
+            <div class="slds-modal__content slds-p-around_medium">
+                <h3 class="slds-text-heading_small slds-m-bottom_medium"> <b>{subject}</b></h3>
+                <p></p>
+                <lightning-input-rich-text value={editedMeetingNotes} onchange={handleMeetingNotesChange}></lightning-input-rich-text>
+                <!--div class="rich-text-container"></div-->
+                <lightning-spinner if:true={isLoading} alternative-text="Loading" size="small"></lightning-spinner>
+                
+            </div>
+            <div class="slds-modal__footer">
+                <lightning-button variant="brand" label="Save" onclick={saveModal} class="slds-m-right_small"></lightning-button>
+                <lightning-button variant="brand" label="Save & Email" onclick={saveEmailModal} class="slds-m-right_small"></lightning-button>
+                <lightning-button variant="neutral" label="Close" onclick={closeModal}></lightning-button>
+                
+            </div>
+        </div>
+    </section>
+</template>

@@ -1,0 +1,8 @@
+<aura:component implements="lightning:homeTemplate">
+    <aura:attribute name="main" type="Aura.Component[]" /> 
+    <div id='layoutDiv'>
+        <lightning:layout>
+            {!v.main}
+        </lightning:layout>
+    </div>
+</aura:component>

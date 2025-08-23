@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Gamr_and_Tier_field_Assignments</name>
+        <label>Gamr and Tier field Assignments</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.RM_Segment_Plan__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GamrPlanFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Tier_Plan__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>TierPlanFormula</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Check_RecordType</name>
+        <label>Check RecordType</label>
+        <locationX>182</locationX>
+        <locationY>311</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>(1 OR 3 OR 4 OR 5 OR 6) AND 2</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CPG Contact</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>FA Contact</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>External Contact</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Internal Contact</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Mailing Only Contact</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>SmartUI Contact</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Gamr_and_Tier_field_Assignments</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>PLUS- 402 - Jira 12/14/22 -Seeta.N</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>GamrPlanFormula</name>
+        <dataType>String</dataType>
+        <expression>IF((ISPICKVAL({!$Record.RM_Segment_Plan__c}, &quot;Out of Plan&quot;) || ISPICKVAL({!$Record.RM_Segment_Plan__c}, &quot;&quot;)), &quot;Out of Plan&quot;, TEXT({!$Record.RM_Segment_Plan__c}))</expression>
+    </formulas>
+    <formulas>
+        <name>TierPlanFormula</name>
+        <dataType>String</dataType>
+        <expression>IF((ISPICKVAL({!$Record.Tier_Plan__c}, &quot;Out of Plan&quot;) || ISPICKVAL({!$Record.Tier_Plan__c}, &quot;&quot;)),  &quot;Out of Plan&quot;, TEXT({!$Record.Tier_Plan__c}))</expression>
+    </formulas>
+    <interviewLabel>Conversion From CPG To FA Contact {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact Flow - After Update - Conversion From CPG To FA Contact</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_RecordType</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>0125a000000ZkbdAAC</stringValue>
+            </value>
+        </filters>
+        <object>Contact</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

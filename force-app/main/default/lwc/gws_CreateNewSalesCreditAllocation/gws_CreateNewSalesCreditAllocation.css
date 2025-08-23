@@ -1,0 +1,46 @@
+.screen-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin-left: 1rem;
+    margin-right: 1rem;
+}
+.filters {
+    flex-grow: 1;
+}
+.slds-col {
+    flex: 1;
+    padding: 0.25rem;
+}
+
+.columnsHeader {
+    border : 0.5px solid #d8dde6;
+    background-color: #f4f6f9;
+}
+
+.slds_col.slds-size_1-of-7 {
+    flex: 1;
+}
+.slds_col.slds-size_1-of-7.slds-text-align_center {
+    justify-content: center;
+}
+/* .with-side-padding {
+    padding-left: 1.5rem;
+} */
+.button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+/* .slds-modal__container {
+    width: 100% !important;
+    max-width: 70rem;
+} */
+
+.territory-input {
+    /* margin-top : -10%;
+    min-width: 10rem;
+    max-width: 10rem; */
+}

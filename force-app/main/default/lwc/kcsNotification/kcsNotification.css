@@ -1,0 +1,9 @@
+.datatable-container {
+    /* height: 250px;  Set the desired height for the container */
+    /* overflow-y: auto;  Enable vertical scrollbar */
+    /* overflow-x: hidden;  Hide horizontal scrollbar if not needed */
+    max-height: 200px; /* Adjust this value as needed */
+     overflow-y: auto;
+     border: 1px solid #d3d3d3; /* Optional: Add a border */
+     border-radius: 5px; /* Optional: Add border radius */
+}

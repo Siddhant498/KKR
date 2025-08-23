@@ -1,0 +1,30 @@
+<apex:page showHeader="false" sidebar="false" lightningStylesheets="true">
+   <div>
+        <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004QN4q&QueryId=[REAHP]a1F1H000005yow0%3Fpv0%3D'High+Priority'~pv1%3D'Americas',[REAP]a1F1H000005yow0%3Fpv0%3D'Priority'~pv1%3D'Americas',[REAA]a1F1H000005yow0%3Fpv0%3D'Active+Evaluation'~pv1%3D'Americas',[REAM]a1F1H000005yow5%3Fpv0%3D'Americas',[REAPo]a1F1H000005yowA%3Fpv0%3D'Americas',[REAE]a1F1H000005yowK%3Fpv0%3D'Americas',[REEHP]a1F1H000005yow0%3Fpv0%3D'High+Priority'~pv1%3D'EMEA',[REEP]a1F1H000005yow0%3Fpv0%3D'Priority'~pv1%3D'EMEA',[REEA]a1F1H000005yow0%3Fpv0%3D'Active+Evaluation'~pv1%3D'EMEA',[REEM]a1F1H000005yow5%3Fpv0%3D'EMEA',[REEPo]a1F1H000005yowA%3Fpv0%3D'EMEA',[REEE]a1F1H000005yowK%3Fpv0%3D'EMEA',[REAsHP]a1F1H000005yow0%3Fpv0%3D'High+Priority'~pv1%3D'Asia',[REAsP]a1F1H000005yow0%3Fpv0%3D'Priority'~pv1%3D'Asia',[REAsA]a1F1H000005yow0%3Fpv0%3D'Active+Evaluation'~pv1%3D'Asia',[REAsM]a1F1H000005yow5%3Fpv0%3D'Asia',[REAsPo]a1F1H000005yowA%3Fpv0%3D'Asia',[REAsE]a1F1H000005yowK%3Fpv0%3D'Asia'&TemplateId=a1N1H000003mCdr&ExcelAutoFitRows=1&DS7=3&FP0=1&DefaultPDF=1"
+               id="Global_Real_Estate_Report" 
+               target="_blank">
+           Global Real Estate Report
+       </apex:outputLink>
+   </div>
+      <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004QN4v&QueryId=[REAHP]a1F1H000005yow0%3Fpv0%3D'High+Priority'~pv1%3D'Americas',[REAP]a1F1H000005yow0%3Fpv0%3D'Priority'~pv1%3D'Americas',[REAA]a1F1H000005yow0%3Fpv0%3D'Active+Evaluation'~pv1%3D'Americas',[REAM]a1F1H000005yow5%3Fpv0%3D'Americas',[REAPo]a1F1H000005yowA%3Fpv0%3D'Americas',[REAE]a1F1H000005yowK%3Fpv0%3D'Americas',[REAT1]a1F1H000005yowF%3Fpv0%3D'Preliminary+-+Screen'~pv1%3D'Americas',[REAT2]a1F1H000005yowF%3Fpv0%3D'Preliminary+-+Info'~pv1%3D'Americas'&TemplateId=a1N1H000003mCdw&ExcelAutoFitRows=1&DS7=3&FP0=1&DefaultPDF=1"
+               id="Americas_Real_Estate_Report" 
+               target="_blank">
+           Americas Real Estate Report
+       </apex:outputLink>
+   </div>
+    <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004QOtyUAG&QueryId=[AP]a1F1H000005yq4Y%3Fpv0%3DActive+-+Priority,[AD]a1F1H000005yq4Y%3Fpv0%3DActive+-+Dialogue,[PIPE]a1F1H000005yq4Y%3Fpv0%3DPipeline,[MON]a1F1H000005yq4Y%3Fpv0%3DMonitor,[PASS]a1F1H000005yq4Y%3Fpv0%3DPassed&TemplateId=a1N1H000003mKNR&ExcelAutoFitRows=1&DS7=3&FP0=1&DefaultPDF=1"
+                      id="Americas_Real_Estate_Companies_Report" 
+               target="_blank">
+           Americas Real Estate Companies Report
+       </apex:outputLink>
+   </div>
+         <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004QN50UAG&QueryId=[REAsHP]a1F1H000005yp49%3Fpv0%3D'High+Priority'~pv1%3D'Asia',[REAsP]a1F1H000005yp49%3Fpv0%3D'Priority'~pv1%3D'Asia',[REAsA]a1F1H000005yp49%3Fpv0%3D'Active+Evaluation'~pv1%3D'Asia',[REAsM]a1F1H000005yp4E%3Fpv0%3D'Asia',[REAsPo]a1F1H000005yp4J%3Fpv0%3D'Asia',[REAsE]a1F1H000005yp4O%3Fpv0%3D'Asia'&TemplateId=a1N1H000003mCe1&ExcelAutoFitRows=1&DS7=3&FP0=1&DefaultPDF=1"
+                      id="Asia_Real_Estate_Report" 
+               target="_blank">
+           Asia Real Estate Report
+       </apex:outputLink>
+   </div>
+</apex:page>

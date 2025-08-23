@@ -1,0 +1,197 @@
+<!--
+  @description       : 
+  @author            : Hymavathi Pogili
+  @last modified on  : 02-05-2024
+  @last modified by  : Hymavathi Pogili
+-->
+<template>
+    <div class="slds-page-header">
+        <div class="slds-page-header__row">
+            <div class="slds-page--title">
+                <div class="slds-media">
+                    <div class="slds-media__figure">
+                        <span class="slds-icon_container slds-icon-standard-contact" title="Fund">
+                            <lightning-icon icon-name="standard:partners" alternative-text="Fund"
+                                title="Fund" size="medium">
+                            </lightning-icon>
+                            <span class="slds-assistive-text"></span>
+                        </span>
+                    </div>
+                   <div class="slds-media__body">
+                        <div class="slds-page-header__name">
+                            <div class="slds-page-header__name-title">
+                                <h1>
+                                    <a onclick={navigateToFund}>
+                                        <template for:each={fundData} for:item="fund">
+                                        <span class="slds-page-header__title slds-truncate"
+                                            title="Fund" key={fund.Id}>{fund.Name} , {fund.RioId}</span>
+                                        </template>    
+                                    </a>
+                                </h1>
+                            </div>
+                        </div>
+                   </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+<template if:false={showNoInvestorsMessage}>
+    
+    <div class="slds-var-m-around_small">
+        <template if:true={isSpinner}>
+            <div class="custom-spinner">
+                <div class="slds-spinner_container">
+                    <div class="slds-spinner--brand slds-spinner slds-spinner_medium" role="alert">
+                        <div class="slds-spinner__dot-a"></div>
+                        <div class="slds-spinner__dot-b"></div>
+                    </div>
+                    <div class="spinner-message">Processing data please wait...</div>
+                </div>
+            </div>
+        </template>
+        <template for:each={headerVal} for:item="header">
+        <lightning-layout key={header.Id} horizontal-align="spread">
+            <template for:each={header.subHdr} for:item="subHeader">
+            <lightning-layout-item key={subHeader.Id} size={header.size} padding="horizontal-small">
+                <div class="slds-form-element">
+                    <div style="display:flex; flex-direction: row; justify-content:space-between" class="">
+                        <label class="slds-form-element__label">
+                                <b>{subHeader.headerName}</b>
+                                <div style="margin-top:1px !important">
+                                </div>
+                        </label>
+                    </div>  
+                    <div class="slds-form-element__control">
+                        <div class="slds-combobox_container" style="z-index:1">
+                            <div
+                                class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                                <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                    role="none">
+                                    <template if:false={subHeader.displaySearch}>
+                                        <lightning-input variant="label-hidden" type="search" placeholder={subHeader.filterName}>
+                                        </lightning-input>
+                                    </template>
+                                    <template if:true={subHeader.displaySearch}>
+                                        <div class="slds-form-element" >
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-combobox-group">
+                                                    <div
+                                                        class="slds-combobox_object-switcher slds-combobox-addon_start">
+                                                       
+                                                         <lightning-select name=""
+                                                            label=""
+                                                            variant="label-hidden"
+                                                            value={value}
+                                                            placeholder="Search All"
+                                                            options={options}
+                                                            onchange={handleInvestorChange}></lightning-select>
+                                                           
+                                                    </div>
+                                                   
+                                                    <div class="custom-space"></div>
+                                                    <div class="slds-combobox_container slds-combobox-addon_end">
+                                                         <template if:false={isBoolean}>
+                                                        <lightning-input variant="label-hidden" type="search" placeholder={subHeader.filterName} onchange={handleInvSearch}>
+                                                        </lightning-input>
+                                                          </template>
+                                                    <template if:true={isBoolean}>
+                                                        <lightning-select name=""
+                                                            label=""
+                                                            variant="label-hidden"
+                                                            placeholder="Select one"
+                                                            options={booelanOptions}
+                                                            value={search}
+                                                            onchange={handleInvSearch}>
+                                                        </lightning-select>
+                                                    </template>
+                                                   
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                    </template>
+                                </div>
+                                <template if:true={showData}>
+                                <div 
+                                    class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid"
+                                    role="listbox">
+                                    <ul class="slds-listbox slds-listbox_vertical slds-scrollable_y"
+                                        role="presentation" style="min-height: 200px; height:10rem;">
+                                        <li role="presentation" class="slds-listbox__item">
+                                            <div aria-selected="true"
+                                                class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta slds-has-focus"
+                                                role="option" tabindex="0">
+                                                <span class="slds-media__body">
+                                                <a onclick={selectAll} data-var={subHeader.headerName}>Select All</a> | <a onclick={unselectAll} data-var={subHeader.headerName}>Unselect All</a>
+                                                </span>
+                                            </div>
+                                        </li>
+                                        <template for:each={subHeader.headerData} for:item="co">
+                                            <li key={co.Id} role="presentation" class="slds-listbox__item">
+                                                <div aria-selected="true" class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta slds-has-focus"
+                                                    role="option" tabindex="0" onclick={toggle} data-id={co.Id} 
+                                                                                        data-var={subHeader.headerName}>
+                                                    <lightning-icon icon-name="utility:check" if:true={co.selected} size="xx-small" class="purple-non-utility-icon"></lightning-icon>
+                                                    <lightning-icon icon-name="utility" if:false={co.selected} size="xx-small"></lightning-icon>
+                                                    <span class="slds-media__body slds-var-m-left_xx-small">
+                                                         {co.nameStr}
+                                                    </span>
+                                              
+                                                </div>
+                                            </li>
+                                        </template>    
+                                    </ul>
+                                </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>                                      
+                </div>    
+            </lightning-layout-item>
+            </template>
+        </lightning-layout>   
+        </template> 
+    </div> 
+    <div style="height:200px;"></div>
+</template>
+ <template if:true={isModelOpen}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={hideModalBox}>
+                        <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                      <lightning-formatted-rich-text  value={modelMessage}></lightning-formatted-rich-text >
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={hideModalBox}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={handleConfirm}>Confirm</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+<template if:true={showNoInvestorsMessage}>  
+    <div style="height:50px;"></div>
+    <div class="slds-align_absolute-center slds-text-heading_medium" style="background:rgb(196, 14, 14);">
+        <div class="slds-text-color_inverse">This Fund has no related Investors to Search ...</div>
+    </div>
+</template>    
+    <div class="slds-border_bottom slds-m-top_xx-large" >
+            <div class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick={handleCancel}>Cancel</button>
+                <button class="slds-button slds-button_brand"  disabled={showNoInvestorsMessage} onclick={buildPermissionData} >Save Permissions</button>
+                <button class="slds-button slds-button_brand" disabled={showNoInvestorsMessage} onclick={deletePermissionData} >Delete Permissions</button>
+            </div>
+    </div>
+</template>

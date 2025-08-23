@@ -1,0 +1,7 @@
+.scrollerSize {
+    height: 500px;
+}
+.requiredAsterisk {
+    color: red;
+    display: inline;
+}

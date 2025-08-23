@@ -1,0 +1,38 @@
+.action-radio-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem; /* Adjust space between label and radio buttons */
+}
+
+.slds-radio-button-group {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem; /* Space between the radio buttons */
+}
+
+.slds-radio-button {
+    margin: 0;
+}
+
+.displayInline {
+    display: inline-flex;
+}
+.slds-box{
+    margin-top: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+.clickable-row{
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.clickable-row:hover{
+    background-color: #f3f2f2;
+}
+.slds-pill_container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}

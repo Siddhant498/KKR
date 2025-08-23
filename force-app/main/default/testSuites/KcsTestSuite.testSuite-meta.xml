@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexTestSuite xmlns="http://soap.sforce.com/2006/04/metadata">
+    <testClassName>InvestorOrderReportServiceTest</testClassName>
+    <testClassName>KCS_AccountTeamControllerTest</testClassName>
+    <testClassName>KCS_OpportunityTeamControllerTest</testClassName>
+    <testClassName>KCSActivityRelationshipHandlerTest</testClassName>
+    <testClassName>KcsActivityTabsControllerTest</testClassName>
+    <testClassName>KCSAddUserToGroupTest</testClassName>
+    <testClassName>KcsApprovalProcessControllerTest</testClassName>
+    <testClassName>KCSCoinvestmentDealControllerTest</testClassName>
+    <testClassName>KCSCustomMetadataControllerTest</testClassName>
+    <testClassName>KCSEventUpdateBatchTest</testClassName>
+    <testClassName>KCSExceptionHandlerTest</testClassName>
+    <testClassName>KCSExternalObjControllerTest</testClassName>
+    <testClassName>KCSGenericSearchControllerTest</testClassName>
+    <testClassName>kcsLookupLWCControllerTest</testClassName>
+    <testClassName>KCSMarketsHubCallNotesCtrlTest</testClassName>
+    <testClassName>KCSMeetingNotesLWCControllerTest</testClassName>
+    <testClassName>KCSNotificationLWCControllerTest</testClassName>
+    <testClassName>KcsPipelineTeamLwcCtrlTest</testClassName>
+    <testClassName>SalesHandlerTest</testClassName>
+    <testClassName>TEST_AttributesManager_Ctrl</testClassName>
+</ApexTestSuite>

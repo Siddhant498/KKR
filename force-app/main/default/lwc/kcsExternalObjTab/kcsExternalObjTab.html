@@ -1,0 +1,76 @@
+<template>
+    <div class="slds-p-around_medium">
+        <!-- Co-invest Deals Section -->
+        <lightning-accordion allow-multiple-sections-open>
+            <lightning-accordion-section label={sectionName}>
+                <!----- ----------->
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-4">
+                        <!-- Add some space between Filter and Search -->
+                        <div class="slds-p-left_small slds-p-right_small">
+                            &nbsp;
+                        </div>
+                    </div>
+                    <template if:true={isCoInvestSection}>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                        <!-- Search Input -->
+                        <lightning-button variant="brand" label="Email Report" title="Email Report" onclick={handleEmailReport} class="slds-m-left_x-small"></lightning-button>
+                        <lightning-button variant="brand" label="Export Excel" title="Export Excel" onclick={handleExportExcel} class="slds-m-left_x-small"></lightning-button>
+                        </div>
+                    </template>
+                    
+                </div>
+                
+                <!-- Search and Filter -->
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                        <!-- Filter Dropdown -->
+                        <lightning-combobox
+                            label="Show Deals"
+                            value={selectedFilter}
+                            options={filterOptions}
+                            onchange={handleFilterChange}
+                            style="width: 100%;">
+                        </lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-4">
+                        <!-- Add some space between Filter and Search -->
+                        <div class="slds-p-left_small slds-p-right_small">
+                            &nbsp;
+                        </div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                        <!-- Search Input -->
+                        <lightning-input type="search" label="Search Deals" onchange={handleSearchChange}></lightning-input>
+                    </div>
+                </div>
+
+
+                <!-- Datatable for Co-invest Deals -->
+                <div class="slds-p-around_small">
+                    <template if:true={filteredCoInvestDealsContacts.length}>
+                        <lightning-datatable
+                            key-field="Id"
+                            data={filteredCoInvestDealsContacts}
+                            columns={orderColumns}
+                            hide-checkbox-column="true"
+                            show-row-number-column="true">
+                        </lightning-datatable>
+                    </template>
+                    <template if:false={filteredCoInvestDealsContacts.length}>
+                        <div class="slds-text-color_error">No data available.</div>
+                    </template>
+                    
+                </div>
+            </lightning-accordion-section>
+
+            <!-- Debt Section -->
+            <!--<lightning-accordion-section label="Debt">
+                
+                <div class="slds-p-around_small">
+                    <p>Details about Debt...</p>
+                </div>
+            </lightning-accordion-section>-->
+        </lightning-accordion>
+    </div>
+</template>

@@ -1,0 +1,6 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId">
+    <aura:attribute name="smartAdderName" type="String" default="Pipeline_Add_Lead_RMs"/>
+    <aura:attribute name="defaultValues" type="String" default="{!'opportunityId='+v.recordId}"/>
+    
+    <CT_UI:SmartAdder smartAdderName="{! v.smartAdderName }" recordId="{! v.recordId }" defaultValues="{! v.defaultValues }"/>
+</aura:component>

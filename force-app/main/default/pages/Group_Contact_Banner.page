@@ -1,0 +1,3 @@
+<apex:page standardController="Contact">
+    <apex:outputPanel style="text-align:center;font-size:15px;color:white;background-color:red;display:block;" rendered="{!Contact.Group_Contact__c = true}">Group Contact</apex:outputPanel>
+</apex:page>

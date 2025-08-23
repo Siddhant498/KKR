@@ -1,0 +1,3 @@
+<apex:page standardController="Sales__c">
+    <apex:outputPanel style="text-align:center;font-size:15px;color:white;background-color:red;width:100%;display:block">Sales Credit Over Allocated</apex:outputPanel>
+</apex:page>

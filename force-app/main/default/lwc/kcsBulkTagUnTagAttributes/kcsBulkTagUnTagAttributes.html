@@ -1,0 +1,337 @@
+<template>
+    <!-- Spinner -->
+    <template if:true={isLoading}>
+        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+    </template>
+    <!--First Screen-->
+    <template if:true={showFirstScreen}>
+        <lightning-card title="Bulk Tag/Untag Attributes" icon-name="standard:contact">
+            <div class="slds-p-around_medium">
+                <!-- Lookup Field -->
+                <div class="lookup-container">
+                    <label for="searchField" class="slds-form-element__label slds-text-title_bold">
+                        Attribute Name
+                    </label>
+
+                    <!-- Selected Value -->
+                    <template if:true={selectedAttribute}>
+                        <div class="lookup-selected slds-pill_container slds-box slds-theme_shade">
+                            <lightning-icon
+                                icon-name="standard:contact"
+                                alternative-text="Attribute"
+                                size="small">
+                            </lightning-icon>
+                            <span class="slds-pill__label">{selectedAttribute.Name}</span>
+                            <button
+                                class="slds-button slds-button_icon slds-pill__remove"
+                                onclick={handleRemoveAttribute}
+                                title="Remove">
+                                <lightning-icon
+                                    icon-name="utility:close"
+                                    alternative-text="Remove">
+                                </lightning-icon>
+                            </button>
+                        </div>
+                    </template>
+
+                    <!-- Search Input -->
+                    <template if:false={selectedAttribute}>
+                        <div class="lookup-search">
+                            <lightning-input
+                                type="search"
+                                id="searchField"
+                                class="lookup-input"
+                                placeholder="Search for an attribute type..."
+                                value={searchKeyword}
+                                onchange={handleSearchChange}>
+                            </lightning-input>
+                        </div>
+
+                        <!-- Search Results -->
+                        <template if:true={filteredAttributes.length}>
+                            <ul class="slds-list_dotted slds-m-top_x-small search-results">
+                                <template for:each={filteredAttributes} for:item="attribute">
+                                    <li key={attribute.Id}
+                                        class="search-item"
+                                        onclick={handleAttributeSelect}>
+                                        <lightning-icon
+                                            icon-name="standard:contact"
+                                            alternative-text="Attribute"
+                                            size="small">
+                                        </lightning-icon>
+                                        <span class="search-item-name">{attribute.Name}</span>
+                                    </li>
+                                </template>
+                            </ul>
+                        </template>
+
+                        <!-- Error Message for Attribute -->
+                        <template if:true={attributeError}>
+                            <div class="slds-text-color_error slds-m-top_small">
+                                {attributeError}
+                            </div>
+                        </template>
+
+                        <!-- No Results Found -->
+                        <template if:true={searchError}>
+                            <p class="slds-text-color_error slds-m-top_x-small">
+                                No attributes found. Please refine your search.
+                            </p>
+                        </template>
+                    </template>
+                </div>
+
+                  <!-- Action Selection (Horizontal Layout) -->
+                  <div class="action-radio-group slds-m-top_medium">
+                    
+                    <!--label class="slds-text-title_bold">Action</label-->
+                    <label class="slds-text-title_bold">Action</label>
+                    <div class="slds-radio-button-group">
+                        <lightning-input
+                            type="radio"
+                            label="Tag"
+                            value="Tag"
+                            checked={tag}
+                            onchange={handleActionChange}
+                            name="action"
+                            class="slds-m-right_medium">
+                        </lightning-input>
+
+                        <lightning-input
+                            type="radio"
+                            label="Untag"
+                            value="Untag"
+                            checked={untag}
+                            onchange={handleActionChange}
+                            name="action">
+                        </lightning-input>
+                    </div>
+                </div>
+
+                 <!-- Error Message for Action -->
+                 <template if:true={actionError}>
+                    <div class="slds-text-color_error slds-m-top_small">
+                        {actionError}
+                    </div>
+                </template>
+
+                
+                <!-- File Upload -->
+                <div class="slds-m-top_medium">
+
+                    <label class="slds-form-element__label slds-text-title_bold">Data Source</label>
+                    <!-- Data Source Instructions -->
+                    <p class="message-note">
+                        Please use this Tableau dashboard to generate the upload template:&nbsp;
+                        <a href={dashboardLink} target="_blank" class="slds-text-link">
+                            Contact Attribute Dashboard
+                        </a> 
+                    </p>
+
+                    <lightning-input
+                        type="file"
+                        accept=".csv"
+                        onchange={handleFileChange}>
+                    </lightning-input>
+
+                    
+                </div>
+
+                 <!-- Error Message for File Upload -->
+                 <template if:true={uploadFileError}>
+                    <div class="slds-text-color_error slds-m-top_small">
+                        {uploadFileError}
+                    </div>
+                </template>
+
+                <!-- Uploaded File Name -->
+                <template if:true={fileName}>
+                    <div class="slds-m-top_medium">
+                        <strong>Uploaded File:</strong> {fileName}
+                    </div>
+                </template>
+            </div>
+
+            <div class="slds-grid slds-grid_align-end slds-m-top_medium slds-p-right_medium">
+                <lightning-button
+                    label="Cancel"
+                    onclick={handleCancel}
+                    variant="neutral">
+                </lightning-button>
+                <div class="slds-m-left_small"></div>
+                <lightning-button
+                    label="Next"
+                    onclick={handleNext}
+                    variant="brand"
+                    disabled={isNextDisabled}>
+                </lightning-button>
+            </div>
+
+        </lightning-card>
+    </template>
+    <!-- Second Screen -->
+    <template if:true={showSecondScreen}>
+        <lightning-card title="Bulk Tag/Untag Attributes" icon-name="standard:contact">
+            <div class="slds-p-around_medium">
+                <!-- Selected Attribute -->
+                <p><strong>Attribute Name</strong><br> {selectedAttribute.Name}</p>
+
+               <!-- Action Selection (Horizontal Layout) -->
+                <div class="action-radio-group slds-m-top_medium">
+                    
+                    <label class="slds-text-title_bold">Action</label>
+                    <div class="slds-radio-button-group">
+                        <lightning-input
+                            type="radio"
+                            label="Tag"
+                            value="Tag"
+                            checked={isTagSelected}
+                            name="action"
+                            disabled="true"
+                            class="slds-m-right_medium">
+                        </lightning-input>
+
+                        <lightning-input
+                            type="radio"
+                            label="Untag"
+                            value="Untag"
+                            checked={isUnTagSelected}
+                            disabled="true"
+                            name="action">
+                        </lightning-input>
+                    </div>
+                </div>
+
+                <!-- Data Source -->
+                <p class="slds-m-top_medium">
+                    <strong>Data Source</strong><br>
+                    <a href="#" onclick={handleDownloadExcel} class="slds-text-link">
+                        {fileName}
+                    </a>
+                </p>
+
+                  <!-- Error Messages -->
+                <template if:true={showCommonErrorForTagAction}>
+                    <div class="slds-text-color_error slds-m-top_small">{showCommonErrorForTagAction}</div>
+                </template>
+                <template if:true={showTaggedError}>
+                    <div class="slds-text-color_error slds-m-top_small">{showTaggedError}</div>
+                </template>
+                <template if:true={showEligibleError}>
+                    <div class="slds-text-color_error slds-m-top_small">{showEligibleError}</div>
+                </template>
+                <template if:true={showIneligibleError}>
+                    <div class="slds-text-color_error slds-m-top_small">{showIneligibleError}</div>
+                </template>
+            </div>
+
+         <!-- Untagged Contacts Table -->
+         <template if:true={showUnTaggedContacts}>
+            <div class="slds-box slds-box_xx-small custom-container">
+                <h2 class="table-title">Untagged Contacts</h2>
+                    <p class="message-note">
+                        The contacts listed below are already untagged from this attribute.
+                    </p>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={untaggedContacts}
+                        columns={columns}
+                        hide-checkbox-column
+                        data-table="untagged"
+                        >
+                    </lightning-datatable>
+            </div>
+        </template>
+       
+        <!-- Tagged Contacts Table -->
+        <template if:true={showTaggedContacts}>
+            <div class="slds-box slds-box_xx-small custom-container">
+                <h2 class="table-title">{taggedTableDynamicName}</h2>
+                    <p class="message-note">
+                        {taggedTableDyanmicDesc}
+                    </p>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={taggedContacts}
+                        columns={columns}
+                        hide-checkbox-column={isTagSelected}
+                        selected-rows={selectedTagged}
+                        data-table="tagged"
+                        onrowselection={handleRowSelection}>
+                    </lightning-datatable>
+            </div>
+        </template>
+
+        <!-- Eligible Contacts Table -->
+        <template if:true={showEligibleContacts}>
+            <div class="slds-box slds-box_xx-small custom-container">
+                <h2 class="table-title">Eligible Contacts</h2>
+                    <p class="message-note">
+                        The contacts listed below meet the eligibility criteria to be tagged to this attribute. Please select the contacts you wish to tag.
+                    </p>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={eligibleContacts}
+                        columns={columns}
+                        selected-rows={selectedEligible}
+                        data-table="eligible"
+                        onrowselection={handleRowSelection}>
+                    </lightning-datatable>
+            </div>
+        </template>
+
+         <!-- InEligible Contacts Table -->
+        <template if:true={showIneligibleContacts}>
+            <div class="slds-box slds-box_xx-small custom-container">
+                <h2 class="table-title">Ineligible Contacts</h2>
+                <p class="message-note">
+                    The contacts listed below do not meet the eligibility criteria to be tagged to this attribute. 
+                    Please select the contacts you wish to override and enter an override reason.
+                    An override request will be sent to the regional sales champions for review.
+                </p>
+                <lightning-datatable
+                        key-field="Id"
+                        data={ineligibleContacts}
+                        columns={columns}
+                        selected-rows={selectedIneligible}
+                        data-table="ineligible"
+                        onrowselection={handleRowSelection}>
+                </lightning-datatable>
+            </div>
+        </template>
+        
+
+        <!-- Override Reason -->
+         <template if:true={showOverrideReason}>
+            <div class="slds-p-around_medium">
+                <lightning-textarea
+                    label="Override Reason"
+                    placeholder="Enter the reason for override..."
+                    value={overrideReason}
+                    onchange={handleReasonChange}>
+                </lightning-textarea>
+                <template if:true={overrideReasonError}>
+                    <div class="slds-text-color_error slds-m-top_small">
+                        {overrideReasonError}
+                    </div>
+                </template>
+            </div>
+        </template>
+
+        <!-- Navigation Buttons -->
+        <div class="slds-grid slds-grid_align-end slds-p-around_medium">
+            <lightning-button
+                label="Previous"
+                onclick={handlePrevious}
+                variant="neutral">
+            </lightning-button>
+            <div class="slds-m-left_small"></div>
+            <lightning-button
+                label="Submit"
+                onclick={handleSubmit}
+                variant="brand">
+            </lightning-button>
+        </div>
+    </lightning-card>
+    </template>
+</template>

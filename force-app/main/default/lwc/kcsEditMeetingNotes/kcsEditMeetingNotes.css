@@ -1,0 +1,30 @@
+.tab-content {
+    display: none;
+}
+.top-right-corner {
+    position: absolute;
+    top: 0;
+    right: 0;
+    margin: 10px;
+
+}
+.tab-content.active {
+    display: block;
+}
+
+.required {
+    color: red;
+    margin-right: 4px; /* Adjust spacing as needed */
+}
+
+.redText {
+    color: red;
+}
+.custom-checkbox-label {
+    display: flex;
+    align-items: center; /* Aligns items vertically */
+}
+
+.custom-checkbox-input {
+    margin-left: 10px; /* Optional: add space between the checkbox and label */
+}

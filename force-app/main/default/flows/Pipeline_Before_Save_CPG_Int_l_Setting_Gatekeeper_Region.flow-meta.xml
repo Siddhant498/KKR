@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_Gatekeeper_Region</name>
+        <label>Set Gatekeeper Region</label>
+        <locationX>1084</locationX>
+        <locationY>701</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Region__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Account_Territory_Metadata.Pipeline_Region__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>API version 58
+Updated under PLUS-1475</description>
+    <environments>Default</environments>
+    <interviewLabel>Pipeline (Before Save) - CPG Int&apos;l Setting Gatekeeper Region {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Pipeline (Before Save) - CPG Int&apos;l Setting Gatekeeper Region</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Account_Territory_Metadata</name>
+        <label>Account Territory Metadata</label>
+        <locationX>882</locationX>
+        <locationY>355</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Set_Gatekeeper_Region</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>API_Name__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Account.Territory__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account_Territory__mdt</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>756</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Account_Territory_Metadata</targetReference>
+        </connector>
+        <filterFormula>TEXT({!$Record.Account.Territory__c} )&lt;&gt; Null</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

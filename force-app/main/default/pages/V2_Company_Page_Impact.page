@@ -1,0 +1,28 @@
+<apex:page standardController="Account" showHeader="false" sidebar="false">
+    <!--<apex:outputPanel rendered="{!$User.UIThemeDisplayed='Theme4t'}">
+        <apex:iframe src="/apex/CT_UI__S1SmartPage?id={!Account.Id}&SmartPage=Company_Impact_Page&pageLabel={!Account.Name}"/>
+        
+    </apex:outputPanel>
+    <apex:outputPanel rendered="{!$User.UIThemeDisplayed!='Theme4t'}" style="height:100%">
+        <apex:iframe src="/apex/CT_UI__S1SmartPagePrint?id={!Account.Id}&SmartPage=Company_Impact_Page&pageLabel={!Account.Name}"/>
+        <style>
+            html, iframe{
+                height:100%;
+            }
+        </style>
+    </apex:outputPanel> -->
+    
+    <script>
+        window.onload = function() {
+            if("{!$User.UIThemeDisplayed='Theme4t'}" == "true"){
+                if(sforce.one){
+                    sforce.one.navigateToURL('/apex/CT_UI__S1SmartPage?id={!Account.Id}&SmartPage=Company_Impact_Page&pageLabel={!Account.Name}');
+                } else {
+                    window.location.href = '/apex/CT_UI__S1SmartPage?id={!Account.Id}&SmartPage=Company_Impact_Page&pageLabel={!Account.Name}';
+                }
+            } else {
+                window.location.href = '/apex/CT_UI__S1SmartPagePrint?id={!Account.Id}&SmartPage=Company_Impact_Page&pageLabel={!Account.Name}';
+            }
+        }
+    </script>
+</apex:page>

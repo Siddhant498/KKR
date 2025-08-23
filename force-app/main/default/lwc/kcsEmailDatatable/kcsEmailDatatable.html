@@ -1,0 +1,25 @@
+<template>
+    <lightning-card title="All" icon-name="custom:custom6">
+        <template if:true={pastEmailsToDisplay.length}>
+            <div style="height:300px">
+                <lightning-datatable
+                    key-field="Id"
+                    data={pastEmailsToDisplay}
+                    columns={emailColumns}
+                    hide-checkbox-column="true"
+                    onloadmore={handleLoadMoreEmails}
+                    enable-infinite-loading
+                    is-loading={isLoading}
+                    show-row-number-column="true"
+                    load-more-offset="10">
+                </lightning-datatable>
+            </div>
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+        </template>
+            <template if:true={emailError}>
+                    <p style="color: black; font-size: 16px; text-align: center; padding: 20px;">{emailError}</p>
+            </template>
+    </lightning-card>
+</template>

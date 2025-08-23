@@ -1,0 +1,5 @@
+<apex:page showHeader="true" sidebar="true" docType="html-5.0">
+    <apex:form >
+        <CT_UI:S1SmartTabs smartLists="Campaign_SmartlistTab;Campaign_SmartlistTab_Mail;Campaign_SmartlistTab_History"/>
+    </apex:form>
+</apex:page>

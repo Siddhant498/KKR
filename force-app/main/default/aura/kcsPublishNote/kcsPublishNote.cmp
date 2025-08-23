@@ -1,0 +1,63 @@
+<aura:component controller="KCSNotificationLWCController" implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction" access="global" >
+    
+    <aura:attribute name="isPublished" default = "false" type="Boolean" />
+    <aura:attribute name="showSpinner" default = "false" type="Boolean" />
+    <aura:attribute name="isSuccess" default = "false" type="Boolean" />
+    <aura:attribute name="isButtonDisable" default = "true" type="Boolean" />
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="data" type="Object"/>
+    <aura:attribute name="columns" type="List"/>
+    <aura:attribute name="selectedEmailId" type="List" default="[]"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    
+    <aura:if isTrue="{!not(v.isPublished)}">
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">            
+            <div class="slds-modal__content slds-p-around_medium " id="modal-content-id-1">
+                <ltng:require styles="/resource/lightningdesignsystem/assets/styles/salesforce-lightning-design-system.css"/>                
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col">
+                        <div class="slds-scrollable_x">
+                     <b>Notification List</b>
+                    <lightning:datatable
+                                         data="{! v.data }"
+                                         columns="{! v.columns }"
+                                         keyField="Id"
+                                         hideCheckboxColumn="false"
+                                         onrowselection="{!c.handleRowSelection}"/>
+                            <div class="slds-text-color_error">Note:Please select recipients to publish notes.</div>
+                             </div>
+                    </div>
+                </div>
+                    <button class="slds-button slds-button_neutral slds-float_right" disabled="{!v.isButtonDisable}" onclick="{!c.handlePublish}">
+                        Publish
+                    </button>    
+                </div>
+            </div>
+        </section>
+         <aura:if isTrue="{!v.showSpinner}"> 
+        <lightning:spinner variant="brand" size="small" aura:id="spinner"/>
+         </aura:if>
+    </aura:if>
+    
+    <aura:if isTrue="{!v.isPublished}"> 
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                
+                <div class="slds-modal__content slds-p-around_medium " id="modal-content-id-1">
+                    <aura:if isTrue="{!v.isSuccess}"> 
+                    <div class="slds-text-color_success"><b>Interaction Notes published successfully.</b></div>
+                     </aura:if>
+                    <aura:if isTrue="{!not(v.isSuccess)}"> 
+                    <div class="slds-text-color_error"><b>Interaction Notes publish failed.</b></div>
+                     </aura:if>
+                        <button class="slds-button slds-button_neutral slds-float_right" onclick="{!c.redirectToRecord}">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </section>
+    </aura:if>
+      <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    
+</aura:component>

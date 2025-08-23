@@ -1,0 +1,49 @@
+.slds-align_absolute-center {
+    display: flex;
+    justify-content: center;
+}
+
+/*.slds-m-top_small {
+    margin-top: 1rem;
+}
+.custom-tabset {
+    font-size: 1.2rem; 
+    border: 1px solid #d8dde6; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Example box-shadow 
+    
+}
+.activeTab {
+    background-color: #236FBD; 
+    color:rgb(255, 255, 255); 
+    background-image:none;
+    font-size:250%;
+}*/
+/*.slds-tabs_default .slds-tabs_default__item {
+    font-size: 2rem; /* Adjust font size as needed */
+    /* Optionally adjust other styles like font-weight, color, etc. 
+}
+
+.slds-tabs_default .slds-tabs_default__item:hover {
+    background-color: #f3f3f3;
+}
+
+
+.slds-tabs_default__link{
+
+    text-transform: capitalize !important;
+   
+           font-size: 60px !important;
+   
+   }
+
+   .slds-tabs_default__item {
+    font-size: 28px; /* Adjusted font size 
+}*/
+.tab-label {
+    font-size: 20px; /* Adjusted font size */
+    /* Add any additional styling as needed */
+}
+
+/*:host .slds-tabs_default__item {
+    font-size: 10px; /* Adjusted font size 
+}*/

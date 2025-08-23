@@ -1,0 +1,6 @@
+<aura:component implements="force:appHostable" >
+    <CT_UI:LEXSmartTabs aura:id="test-smartTabs" 
+                        parameters=""
+                        SmartLists="My_Contact_Attribute_Campaigns;Contact_Attribute_Smartlist" 
+                        manageFor="false"/>
+</aura:component>

@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_Exception_String_Doesn_t_Meet_Criteria</name>
+        <label>Set Exception String Doesn&apos;t Meet Criteria</label>
+        <locationX>704</locationX>
+        <locationY>384</locationY>
+        <assignmentItems>
+            <assignToReference>ExceptionString</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Doesn&apos;t Meet Decision Criteria</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Create_System_Event_Log</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Set_Exception_String_to_Failure</name>
+        <label>Set Exception String to Failure</label>
+        <locationX>440</locationX>
+        <locationY>492</locationY>
+        <assignmentItems>
+            <assignToReference>ExceptionString</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <isGoTo>true</isGoTo>
+            <targetReference>Create_System_Event_Log</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>Flow Migrated from both &apos;Interest Level Auto Downgrade - Europe&apos; Workflow and &apos;Interest Level Auto Downgrade - Europe (High Priority)&apos; Workflow. Auto downgrade of interest level after a certain time period</description>
+        <name>Check_Interest_Level</name>
+        <label>Check Interest Level</label>
+        <locationX>440</locationX>
+        <locationY>276</locationY>
+        <defaultConnector>
+            <targetReference>Set_Exception_String_Doesn_t_Meet_Criteria</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Interest_Level_Matches</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Interest_Level__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Interesting - Near Term</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Interest_Level__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>High Priority - Near Term</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Interest_Level__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>High Priority - Monitor</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Interesting_Monitor_to_Interest_Level</targetReference>
+            </connector>
+            <label>Interest Level Matches</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>RecordisNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Company After Save - Scheduled - HP Medium Term {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Company After Save - Scheduled - HP Medium Term</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_System_Event_Log</name>
+        <label>Create System Event Log</label>
+        <locationX>440</locationX>
+        <locationY>774</locationY>
+        <inputAssignments>
+            <field>CT_PE__Exception_Class_Name__c</field>
+            <value>
+                <stringValue>Company After Save - Scheduled </stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CT_PE__Exception_Description__c</field>
+            <value>
+                <elementReference>ExceptionString</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>CT_PE__Source_Name__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>CT_PE__System_Event_Log__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordUpdates>
+        <description>This flow is migrated from Interest Level Auto Downgrade - Europe and Interest Level Auto Downgrade - Europe (High Priority) workflows
+
+1.If Interest Level equal  to &quot;High Priority - Near Term, High Priority - Monitor&quot; then after 60 days update interest Level to &quot;Interesting -Monitor&quot;
+2.If Interest Level equal  to &quot;Near Team&quot; then after 60 days update interest Level to &quot;&quot;Interesting -Monitor&quot;</description>
+        <name>Update_Interesting_Monitor_to_Interest_Level</name>
+        <label>Update Interesting - Monitor to Interest Level</label>
+        <locationX>176</locationX>
+        <locationY>384</locationY>
+        <connector>
+            <targetReference>Create_System_Event_Log</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Set_Exception_String_to_Failure</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>Interest_Level__c</field>
+            <value>
+                <stringValue>Interesting - Monitor</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Interest_Level__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>High Priority - Monitor</stringValue>
+            </value>
+        </filters>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <scheduledPaths>
+            <name>Run_1h_after_EU_Company_Downgrade_Counter_Start</name>
+            <connector>
+                <targetReference>Check_Interest_Level</targetReference>
+            </connector>
+            <label>Run 1h after EU Company Downgrade Counter Start</label>
+            <offsetNumber>2</offsetNumber>
+            <offsetUnit>Days</offsetUnit>
+            <recordField>EU_Company_Downgrade_Date__c</recordField>
+            <timeSource>RecordField</timeSource>
+        </scheduledPaths>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>ExceptionString</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>Downgraded Successfully</stringValue>
+        </value>
+    </variables>
+</Flow>

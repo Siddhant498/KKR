@@ -1,0 +1,73 @@
+<!--
+  @description       : 
+  @author            : william.hawkins@cloudtheoryinc.com
+  @group             : 
+  @last modified on  : 2020-12-07
+  @last modified by  : william.hawkins@cloudtheoryinc.com
+  Modifications Log 
+  Ver   Date         Author                               Modification
+  1.0   2020-11-03   william.hawkins@cloudtheoryinc.com   Initial Version
+-->
+
+
+<aura:component  implements="flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" description="Lookup. Lightning component for lookup fields.
+        Can be used standalone or with other lightning component">
+        
+
+    <aura:attribute name="showAddNew" 
+                    type="boolean"
+                    default="false"/>  
+
+    <aura:attribute name="objectAPIName" 
+                    type="String"/> 
+
+    <aura:attribute name="label" 
+                    type="String"/> 
+
+    <aura:attribute name="showRecent" 
+                    type="boolean"
+                    default="false"/> 
+
+    <aura:attribute name="filter" 
+                    type="String" 
+                    default="" />
+    <aura:attribute name="DefaultIDList" 
+                    type="List" />                     
+
+    <aura:attribute name="returnFields" 
+                    type="List" 
+                    default="['Name']" />
+
+    <aura:attribute name="queryFields" 
+                    type="List" 
+                    default="['Name']" />                    
+
+
+    <aura:attribute name="selectedOptionPills" type="List" />
+    
+    <aura:handler name="lookupChoose"
+                    event="c:LookupChooseEvent"
+                    action="{!c.handleLookupChooseEvent}"
+                    description="Event handler to get the selected record Id and Name from LookupItem component"/>
+
+    <c:lookupField aura:id="lookupCMP" 
+                    multiLookup="true"
+                    showAddNew="{!v.showAddNew}" 
+                    objectAPIName="{!v.objectAPIName}" 
+                    label="{!v.label}"
+                    showRecent="{!v.showRecent}" 
+                    filter="{!v.filter}"
+                    returnFields="{!v.returnFields}" 
+                    queryFields="{!v.queryFields}" />
+
+    <aura:if isTrue="{!not(empty(v.selectedOptionPills))}">
+        <aura:iteration items="{!v.selectedOptionPills}" var="thisPill">
+          <lightning:pill label="{!thisPill.label}" name="{!thisPill.name}" onremove="{!c.handleItemRemove}">
+            <aura:set attribute="media">
+              <lightning:icon iconName="{!thisPill.iconName}" />
+            </aura:set>
+          </lightning:pill>
+        </aura:iteration>
+    </aura:if>
+
+</aura:component>

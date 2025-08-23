@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>63.0</apiVersion>
+    <isExposed>true</isExposed>
+    <description>Generic Related List Component</description>
+    <masterLabel>gWS_GenericRelatedList</masterLabel>
+
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__FlowScreen</target>
+        <target>lightning__Tab</target>
+    </targets>
+
+    <!-- Properties -->
+    <!-- <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <objects>
+                <object>*</object>
+            </objects>
+            <property name="objectApiName" type="String" description="To capture the object API Name" label="Object API Name"/>
+        </targetConfig>
+    </targetConfigs> -->
+   
+   <!-- <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            
+            <objects>
+              <object>Account</object>
+              <object>CustomObject__c</object>
+            </objects>
+            <supportedFormFactors>
+                <supportedFormFactor type="Large" />
+                <supportedFormFactor type="Small" />
+            </supportedFormFactors>
+        </targetConfig>
+    </targetConfigs> -->
+
+    <!-- <componentInstances>
+        <componentInstance componentName="gWS_GenericRelatedList" instanceName="Generic Related List">
+            <properties>
+                <property name="objectApiName" type="String">Account</property>
+                <property name="relatedListName" type="String">Contacts</property>
+            </properties>
+        </componentInstance>
+    </componentInstances> -->
+    
+    
+</LightningComponentBundle>

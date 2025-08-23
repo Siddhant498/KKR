@@ -1,0 +1,9 @@
+.checkbox-cell {
+    text-align: center; 
+    padding-left: 0;
+    padding-right: 0; 
+}
+.checkbox-cell input[type="checkbox"] {
+    transform: scale(1.1);
+    margin: 0; 
+}

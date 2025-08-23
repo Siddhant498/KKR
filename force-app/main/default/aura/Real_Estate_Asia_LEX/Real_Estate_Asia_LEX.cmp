@@ -1,0 +1,3 @@
+<aura:component access="public" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader">
+	<CT_UI:LEXSmartTabs SmartLists="Real_Estate_Asia" manageFor="false" showHeader="false"/>
+</aura:component>

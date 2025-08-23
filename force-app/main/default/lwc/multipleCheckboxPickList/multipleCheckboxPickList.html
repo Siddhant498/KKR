@@ -1,0 +1,65 @@
+<template>
+    <template if:false={showdatebox}>
+        <div>
+            <div class="checkboxContainer">
+                <template if:false={showdatebox}>
+                    <lightning-checkbox-group name="Checkbox Group" options={options} value={value}
+                        onchange={handleChange}>
+                    </lightning-checkbox-group>
+                </template>
+            </div>
+            <div class='buttonsClass'>
+                <lightning-layout>
+                    <lightning-layout-item size="6">
+                        <lightning-button variant="base" label="Cancel" onclick={closeCheckboxContainer}
+                            class="slds-m-left_x-small"></lightning-button>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="6">
+                        <lightning-button variant="base" label="Apply" onclick={applyFilters}
+                            class="slds-m-left_x-small">
+                        </lightning-button>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+        </div>
+    </template>
+    <template if:true={showdatebox}>
+        <div class="checkboxContainerWide">
+            <div style="padding-left: 4%; margin-top: 8px; ">
+                <lightning-radio-group name="radioGroup" options={dateRangeOptions} value={value} type="radio"
+                    onchange={handleDateChange}></lightning-radio-group>
+                <template if:true={showCustomDate}>
+                    <div style="margin-top:10px; margin-bottom:10px;height:285px">
+                        <div style="margin-top: 5px;">
+                            <lightning-input type="date" label="Start Date" placeholder="Pick a Date" value={startDate}
+                            onchange={getStartDate}></lightning-input>
+                        </div>                        
+                        <div style="margin-top: 5px;" class={endClassStyle}>
+                            <lightning-input type="date" label="End Date" placeholder="Pick a Date" value={endDate}
+                            onchange={getEndDate}></lightning-input>
+                        </div>
+                        
+                    </div>
+
+                </template>
+            </div>
+            <div class="buttonsClassWide">
+                <lightning-layout>
+                    <lightning-layout-item size="6">
+                        <lightning-button variant="base" label="Cancel" onclick={closeCheckboxContainer}
+                            class="slds-m-left_x-small"></lightning-button>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="6">
+                        <lightning-button variant="base" label="Apply" onclick={applyFilters}
+                            class="slds-m-left_x-small">
+                        </lightning-button>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+
+
+        </div>
+
+    </template>
+
+</template>

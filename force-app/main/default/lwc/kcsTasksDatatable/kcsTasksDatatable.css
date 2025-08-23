@@ -1,0 +1,20 @@
+.slds-modal__container {
+    max-width: 50rem !important;
+    width: 55% !important;
+    padding-top: 170px;
+    margin: 50px auto;
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    height: auto; /* Remove fixed height */
+    border: 1px solid #b0b0b0;
+}
+
+.slds-modal__content {
+    max-height: 60vh; /* Set a max height for the content */
+    overflow-y: auto; /* Enable vertical scrolling */
+}
+
+.modal-size {
+    padding: 1px 1px;
+}

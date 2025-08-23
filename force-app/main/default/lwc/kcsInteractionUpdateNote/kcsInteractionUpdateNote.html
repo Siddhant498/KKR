@@ -1,0 +1,27 @@
+<template>
+
+    <lightning-card>
+        <template if:true={bIsLoading}>
+            <lightning-spinner alternative-text="Loading" size="small" variant="base"></lightning-spinner>
+        </template>
+      <lightning-record-edit-form 
+        object-api-name={objectApiName}
+        record-id={recordId}
+        onsuccess={handleSuccess}
+        onerror={handleError}
+        onload={handleLoad}
+        onsubmit={handleSubmit}>
+        
+        <lightning-messages></lightning-messages>
+        
+        <lightning-input-field field-name="KCS_Notes__c"></lightning-input-field>
+        
+        <div class="slds-align_absolute-center slds-p-top_small">
+            <lightning-button label="Cancel" onclick={handleCancel}></lightning-button>
+            <lightning-button type="submit" label="Save" variant="brand" class="slds-p-left_x-small"></lightning-button>
+        </div>
+
+      </lightning-record-edit-form>
+    </lightning-card>
+    
+</template>

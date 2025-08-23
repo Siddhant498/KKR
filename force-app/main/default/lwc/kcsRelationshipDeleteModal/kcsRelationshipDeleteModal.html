@@ -1,0 +1,13 @@
+<template>
+    <!-- Add KKR Relationship delete popup-->
+    <lightning-modal-header label={title}></lightning-modal-header>
+    <lightning-modal-body>
+        <lightning-formatted-text value={deleteMessage}
+            class="slds-p-around_medium"
+            aria-hidden="true"></lightning-formatted-text>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+      <lightning-button class="slds-var-m-right-small" label="Cancel" onclick={handleCloseClick}></lightning-button>
+      <lightning-button class="slds-m-left_small" variant="Brand" label="Delete" onclick={handleDelete}></lightning-button>
+    </lightning-modal-footer>
+</template>

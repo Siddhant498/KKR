@@ -1,0 +1,6 @@
+<aura:component implements="force:appHostable" >
+    <CT_UI:LEXSmartTabs aura:id="test-smartTabs" 
+                        parameters=""
+                        SmartLists="Resolve_Meetings_CEO;Resolve_Emails_CEO" 
+                        manageFor="true"/>
+</aura:component>

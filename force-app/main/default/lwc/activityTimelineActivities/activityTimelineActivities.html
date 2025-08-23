@@ -1,0 +1,304 @@
+<template>
+    <template if:true={showHeader}>
+        <div class="card_header">
+            <span class="header" style="text-transform:capitalize">{time} Activities</span>
+            <span class="header_result">{activitiesShown} of {totalActivitiesNumberShown} Results</span>
+            <c-loading-spinner is-loading ={isLoading} variant ={variant} div-class={spinnerDivClass}></c-loading-spinner>
+        </div>
+    </template>
+    <template if:false={showHeader} >
+
+        <div class="card_header_ViewAll">
+            <lightning-layout>
+                <lightning-layout-item size="1">
+                    <span class="header_ViewAll" style="text-transform:capitalize">
+                        Filters ({totalNumberOfFiltersApplied})|
+                        Date
+                        <template if:true={arrowDirection}>
+                            <lightning-button-icon icon-name="utility:arrowup" variant="container" title='Ascending' onclick={changeOrder}></lightning-button-icon>
+                        </template>
+                        <template if:false={arrowDirection} >
+                            <lightning-button-icon icon-name="utility:arrowdown"  variant="container" title='Descending' onclick={changeOrder}></lightning-button-icon>
+                        </template>
+                    </span>
+                </lightning-layout-item>
+                <lightning-layout-item size="10" >
+
+                </lightning-layout-item>
+                <lightning-layout-item size="1">
+                    <span class="header_result">{totalActivitiesNumberShown} Results</span>
+                    <br>
+                    <div class="next_prevButton">
+                        <template if:true={calledFromViewAll}>
+                            <template if:false={noAdditionalActivitiesViewAll}>
+                                <template if:true={showButtons}>
+                                    <template if:false={disablePrevPage}>
+                                        <button id="PrevPageButton1" class="more loadMoreButtonViewAll" onclick={loadMorePagePrevious} disabled={isLoadMoreDisabledViewAll}> Prev Page</button> &nbsp;|
+                                    </template>
+                                    <button class="more loadMoreButtonViewAll" onclick={loadMorePage} disabled={isLoadMoreDisabledViewAll}>Next Page</button>
+                                </template>
+                            </template>
+                            <template if:true={noAdditionalActivitiesViewAll}>
+                                <template if:true={firstPageOfViewAll} >
+                                    <button id="PrevPageButton12" class="more loadMoreButtonViewAll" onclick={loadMorePagePrevious} disabled={isLoadMoreDisabledViewAll}> Prev Page</button>
+                                </template>
+                            </template>
+                        </template>
+                    </div>
+                </lightning-layout-item>
+            </lightning-layout>
+            <br><br>
+            <c-loading-spinner is-loading ={isLoading} variant ={variant} div-class={spinnerDivClass}></c-loading-spinner>
+        </div>
+    </template>
+
+
+
+    <ul class="slds-timeline slds-p-horizontal_small" style="padding-left: 2%;">
+        <template if:true={activitiesExist}>
+            <template for:each={activities} for:item="activity">
+                <li key={activity.actId}>
+                    <div class={activity.className}>
+                        <div class="slds-media__figure">
+                            <button class="slds-button slds-button_icon" title="Toggle details" aria-controls="activity-content">
+                                <svg class="slds-button__icon slds-timeline__details-action-icon" aria-hidden="true">
+                                    <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#switch"></use>
+                                </svg>
+                                <span class="slds-assistive-text">Toggle details</span>
+                            </button>
+                            <span class="slds-assistive-text">{activity.name}</span>
+                            <span class="slds-assistive-text">{activity.type}</span>
+                            <div class="slds-icon_container slds-timeline__icon" title={activity.type}>
+                                <lightning-icon size="small" icon-name={activity.iconType} alternative-text={activity.type}></lightning-icon>
+                            </div>
+                        </div>
+                        <div class="slds-media__body slds-p-around_none">
+                            <div class="slds-grid slds-grid_align-spread slds-timeline__trigger">
+                                <div class="slds-grid slds-grid_vertical-align-center slds-truncate_container_75 slds-no-space">
+                                    <h3 class={activityNameCssClass} title={activity.name}>
+                                        <a onclick={navigateToRecordPage} data-action="view" data-record-id={activity.redirectId}>
+                                            <strong>{activity.name}</strong>
+                                        </a>
+                                    </h3>
+                                </div>
+                                <div class="slds-timeline__actions slds-timeline__actions_inline">
+                                    <lightning-formatted-date-time class="slds-timeline__date" value={activity.dateValue} year="numeric" month="numeric" day="numeric" time-zone="UTC"></lightning-formatted-date-time>
+                                    <template if:false={activity.hideEdit}>
+                                        <lightning-button-menu icon-size="x-small" menu-alignment="right" alternative-text="Toggle menu">
+                                            <lightning-menu-item onclick={navigateToRecordPage} data-action="edit" data-record-id={activity.redirectId} label="Edit" value="Edit"></lightning-menu-item>
+                                            <lightning-menu-item onclick={deleteRecord} data-record-id={activity.redirectId} label="Delete" value="Delete"></lightning-menu-item>
+                                        </lightning-button-menu>
+                                    </template>
+                                </div>
+                            </div>
+
+
+
+
+
+                            <template if:false={activity.isIER}>
+                            <div class="slds-form" role="list">
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Type</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <span>{activity.type}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">KKR Attendees</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <span>{activity.kkrAttendees}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Subject</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <span>{activity.name}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Description</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <span>{activity.description}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Notes</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <span>{activity.notes}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Sub Type</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <span>{activity.subtype}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </template>
+
+
+
+
+
+                            <template if:true={activity.isIER}>
+                            <div class="slds-form" role="list">
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Type</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <span>{activity.type}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Date Opened</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <span>{activity.dateOpened}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="slds-form__row">
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Subject</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <span>{activity.name}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="slds-form__item" role="listitem">
+                                        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                                            <span class="slds-form-element__label">Date Clicked</span>
+                                            <div class="slds-form-element__control">
+                                                <div class="slds-form-element__static">
+                                                    <span>{activity.dateClicked}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </template>
+
+
+
+
+
+
+
+
+                            <table class="slds-table slds-no-row-hover slds-table_header-hidden">
+                                <thead class="slds-assistive-text">
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Field Name">Field Name</div>
+                                    </th>
+                                    <th scope="col">
+                                        <div class="slds-truncate" title="Field Data">Field Data</div>
+                                    </th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <template for:each={activity.lstOfFieldValues} for:item="field">
+                                    <tr key={field.fieldLabel} class="slds-hint-parent">
+                                        <template if:true={field.fieldValue}>
+                                            <td class={fieldLabelCssClass}>
+                                                <div class="slds-truncate ">{field.fieldLabel}</div>
+                                            </td>
+                                            <td>
+                                                    <span class={fieldDataCssClass} onclick={loadMoreDiv} style={field.numberOfLinesStyle}>
+                                                        <lightning-formatted-rich-text value={field.fieldValue}></lightning-formatted-rich-text>
+                                                    </span>
+                                                <span class={moreFieldCssClass}>
+                                                        <button class="more" onclick={loadMoreField}>&nbsp;&nbsp;&nbsp;... more</button>
+                                                    </span>
+                                            </td>
+                                        </template>
+                                    </tr>
+                                </template>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </li>
+            </template>
+
+            <div class="loadMore" if:false={calledFromViewAll}>
+                <template if:true={showMore}>
+                    <button class="more loadMoreButton" onclick={loadMore} disabled={isLoadMoreDisabled}>Load {showMore} More</button>
+                </template>
+                <template if:false={showMore}>
+                    <span class="moreResults slds-m-left_small">No additional results</span>
+                </template>
+                <template if:true={showHeader}>
+                    <a class="all" onclick={navigateToWebPage} data-view-all-url={urlViewAll}>View All ({totalActivitiesNumberShown})</a>
+                </template>
+            </div>
+
+            <template if:true={calledFromViewAll}>
+                <template if:false={noAdditionalActivitiesViewAll}>
+                    <div class="center_Link" >
+                        <template  if:true={isLoadingViewAll}>
+                            <lightning-spinner variant="brand" size="large"></lightning-spinner>
+                        </template>
+                        <template if:true={showButtons}>
+                            <template if:false={disablePrevPage}>
+                                <button id="PrevPageButton" class="more loadMoreButtonViewAll" onclick={loadMorePagePrevious} disabled={isLoadMoreDisabledViewAll}> Prev Page</button> &nbsp;&nbsp;&nbsp;|
+                            </template>
+                            <button class="more loadMoreButtonViewAll" onclick={loadMorePage} disabled={isLoadMoreDisabledViewAll}>Next Page</button>
+                        </template>
+
+                    </div>
+                </template>
+                <template if:true={noAdditionalActivitiesViewAll} >
+                    <div class="moreResults center_Link">No additional results</div>
+                </template>
+            </template>
+        </template>
+        <template if:false={activitiesExist}>
+            <div class="noActivityDiv">
+                <p class="noActivity">There are no {time} activities</p>
+            </div>
+        </template>
+    </ul>
+</template>

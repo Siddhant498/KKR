@@ -1,0 +1,7 @@
+.loader::after{
+    position:absolute;
+    width:100%;
+    text-align:center;
+    content: attr(data-text);
+    top: calc(50% + 2rem);
+}

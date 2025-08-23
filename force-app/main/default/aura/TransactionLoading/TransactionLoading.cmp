@@ -1,0 +1,165 @@
+<aura:component implements="force:lightningQuickAction,flexipage:availableForRecordHome,force:hasRecordId" controller="TransactionLoadingAction_Controller" >
+    <aura:attribute name="lstTransactionType" type="String[]" default="Books"/>
+    <aura:attribute name="lstSettings" type="List"/>
+    <aura:attribute name="lstFunds" type="List"/>
+    <aura:attribute name="myCheck" type="String"/>
+    <aura:attribute name="asOfDate" type="Date"/>
+    <aura:attribute name="maxDate" type="Date"/>
+    <aura:attribute name="uploadLinks" type="String[]"/>
+    <aura:attribute name="filetype" type="List" default="['.csv', '.xls', '.xlsx']" />
+    <aura:attribute name="bulkAction" type="Bulk_Action__c"/>
+    <aura:attribute name="accessToken" type="String"/>
+    <aura:attribute name="hideUpload" type="Boolean"/>
+    <aura:attribute name="tradeUpload" type="Boolean"/>
+    <aura:attribute name="panelHeight" type="Integer" default="525"/>
+    <aura:attribute name="error" type="String" />
+    
+    <!-- Plus-1940 Start   -->
+    <aura:attribute name="attributeAction" type="String" default="Tag"/>
+    
+    <aura:attribute name="gpAttGroup"  type="List" />
+    <aura:attribute name="gpGroupLabel" type="String" default="Attribute Group"/>
+    <aura:attribute name="gpLstAttGroup" type="List" />
+    <aura:attribute name="gpSelAttGroup" type="String" default=""/>
+    
+    <aura:attribute name="parentsAttGroup" type="List" />
+    <aura:attribute name="parentsGroupLabel" type="String" default=""/>
+    <aura:attribute name="parentsLstAttGroup" type="List" />
+    <aura:attribute name="parentsSelAttGroup" type="String" default=""/>
+    <aura:attribute name="showParentsAttGroup" type="Boolean" default="false"/>
+    
+    <aura:attribute name="AttGroup" type="List" />
+    <aura:attribute name="attGroupLabel" type="String" default=""/>
+    <aura:attribute name="lstAttGroup" type="List" />
+    <aura:attribute name="selAttGroup" type="String" default=""/>
+    <aura:attribute name="showAttGroup" type="Boolean" default="false"/>
+    
+    <aura:attribute name="conAtt" type="List" />
+    <aura:attribute name="conAttLabel" type="String" default="Contact Attribute"/>
+    <aura:attribute name="lstAttributes" type="List" />
+    <aura:attribute name="selConAtt" type="String" default=""/>
+    <aura:attribute name="showConAtt" type="Boolean" default="false"/>
+    <!-- Plus-1940 Start   -->
+    
+    <aura:handler name="init" value="{!this}" action="{!c.init}" />
+
+    <lightning:select name="select" label="Transaction Type" messageWhenValueMissing="Please select a Transaction Type" 
+                      value="{!v.bulkAction.Transaction_Type__c}" >
+        <option value=""> None </option>
+        <aura:iteration items="{!v.lstTransactionType}" var="transactionType">
+            <option value="{!transactionType}" text="{!transactionType}"></option>
+        </aura:iteration>
+    </lightning:select>
+
+    <aura:renderIf isTrue="{!v.bulkAction.Transaction_Type__c =='Books'}">  
+        <lightning:select name="select" label="Platform" value="{!v.bulkAction.Platform__c}" aura:id="platformPicklist">
+            <option value=""> None </option>
+            <aura:iteration items="{!v.lstSettings}" var="item">
+                <option value="{!item.Platform_Id__c}" text="{!item.Platform_Name__c}"></option>
+            </aura:iteration>
+        </lightning:select>
+  	</aura:renderIf>
+
+	<aura:renderIf isTrue="{!v.bulkAction.Transaction_Type__c =='Books'}">  
+        <lightning:select name="select" label="Fund" value="{!v.bulkAction.Fund__c}" aura:id="fundPicklist">
+            <option value=""> None </option>
+            <aura:iteration items="{!v.lstFunds}" var="item">
+                <option value="{!item.Id}" text="{!item.Name}"></option>
+            </aura:iteration>
+        </lightning:select>
+    </aura:renderIf>
+    
+    <aura:renderIf isTrue="{! not(v.bulkAction.Transaction_Type__c =='Tag Bulk Attribute to Contact')}">
+    	<lightning:input type="date" name="asOfDate" label="As of Date" value="{!v.asOfDate}" max="{!v.maxDate}" onchange="{!c.handleDateChange}"/>
+    </aura:renderIf>
+    <aura:renderIf isTrue="{! and(not(empty(v.bulkAction.Id)), equals(v.myCheck, 'Show'))}">
+        <aura:renderIf isTrue="{!equals(v.bulkAction.Transaction_Type__c , 'Books')}">    
+        	<lightning:button
+                          aura:id="submitFile"
+                          label="Submit File"
+                          onclick="{!c.handleSubmit}"
+                          />
+       </aura:renderIf>
+    </aura:renderIf>
+    
+    <!-- Plus-1940 Start   -->
+    <aura:renderIf isTrue="{!v.bulkAction.Transaction_Type__c =='Tag Bulk Attribute to Contact'}">
+        <lightning:select name="attributeAction" label="Contact Attribute Action" messageWhenValueMissing="Please select an Action" 
+                          value="{!v.attributeAction}" >
+                <option value="Tag" text="Tag"></option>
+            	<option value="Untag" text="Untag"></option>
+        </lightning:select>
+        
+        <lightning:select name="gpAttGroup" aura:id="gpAttGroup" label="{!v.gpGroupLabel}" class="" messageWhenValueMissing="Please select an Attribute Group" 
+                          value="{!v.gpSelAttGroup}" onchange="{!c.handleGpGroupChange}">
+            <option value=""> None </option>
+            <aura:iteration items="{!v.gpLstAttGroup}" var="attGroup">
+                <option value="{!attGroup.Id}" text="{!attGroup.Name}"></option>
+            </aura:iteration>
+        </lightning:select>
+        <aura:renderIf isTrue="{!v.showParentsAttGroup}">
+            <lightning:select name="parentsAttGroup" label="{!v.parentsGroupLabel}" class="" messageWhenValueMissing="Please select an Attribute Group" 
+                              value="{!v.parentsSelAttGroup}" onchange="{!c.handleParentsGroupChange}">
+                <option value=""> None </option>
+                <aura:iteration items="{!v.parentsLstAttGroup}" var="attGroup">
+                    <option value="{!attGroup.Id}" text="{!attGroup.Name}"></option>
+                </aura:iteration>
+            </lightning:select>
+        </aura:renderIf>
+        <aura:renderIf isTrue="{!v.showAttGroup}">
+            <lightning:select name="AttGroup" label="{!v.attGroupLabel}" class="" messageWhenValueMissing="Please select an Attribute Group" 
+                              value="{!v.selAttGroup}" onchange="{!c.handleGroupChange}">
+                <option value=""> None </option>
+                <aura:iteration items="{!v.lstAttGroup}" var="attGroup">
+                    <option value="{!attGroup.Id}" text="{!attGroup.Name}"></option>
+                </aura:iteration>
+            </lightning:select>
+        </aura:renderIf>
+        <aura:renderIf isTrue="{!v.showConAtt}">
+            <lightning:select name="conAtt" label="{!v.conAttLabel}" class="" messageWhenValueMissing="Please select a Contact Attribute Type" 
+                              value="{!v.selConAtt}" onchange = "{!c.handleConAttChange}">
+                <option value=""> None </option>
+                <aura:iteration items="{!v.lstAttributes}" var="conAtt">
+                    <option value="{!conAtt.Id}" text="{!conAtt.Name}"></option>
+                </aura:iteration>
+            </lightning:select>
+        </aura:renderIf>
+  	</aura:renderIf>
+    <!-- Plus-1940 Start   -->   
+    
+    <aura:renderIf isTrue="{! and(not(empty(v.bulkAction.Id)), equals(v.myCheck, 'Redirecting'))}">
+		Please Wait. Redirecting to Bulk Action Page. 
+    </aura:renderIf>
+    
+    <aura:renderIf isTrue="{!(equals(v.myCheck, 'Show'))}">
+       <aura:renderIf isTrue="{! and(not(equals(v.bulkAction.Transaction_Type__c , 'Books')),equals(v.tradeUpload,true))}">    
+			Please Wait... File is Loading.
+        </aura:renderIf>
+    </aura:renderIf>
+    <aura:renderIf isTrue="{! equals(v.myCheck, 'Error')}">
+        <lightning:formattedText name="ErrText" value="{! 'Error: ' + v.error}"/>
+    </aura:renderIf>
+    <aura:renderIf isTrue="{!
+        AND(
+            OR(
+                OR(
+                  (equals(v.bulkAction.Transaction_Type__c,'Trades')),
+                AND(
+                    equals(v.bulkAction.Transaction_Type__c,'Tag Bulk Attribute to Contact'),
+                    not(empty(v.selConAtt))
+                   )
+                ),
+                AND(
+                    equals(v.bulkAction.Transaction_Type__c,'Books'),
+                    not(empty(v.bulkAction.Fund__c)),
+                    not(empty(v.asOfDate))
+                )
+            ),
+            equals(v.hideUpload,false)
+        )}">
+
+        <lightning:fileUpload label="Upload File"
+                          onuploadfinished="{!c.handleUploadFinished}"
+                          accept="{!v.filetype}"/>
+    </aura:renderIf>
+</aura:component>

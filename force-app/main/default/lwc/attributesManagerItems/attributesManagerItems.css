@@ -1,0 +1,10 @@
+/**
+ * Created by duytran on 5/9/22.
+ */
+div.slds-tree__item[data-has-children="false"] > lightning-button-icon {
+    visibility: hidden;
+}
+
+.user-defined-button {
+    visibility: visible!important;
+}

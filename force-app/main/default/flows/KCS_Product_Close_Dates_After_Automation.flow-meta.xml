@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>is_KCS_Close_Date_Updated</name>
+        <label>is KCS Close Date Updated?</label>
+        <locationX>528</locationX>
+        <locationY>371</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.KCS_Product_Close_Date__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_related_Pipelines</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>KS1-4099 June 19 2025, Updated new StageName value on Update_related_Pipelines element
+1.Set the trigger Criteria on KCS Product Close Dates Object
+  Trigger conditions include both when record is created or when it&apos;s updated.
+2.Add Decision element to check if KCS Close Date of triggering Record has been updated.
+   If Yes, the flow proceeds to step 3; otherwise, it stops.
+3.Update related Pipeline Records
+  it identifies related pipeline records linked to the triggering KCS_Product_Close_Dates__c record.
+  filters the pipeline records where Stage Name is not &apos;Closed Won - 100%&apos; and Stage Name is not &apos;Lost - 0%&apos;.
+  For the filtered pipeline records, the flow sets the updated &apos;KCS Close Date&apos; from &apos;KCS Product Close Dates&apos; to the &apos;Close Date&apos; field 
+  and &apos;Estimated Close Date&apos; field.
+4.Add the fault path to create records that handles any errors that might occur when updating the records.</description>
+    <environments>Default</environments>
+    <interviewLabel>KCS Product Close Date {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>KCS Product Close Dates After Automation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Log_Exception</name>
+        <label>Log Exception</label>
+        <locationX>572</locationX>
+        <locationY>588</locationY>
+        <inputAssignments>
+            <field>Component_Name__c</field>
+            <value>
+                <stringValue>KCS Product Close Date After Automation</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Error_Message__c</field>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>KKR_Application__c</field>
+            <value>
+                <stringValue>KCS</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Log_Level__c</field>
+            <value>
+                <stringValue>Error</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <stringValue>Related Pipeline Update</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Object_Name__c</field>
+            <value>
+                <stringValue>Pipeline</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>status__c</field>
+            <value>
+                <stringValue>Failed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Transaction_Error_Log__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordUpdates>
+        <name>Update_related_Pipelines</name>
+        <label>Update related Pipelines</label>
+        <locationX>396</locationX>
+        <locationY>479</locationY>
+        <faultConnector>
+            <targetReference>Log_Exception</targetReference>
+        </faultConnector>
+        <filterLogic>1 AND 2 AND 3</filterLogic>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed Won - 100%</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Closed Won</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>StageName</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>Lost</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>CloseDate</field>
+            <value>
+                <elementReference>$Record.KCS_Product_Close_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>KCS_Estimated_Close_Date__c</field>
+            <value>
+                <elementReference>$Record.KCS_Product_Close_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Pipelines1__r</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>402</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>is_KCS_Close_Date_Updated</targetReference>
+        </connector>
+        <object>KCS_Product_Close_Dates__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

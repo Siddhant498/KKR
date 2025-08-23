@@ -1,0 +1,117 @@
+.card_header {
+  background-color: #f0f5f8;
+  padding:1% 2% 1% 2%;
+}
+
+.New_Activity_Button {
+  float: right;
+}
+
+.c-container {
+  margin: 2px 0 4px 0;
+}
+
+.header-column {
+  padding: 0 2rem;
+}
+
+.field-title {
+  font-size: .75rem;
+  line-height: 1.25;
+  color: #54698d;
+  margin-bottom: .25rem;
+}
+
+/* Style the tab */
+.tab {
+  overflow: hidden;
+  background-color: #f0f5f8;
+  padding-left: 2%;
+  border-bottom: solid #f0f5f8;
+}
+
+/* Style the buttons inside the tab */
+.tab button {
+  background-color: inherit;
+  float: left;
+  border: none;
+  outline: none;
+  padding: 14px 16px;
+  transition: 0.3s;
+  font-size: 17px;
+}
+
+
+
+/* Create an active/current tablink class */
+.tab button.active {
+  /*background-color: #dfe9f1;*/
+  border-bottom: solid
+}
+
+/* Style the tab content */
+.tabcontent {
+  padding: 6px 12px;
+  border: 1px solid #dae5ee;
+  border-top: none;
+}
+
+.more {
+  background: white;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+}
+
+.resetFilter {
+  margin-left: 58%;
+  width: 100%;
+  margin-top: 12%;
+}
+.search {
+  border:none;
+}
+.activitySearch {
+  border: none;
+  width: 100%;
+  outline: none;
+  font-style: italic;
+}
+
+.hrTextSearchClass {
+  margin: 0%;
+  margin-left: 1%;
+  margin-right: 1%;
+}
+.actName {
+  font-size:20px;
+}
+.mobWidth {
+  width: 100%;
+}
+.scrollContainer {
+  max-height: 300px;
+  overflow: auto;
+  position: relative;
+}
+.scrollArea {
+  position: relative;
+}
+header { 
+  display: none !important;
+}
+header.slds-global-header_container.branding-header.slds-no-print.oneHeader { 
+  max-height: 0;
+display:none;
+}
+.slds-no-print.oneAppNavContainer {
+max-height: 0;
+display:none;
+}
+
+.followupNotes {
+  margin-top: 26px;
+  padding-left: 26px;
+}

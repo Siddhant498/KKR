@@ -1,0 +1,162 @@
+.card_header{
+    background: rgb(243, 242, 242);
+    height: 45px;
+    margin-bottom: 1em;
+    padding: 1em;
+    border-radius: .25em;
+}
+.header{
+    font-weight: bold;
+    color: #2B2826;
+    font-size: 1rem;
+}
+.header_result{
+    float: right;
+    color: #3E3E3C;
+}
+.slds-timeline__item_expandable:before{
+    left: 0.75rem;
+}
+.slds-timeline__item_expandable{
+    padding: 0;
+    margin-bottom: 2rem;
+}
+.slds-timeline__trigger{
+    padding-right: 0;
+}
+
+.slds-form__item {
+    min-width:250px;
+}
+.slds-form-element__label {
+    min-width: 90px;
+}
+.loadMore{
+    padding-bottom: 1rem;
+}
+.loadMore .all{
+    float: right;
+}
+.fieldLabel{
+    color: #B2B2B1;
+    width: 1rem;
+}
+.fieldData{
+    overflow: hidden;
+    text-overflow: clip;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    color: white;
+}
+lightning-formatted-rich-text{
+    color: black;
+}
+.moreField{
+    float: right;
+    white-space: nowrap;
+    position: inherit;
+    top: -1.125rem;
+    margin-bottom: -1.125rem;
+}
+th, td{
+    padding-left: 0.25rem;
+    white-space: normal;
+    word-break: break-word;
+    vertical-align: top;
+}
+.noActivityDiv{
+    height: 2rem;
+}
+.noActivity, .moreResults{
+    text-align: center;
+    color: #80807C;
+    font-style: italic;
+}
+.more{
+    color: #80807C;
+    background: white;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+}
+.loadMoreButton{
+    margin-left: 1em;
+}
+.loadMoreButtonViewAll {
+    margin-left: 1em;
+    color:  var(--lwc-brandTextLink,rgb(0, 109, 204));
+}
+.mobileview{
+    font-size:85%;
+    line-height: 1.7;
+}
+.mobileViewActName {
+    font-size:100%;
+}
+.mobileViewFieldLabel {
+    font-size:85%;
+    color: #B2B2B1;
+    width: 1rem;
+    line-height: 1.7;
+}
+.mobileFieldData{
+    overflow: hidden;
+    text-overflow: clip;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    color: white;
+    line-height: 1.7;
+}
+.moreFieldMobileView {
+    float: right;
+    white-space: nowrap;
+    position: inherit;
+    top: -1.125rem;
+    margin-bottom: -1.125rem;
+    font-size: 80%;
+}
+
+.card_header_ViewAll {
+    color: #80807C;
+    height: 45px;
+    margin-bottom: 1em;
+    padding: 1em;
+    border-radius: .25em;
+    font-size: x-small;
+    margin-right: 0.5%;
+}
+.header_ViewAll {
+    font-size: x-small;
+    margin-left: 0.4%;
+}
+.center_Link {
+    text-align: center;
+    padding-bottom: 5%;
+}
+
+.loader {
+    left: 50%;
+    top: 50%;
+    z-index: 1;
+    width: 103px;
+    height: 100px;
+    margin: -76px 0 0 -76px;
+    border: 16px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 16px solid #3498db;
+    -webkit-animation: spin 2s linear infinite;
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.next_prevButton {
+    float: right;
+    padding: 1%;
+    margin-right: -4.4%;
+}

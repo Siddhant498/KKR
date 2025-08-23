@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <description>Plus-3267 Create email notification when pending amount changes on GWS Sales</description>
+        <name>Send_an_Email_To_GWS_on_Pending_Amount_Change</name>
+        <label>Send an Email To GWS on Pending Amount Change</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <actionName>Sales__c.GWS_Approved_Sale_Pending_Amount_Change_Alert</actionName>
+        <actionType>emailAlert</actionType>
+        <connector>
+            <targetReference>Amount_Changed</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Sales__c.GWS_Approved_Sale_Pending_Amount_Change_Alert</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Email_Alert</name>
+        <label>Send GWS Email Alert</label>
+        <locationX>50</locationX>
+        <locationY>839</locationY>
+        <actionName>Sales__c.Approved_Sale_Amount_Change_Alert</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Sales__c.Approved_Sale_Amount_Change_Alert</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_KCS_Email_Alert</name>
+        <label>Send KCS Email Alert</label>
+        <locationX>578</locationX>
+        <locationY>539</locationY>
+        <actionName>Sales__c.KCS_Approved_Sale_Amount_Change_Alert</actionName>
+        <actionType>emailAlert</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>SObjectRowId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>Sales__c.KCS_Approved_Sale_Amount_Change_Alert</nameSegment>
+    </actionCalls>
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Plus-3267 Added as part of flow modification Just Added this decision box so it don&apos;t execute during only Pending Amount Change</description>
+        <name>Amount_Changed</name>
+        <label>Amount Changed</label>
+        <locationX>182</locationX>
+        <locationY>731</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Amount</name>
+            <conditionLogic>(1 OR 2)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Amount__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Amount_USD__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Email_Alert</targetReference>
+            </connector>
+            <label>Amount</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Only K-Series/Democratized Pipelines for GWS
+Currently Running for 4 record types: 
+GWS: Open Ended, Close Ended
+KCS: Consultant, Investor</description>
+        <name>GWS_Pipeline</name>
+        <label>GWS Pipeline?</label>
+        <locationX>644</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>NA</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>(1 OR 2) AND (3 OR 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Related_Pipeline__r.RecordTypeId</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>0121H000001NDP2QAO</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Related_Pipeline__r.RecordTypeId</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>0121H000001NDP4QAO</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_Local__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_USD__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Pending_Amount_Changed</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+        <rules>
+            <name>No</name>
+            <conditionLogic>(1 OR 2) AND (3 OR 4 OR 5 OR 6)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Related_Pipeline__r.RecordTypeId</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>0125a000000F2saAAC</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Related_Pipeline__r.RecordTypeId</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>0125a000000F2sbAAC</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Amount_USD__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Amount__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_Local__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_USD__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>KCS_Pending_Amount_Changed</targetReference>
+            </connector>
+            <label>No</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>KS1-3990 : 04 JUne 2025: To identify the changes on Pending Amount(USD) and Pending Amount(Local)</description>
+        <name>KCS_Pending_Amount_Changed</name>
+        <label>KCS Pending Amount Changed</label>
+        <locationX>710</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Amount_Change</name>
+            <conditionLogic>(1 AND 3 AND 5 ) OR ( 2 AND 4 AND 6) OR 7 OR 8</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_Local__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_USD__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_Local__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_USD__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_Local__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_USD__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Amount_USD__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Amount__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_KCS_Email_Alert</targetReference>
+            </connector>
+            <label>Pending Amount Change</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Plus-3267 Pending Amount Changed send email
+1. Send on Either Change Pending_Amount_Local__c or Pending_Amount_USD__c
+2. Any Pending_Amount_Local__c or Pending_Amount_USD__c should not be 0  to satisficed needed to add Not Null too</description>
+        <name>Pending_Amount_Changed</name>
+        <label>Pending Amount Changed</label>
+        <locationX>182</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Amount_Changed</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Pending_Amount</name>
+            <conditionLogic>(1 AND 3 AND 5) OR (2 AND 4 AND 6)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_Local__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_USD__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_Local__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_USD__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_Local__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Pending_Amount_USD__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Send_an_Email_To_GWS_on_Pending_Amount_Change</targetReference>
+            </connector>
+            <label>Pending Amount</label>
+        </rules>
+    </decisions>
+    <description>03-06-2025- KS1-3990  Adding pending amount fields to trigger notification to KCSGlobalSalesEnablement@kkr.com
+Adding KCS Email Alert
+02-10-2025: Plus-3267 Adding Pending Amount Change Alert</description>
+    <environments>Default</environments>
+    <interviewLabel>Sales - After Save - Send Email for Amount Change {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sales - After Save - Send Email for Amount Change</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>518</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>GWS_Pipeline</targetReference>
+        </connector>
+        <filterLogic>1 AND 2</filterLogic>
+        <filters>
+            <field>Approval_Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Flow_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Sale</stringValue>
+            </value>
+        </filters>
+        <object>Sales__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

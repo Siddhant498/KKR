@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Migrated from the KKR Deal: Create Deal Team Audit Create Record process using Just Execute criteria.
+ALWAYS ACTIVE</description>
+    <environments>Default</environments>
+    <interviewLabel>KKR Deal: Create Deal Team Audit Create Record {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>KKR Deal: Create Deal Team Audit Create Record</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Deal_Team_Member_Audit_Record</name>
+        <label>Create Deal Team Member Audit Record</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <inputAssignments>
+            <field>Action__c</field>
+            <value>
+                <stringValue>Create</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Deal_Team_Member__c</field>
+            <value>
+                <elementReference>$Record.CT_PE__Team_Member__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Deal__c</field>
+            <value>
+                <elementReference>$Record.CT_PE__Project__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Deal_Team_Member_Audit__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Create_Deal_Team_Member_Audit_Record</targetReference>
+        </connector>
+        <object>CT_PE__Project_Team_Member__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,47 @@
+<template>
+     <!-- Add creation of new KKR Relationship -->
+    <lightning-modal-header label={title}></lightning-modal-header>
+        <lightning-modal-body>
+                <lightning-record-edit-form object-api-name={objectApiName}
+                                                record-id={recordId}
+                                                mode={mode}
+                                                onsuccess={handleSuccess}
+                                                onerror={handleError}>
+                            
+                <lightning-messages></lightning-messages>
+                <lightning-input-field field-name="KCS_Company__c" value={kkrCompany} onchange={handleCompany} disabled={kkrCompanyFlag}></lightning-input-field>
+                <lightning-record-picker label="Client Contact" placeholder="Search for the name of the client contact" object-api-name="Contact"
+                        onchange={handleClientContact} value={clientContactLookupValue} filter={clientFilter} required disabled={contactFlag}>
+                </lightning-record-picker>
+                <lightning-record-picker label="KKR Contact" placeholder="Search for the name of the KKR contact" object-api-name="Contact"
+                        onchange={handleLookupChange} value={kkrContactLookupValue} filter={kkrFilter} required>
+                </lightning-record-picker>
+                <label class="slds-form-element__label" for="customTypeField">
+                        <span class="slds-required">*</span>Relationship Type
+                        <span class="custom-help-icon" onmouseenter={handleMouseEnter} onmouseleave={handleMouseLeave}>
+                         <lightning-icon icon-name="utility:info" size="xx-small" alternative-text="Help"></lightning-icon>
+                            <template if:true={showTooltip}>
+                                <div class="custom-tooltip">
+                                        <lightning-formatted-rich-text value={formattedContent}></lightning-formatted-rich-text>
+                                </div>
+                            </template>
+                        </span>
+                     </label>
+                <lightning-input-field variant="label-hidden" field-name="KCS_Relationship_Type__c" required onchange={handlePicklist}></lightning-input-field>
+                <lightning-input-field field-name="KCS_Notes__c" required onchange={handleNotes}></lightning-input-field>
+
+                <div class="slds-m-top_medium slds-float_right">
+                    <lightning-button
+                            type="submit"
+                            label="Save"
+                            variant="brand" onclick={handleSubmit} icon-position="right">
+                    </lightning-button>
+                    <lightning-button
+                            type="reset"
+                            label="Cancel"
+                            class="slds-m-left_small" onclick={handleCancel} icon-position="right">
+                    </lightning-button>
+                </div>
+            </lightning-record-edit-form>
+        </lightning-modal-body>
+</template>

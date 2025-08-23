@@ -1,0 +1,54 @@
+<template>
+    <!--<lightning-button label="Open Attribute Sandesh" onclick={handleOpenModal}></lightning-button>-->
+
+    <!--<template if:true={isModalOpen}>-->
+        <div class="slds-backdrop slds-backdrop_open"></div>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={handleCloseModal}>
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-modal__title">Attribute Override </h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <ul>
+                        <div class="slds-m-around_medium">
+                            <template if:true={records}>
+                                <template for:each={records} for:item="record">
+                                    <!--<li key={record.Id}>
+                                        <lightning-input type="checkbox" data-id={record.Id} onchange={handleRecordSelect}></lightning-input>
+                                        <label>{record.Name}</label>
+                                    </li>-->
+                                    <div key={record.Id} class="record-container">
+                                        <lightning-input type="checkbox" data-id={record.Id} onchange={handleRecordSelect}></lightning-input>
+                                        <label class="bold-label">{record.Name}</label>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={records}>
+                                <p>No records to display.</p>
+                            </template>
+                            
+
+                        </div>
+                        
+                    </ul>
+                    <div class="slds-m-around_medium">
+                        <lightning-input type="text" label="Reason" value={reason}  onchange={handleReasonChange} required></lightning-input>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <lightning-button variant="brand" label="Submit" onclick={handleSave} class="save-button"></lightning-button>
+                    </div>
+                    <!--<lightning-button class="slds-m-left_x-small" label="Save" variant="brand"
+                                      onclick={handleSave}></lightning-button>-->
+                    <!--<lightning-button label="Save" onclick={handleSave}></lightning-button>-->
+                </div>
+            </div>
+        </section>
+    <!--</template>-->
+</template>

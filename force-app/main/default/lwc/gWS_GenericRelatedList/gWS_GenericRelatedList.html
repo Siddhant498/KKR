@@ -1,0 +1,26 @@
+<template>
+    <lightning-card title={title}>
+        <div slot="actions">
+            <lightning-button label="Refresh" icon-name="action:refresh" onclick={refreshRecords} variant="brand"></lightning-button>
+        </div>
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+        <template if:true={records}>
+            <div style="height: 280px; overflow-y: auto;">
+                <lightning-datatable
+                    key-field="Id"
+                    data={records}
+                    columns={columns}
+                    onsort={handleSort}
+                    sorted-by={sortBy}
+                    sorted-direction={sortDirection}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </div>
+        </template>
+        <!-- <template if:true={error}>
+            <c-error-panel errors={error}></c-error-panel>
+        </template> -->
+    </lightning-card>
+</template>

@@ -1,0 +1,3 @@
+<apex:page standardController="Case">
+    <apex:outputPanel style="text-align:center;font-size:15px;color:white;background-color:red;width:100%;display:block">Contact Not Found</apex:outputPanel>
+</apex:page>

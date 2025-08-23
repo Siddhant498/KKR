@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_IS_PWP_RM</name>
+        <label>Set IS PWP RM</label>
+        <locationX>176</locationX>
+        <locationY>311</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Is_PWP_RM_Flow_Copy__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Is_PWP_RM</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <environments>Default</environments>
+    <formulas>
+        <name>Is_PWP_RM</name>
+        <dataType>Boolean</dataType>
+        <expression>AND( OR({!$Record.Primary_Team__c} = &apos;CPG Private Wealth Partners&apos;, {!$Record.Additional_Team_1__c} = &apos;CPG Private Wealth Partners&apos;, {!$Record.Additional_Team_2__c} = &apos;CPG Private Wealth Partners&apos;, {!$Record.Additional_Team_3__c} = &apos;CPG Private Wealth Partners&apos;),
+
+OR({!$Record.Primary_Team__c} = &apos;Relationship Manager&apos;, {!$Record.Additional_Team_1__c} = &apos;Relationship Manager&apos;, {!$Record.Additional_Team_2__c} = &apos;Relationship Manager&apos;, {!$Record.Additional_Team_3__c} = &apos;Relationship Manager&apos;))</expression>
+    </formulas>
+    <interviewLabel>Contact - Before Save - Copy &quot;Is PWP RM&quot; {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact - Before Save - Copy &quot;Is PWP RM&quot;</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_IS_PWP_RM</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Is_PWP_RM__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

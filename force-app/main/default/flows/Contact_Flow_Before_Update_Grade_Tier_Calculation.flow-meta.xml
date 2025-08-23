@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <formulas>
+        <name>RMSegmentProgress</name>
+        <dataType>String</dataType>
+        <expression>IF(
+AND(ISPICKVAL({!$Record.Grade__c}, &apos;&apos;), ISPICKVAL({!$Record.RM_Segment_Plan__c}, &apos;&apos;)), &apos;Out of Plan&apos;,
+
+IF(
+AND(ISPICKVAL({!$Record.Grade__c}, &apos;&apos;), NOT(ISPICKVAL({!$Record.RM_Segment_Plan__c}, &apos;&apos;))), TEXT({!$Record.RM_Segment_Plan__c}), 
+
+IF(
+OR(ISPICKVAL({!$Record.RM_Segment_Plan__c}, &apos;Grow&apos;), ISPICKVAL({!$Record.RM_Segment_Plan__c}, &apos;Acquire&apos;), ISPICKVAL({!$Record.RM_Segment_Plan__c}, &apos;Recapture&apos;)) &amp;&amp; OR(ISPICKVAL({!$Record.Grade__c}, &apos;A&apos;), ISPICKVAL({!$Record.Grade__c}, &apos;B&apos;), ISPICKVAL({!$Record.Grade__c}, &apos;C&apos;)), TEXT({!$Record.RM_Segment_Plan__c}),
+
+IF(
+ISPICKVAL({!$Record.RM_Segment_Plan__c}, &apos;Maintain&apos;) &amp;&amp; OR(ISPICKVAL({!$Record.Grade__c}, &apos;A&apos;), ISPICKVAL({!$Record.Grade__c}, &apos;B&apos;), ISPICKVAL({!$Record.Grade__c}, &apos;C&apos;)), TEXT({!$Record.RM_Segment_Reference__c}),
+
+IF(
+OR(ISPICKVAL({!$Record.RM_Segment_Plan__c}, &apos;Out of Plan&apos;), ISPICKVAL({!$Record.RM_Segment_Plan__c}, &apos;&apos;)) &amp;&amp; OR(ISPICKVAL({!$Record.Grade__c}, &apos;A&apos;), ISPICKVAL({!$Record.Grade__c}, &apos;B&apos;), ISPICKVAL({!$Record.Grade__c}, &apos;C&apos;)), &apos;Acquire&apos;,
+
+IF(
+OR(ISPICKVAL({!$Record.RM_Segment_Plan__c}, &apos;Grow&apos;), ISPICKVAL({!$Record.RM_Segment_Plan__c}, &apos;Recapture&apos;), ISPICKVAL({!$Record.RM_Segment_Plan__c}, &apos;Maintain&apos;)) &amp;&amp; ISPICKVAL({!$Record.Grade__c}, &apos;F&apos;), &apos;Maintain&apos;,
+
+IF(
+OR(ISPICKVAL({!$Record.RM_Segment_Plan__c}, &apos;Acquire&apos;), ISPICKVAL({!$Record.RM_Segment_Plan__c}, &apos;Out of Plan&apos;), ISPICKVAL({!$Record.RM_Segment_Plan__c}, &apos;&apos;)) &amp;&amp; ISPICKVAL({!$Record.Grade__c}, &apos;F&apos;), &apos;Out of Plan&apos;, NULL)))))))</expression>
+    </formulas>
+    <formulas>
+        <name>TierProgress</name>
+        <dataType>String</dataType>
+        <expression>IF(ISPICKVAL({!$Record.Grade__c}, &apos;&apos;) &amp;&amp; {!RMSegmentProgress} &lt;&gt; &apos;Out of Plan&apos; &amp;&amp; NOT(ISPICKVAL({!$Record.Tier_Plan__c}, &apos;&apos;)), TEXT({!$Record.Tier_Plan__c}),
+
+IF(ISPICKVAL({!$Record.Grade__c}, &apos;A&apos;) &amp;&amp; OR({!RMSegmentProgress} = &apos;Grow&apos;, {!RMSegmentProgress} = &apos;Acquire&apos;, {!RMSegmentProgress} = &apos;Recapture&apos;) &amp;&amp; OR(ISPICKVAL({!$Record.Tier_Plan__c}, &apos;Tier 1&apos;), ISPICKVAL({!$Record.Tier_Plan__c}, &apos;Tier 2&apos;), ISPICKVAL({!$Record.Tier_Plan__c}, &apos;Tier 3&apos;), ISPICKVAL({!$Record.Tier_Plan__c}, &apos;Out of Plan&apos;), ISPICKVAL({!$Record.Tier_Plan__c}, &apos;&apos;)), &apos;Tier 1&apos;,
+
+IF(ISPICKVAL({!$Record.Grade__c}, &apos;B&apos;) &amp;&amp; OR({!RMSegmentProgress} = &apos;Grow&apos;, {!RMSegmentProgress} = &apos;Acquire&apos;, {!RMSegmentProgress} = &apos;Recapture&apos;) &amp;&amp; OR(ISPICKVAL({!$Record.Tier_Plan__c}, &apos;Tier 2&apos;), ISPICKVAL({!$Record.Tier_Plan__c}, &apos;Tier 3&apos;), ISPICKVAL({!$Record.Tier_Plan__c}, &apos;Out of Plan&apos;), ISPICKVAL({!$Record.Tier_Plan__c}, &apos;&apos;)) &amp;&amp; NOT(ISPICKVAL({!$Record.Tier_Reference__c}, &apos;Tier 1&apos;)), &apos;Tier 2&apos;,
+
+IF(ISPICKVAL({!$Record.Grade__c}, &apos;C&apos;) &amp;&amp; OR({!RMSegmentProgress} = &apos;Grow&apos;, {!RMSegmentProgress} = &apos;Acquire&apos;, {!RMSegmentProgress} = &apos;Recapture&apos;) &amp;&amp; OR(ISPICKVAL({!$Record.Tier_Plan__c}, &apos;Tier 3&apos;), ISPICKVAL({!$Record.Tier_Plan__c}, &apos;Out of Plan&apos;), ISPICKVAL({!$Record.Tier_Plan__c}, &apos;&apos;)) &amp;&amp; NOT(ISPICKVAL({!$Record.Tier_Reference__c}, &apos;Tier 1&apos;)) &amp;&amp; NOT(ISPICKVAL({!$Record.Tier_Reference__c}, &apos;Tier 2&apos;)) , &apos;Tier 3&apos;,
+
+IF(OR(ISPICKVAL({!$Record.Grade__c}, &apos;F&apos;), ISPICKVAL({!$Record.Grade__c}, &apos;&apos;)) &amp;&amp; {!RMSegmentProgress} = &apos;Out of Plan&apos;, &apos;Out of Plan&apos;,
+
+IF(OR(ISPICKVAL({!$Record.Grade__c}, &apos;B&apos;), ISPICKVAL({!$Record.Grade__c}, &apos;C&apos;), ISPICKVAL({!$Record.Grade__c}, &apos;F&apos;)) &amp;&amp; OR({!RMSegmentProgress} = &apos;Grow&apos;, {!RMSegmentProgress} = &apos;Acquire&apos;, {!RMSegmentProgress} = &apos;Recapture&apos;, {!RMSegmentProgress} = &apos;Maintain&apos;) &amp;&amp; OR(ISPICKVAL({!$Record.Tier_Plan__c}, &apos;Tier 1&apos;), ISPICKVAL({!$Record.Tier_Reference__c}, &apos;Tier 1&apos;)), &apos;Tier 1&apos;,
+
+IF(OR(ISPICKVAL({!$Record.Grade__c}, &apos;C&apos;), ISPICKVAL({!$Record.Grade__c}, &apos;F&apos;)) &amp;&amp; OR({!RMSegmentProgress} = &apos;Grow&apos;, {!RMSegmentProgress} = &apos;Acquire&apos;, {!RMSegmentProgress} = &apos;Recapture&apos;, {!RMSegmentProgress} = &apos;Maintain&apos;) &amp;&amp; OR(ISPICKVAL({!$Record.Tier_Plan__c}, &apos;Tier 2&apos;), ISPICKVAL({!$Record.Tier_Reference__c}, &apos;Tier 2&apos;)), &apos;Tier 2&apos;,
+
+IF(ISPICKVAL({!$Record.Grade__c}, &apos;F&apos;) &amp;&amp; {!RMSegmentProgress} = &apos;Maintain&apos; &amp;&amp; OR(ISPICKVAL({!$Record.Tier_Plan__c}, &apos;Tier 3&apos;), ISPICKVAL({!$Record.Tier_Reference__c}, &apos;Tier 3&apos;)), &apos;Tier 3&apos;, NULL))))))))</expression>
+    </formulas>
+    <interviewLabel>Contact Flow - Before Update - Grade Tier Calculation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact Flow - Before Update - Grade Tier Calculation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Grade_Tier</name>
+        <label>Update Grade Tier</label>
+        <locationX>176</locationX>
+        <locationY>311</locationY>
+        <inputAssignments>
+            <field>RM_Segment_Progress__c</field>
+            <value>
+                <elementReference>RMSegmentProgress</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Tier_Progress__c</field>
+            <value>
+                <elementReference>TierProgress</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Grade_Tier</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>RM_Segment_Plan__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Tier_Plan__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

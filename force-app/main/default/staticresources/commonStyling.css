@@ -1,0 +1,9 @@
+.slds-modal__container{
+    width: 40% !important;
+    max-width: 40% !important;
+    
+}
+
+.toastMessage.forceActionsText{
+	white-space : pre-line !important;
+}

@@ -1,0 +1,5 @@
+<apex:page showHeader="true" sidebar="true" docType="html-5.0">
+    <apex:form >
+        <CT_UI:S1SmartTabs smartLists="CPG_Contact_Tab"/>
+    </apex:form>
+</apex:page>

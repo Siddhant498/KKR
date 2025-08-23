@@ -1,0 +1,16 @@
+<apex:page showHeader="false" sidebar="false" lightningStylesheets="true">
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004QLWz&QueryId=[PIPE]a1F1H000005yn45,[AMDEAD]a1F1H000005yn4A,[EUDEAD]a1F1H000005yn4F&TemplateId=a1N1H000003lwgo&DS7=3" 
+               id="Infra_Pipeline_Tracker_Excel" 
+               target="_blank">
+           Infra Pipeline Tracker (Excel)
+       </apex:outputLink>
+   </div>
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004QM8uUAG&QueryId=[PIPE]a1F1H000005ynYq,[ASDEAD]a1F1H000005ynYv&TemplateId=a1N1H000003m2ul&DS7=3" 
+               id="Infra_Asia_Pipeline_Tracker_Excel" 
+               target="_blank">
+           Infra Asia Pipeline Tracker (Excel)
+       </apex:outputLink>
+   </div>
+</apex:page>

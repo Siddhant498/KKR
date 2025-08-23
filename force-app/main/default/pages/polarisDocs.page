@@ -1,0 +1,110 @@
+<apex:page controller="DealLinksController" title="Documents" lightningStylesheets="true">
+    <apex:slds />
+    <div class="slds-scope">
+        <style type="text/css">
+            .col1 {width:100px; text-align:left;}
+            .col2 {width:100px; text-align:left;}     
+        </style>
+
+        <apex:panelGrid columns="2" columnclasses="col1,col2" id="theGrid">
+            <apex:outputPanel rendered="{!DealLinksController.isRenderLink}">
+                <apex:outputText style="text-decoration:underline;font-weight:bolder;font-size:18px;font-stretch:expanded;font-style:oblique;" value="Polaris Extension"/>
+                <br/>
+                <apex:outputLink target="_blank" value="{!DealLinksController.docsURL}">Polaris Documents</apex:outputLink>
+                <br/>
+                <apex:outputText style="font-style:italic;" value="IC Documents/PMC Documents"/>
+                <br/><br/>
+                <apex:outputText style="font-weight:bold;" value="Tariff resources" />
+                <br/>
+                <apex:outputText escape="false" style="font-style:italic;">
+                    Questions? Email Tariffs@kkr.com – we’ll route you to the right experts (internal and external)
+                </apex:outputText>
+                <br/>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!DealLinksController.isRenderOwnershipLink}">
+                <apex:outputLink target="_blank" value="{!DealLinksController.ownershipURL}" rendered="{!DealLinksController.isRenderOwnershipLink}" >Ownership</apex:outputLink>
+                <br/>
+                <apex:outputText style="font-style:italic;" value="Portfolio Co. Financial Filings"></apex:outputText>
+                <br/>
+            </apex:outputPanel>
+            <apex:outputPanel rendered="{!DealLinksController.isRenderOwnershipLink}">
+                <apex:outputLink target="_blank" value="{!DealLinksController.finsAndValsURL}" rendered="{!DealLinksController.isRenderOwnershipLink}" >Financials &#38; Valuations</apex:outputLink>
+                <br/>
+                <apex:outputText style="font-style:italic;" value="Portfolio Co. Update for Legal"></apex:outputText>
+                <br/>
+            </apex:outputPanel>
+        </apex:panelGrid>
+
+        <br/>
+
+        <apex:panelGrid columns="2" columnclasses="col1,col2" id="theGrid2">
+            <apex:outputPanel rendered="{!DealLinksController.isRenderdeltaLink}">
+                <apex:outputText style="text-decoration:underline;font-weight:bolder;font-size:18px;font-stretch:expanded;font-style:oblique;" value="DELTA"></apex:outputText>
+                <br/>
+                <apex:outputLink target="_blank" value="{!DealLinksController.deltaLink}" style="">Transaction Profile</apex:outputLink>
+                <br/>
+                <apex:outputText style="font-style:italic;" value="View outstanding workflows"></apex:outputText>
+                <br/>
+            </apex:outputPanel>
+            <apex:outputPanel rendered="{!DealLinksController.isRenderdeltaDealSize}">
+                <apex:outputLink target="_blank" value="{!DealLinksController.deltaDealSize}" >Update Deal Size</apex:outputLink>
+                <br/>
+                <apex:outputText style="font-style:italic;" value="Update before signing"></apex:outputText>
+                <br/>
+            </apex:outputPanel>
+            <apex:outputPanel rendered="{!DealLinksController.isRenderdeltaSources}">
+                <apex:outputLink target="_blank" value="{!DealLinksController.deltaSources}" >Update Sources &#38; Uses</apex:outputLink>
+                <br/>
+                <apex:outputText style="font-style:italic;" value="Update post signing"></apex:outputText>
+                <br/>
+            </apex:outputPanel>
+        </apex:panelGrid>
+
+        <br/>
+
+        <apex:panelGrid columns="2" columnclasses="col1,col2" id="theGrid3">
+            <apex:outputPanel rendered="{!DealLinksController.isRenderESGLink}">
+                <apex:outputText style="text-decoration:underline;font-weight:bolder;font-size:18px;font-stretch:expanded;font-style:oblique;" value="ESG Details"/>
+                <br/>
+                <apex:outputLink target="_blank" value="{!DealLinksController.esgLink}">ESG Gating Issues</apex:outputLink>
+                <br/>
+                <apex:outputText style="font-style:italic;" value="View ESG Policies"/>
+                <br/>
+                <apex:outputText rendered="{!DealLinksController.isRenderImpactHelp}" style="font-style:italic;" value="Note: This is part of the First Pass template"/>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!DealLinksController.isRenderRepRiskLink}">
+                <apex:outputLink target="_blank" value="{!DealLinksController.esgLink3}">RepRisk Instructions</apex:outputLink>
+                <br/>
+                <apex:outputText style="font-style:italic;" value="View RepRisk Instructions"/>
+                <br/>
+                <apex:outputText rendered="{!DealLinksController.isRenderImpactHelp}" style="font-style:italic;" value="Note: This is part of the First Pass template"/>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!DealLinksController.isRenderSASBLink}">
+                <apex:outputLink target="_blank" value="{!DealLinksController.esgLink2}">SASB Engagement Guide</apex:outputLink>
+                <br/>
+                <apex:outputText style="font-style:italic;" value="View SASB Engagement Guide"/>
+                <br/>
+                <apex:outputText rendered="{!DealLinksController.isRenderImpactHelp}" style="font-style:italic;" 
+                    value="Note: This refers to internal diligence work such as discussions of material sustainability 
+                    topics at pre-IC, and initial desktop ESG diligence conducted by BSR as part of First and Second Pass assessments. 
+                    It typically does not include third-party ESG diligence conducted at the confirmatory diligence phase"/>
+            </apex:outputPanel>
+
+            <!-- New ESMA Links -->
+            <apex:outputPanel rendered="{!DealLinksController.isRenderEsmaPAB}">
+                <apex:outputLink target="_blank" value="{!DealLinksController.esmaPabLink}">ESMA PAB Process</apex:outputLink>
+                <br/>
+                <br/>
+            </apex:outputPanel>
+
+            <apex:outputPanel rendered="{!DealLinksController.isRenderEsmaCTB}">
+                <apex:outputLink target="_blank" value="{!DealLinksController.esmaCtbLink}">ESMA CTB Process</apex:outputLink>
+                <br/>
+                <br/>
+            </apex:outputPanel>
+        </apex:panelGrid>
+    </div>
+</apex:page>

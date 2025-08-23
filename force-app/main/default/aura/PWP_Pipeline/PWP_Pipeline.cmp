@@ -1,0 +1,6 @@
+<aura:component implements="force:appHostable" >
+    <CT_UI:LEXSmartTabs aura:id="test-smartTabs" 
+                        parameters=""
+                        SmartLists="CPG_All_PWP_Pipeline;CPG_PWP_Pipeline;Global_PWP_Pipeline_Home" 
+                        manageFor="true"/>
+</aura:component>

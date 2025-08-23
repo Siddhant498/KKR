@@ -1,0 +1,4 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,force:hasRecordId" >
+    <CT_UI:SmartAdder smartAdderName="ContactAddListMembership" recordId="{!v.recordId}" defaultValues="{!'listId='+v.recordId}" />
+    <aura:handler event="force:closeQuickAction" action="{!c.handleQuickActionClose}"/>
+</aura:component>

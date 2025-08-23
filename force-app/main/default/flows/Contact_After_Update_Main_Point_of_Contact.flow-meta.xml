@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <description>- Assign Credit RM to Trade from the Trade&apos;s Advisor&apos;s &apos;GWS RM&apos; value.</description>
+        <name>Assign_Credit_RM_to_Trade</name>
+        <label>Assign Credit RM to Trade</label>
+        <locationX>2182</locationX>
+        <locationY>660</locationY>
+        <assignmentItems>
+            <assignToReference>Prepare_Trade_Update_List.Credit_RM__c</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>$Record.Generalist_RM__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Trade_List_to_Update_Assignment</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>- We need this 2nd assignment to create the List of Trades to update because there is possibilities we have more then 1 Trades per Contact.</description>
+        <name>Trade_List_to_Update_Assignment</name>
+        <label>Trade List to Update Assignment</label>
+        <locationX>2102</locationX>
+        <locationY>823</locationY>
+        <assignmentItems>
+            <assignToReference>TradeListtoUddate</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>Prepare_Trade_Update_List</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Prepare_Trade_Update_List</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <description>1. Check Previous Record&apos;s Wealth Team&apos;s Main_Point_of_Contact__c AND
+2. Check Current Record&apos;s Wealth Team is Null</description>
+        <name>Contact_was_main_point_of_contact</name>
+        <label>Contact was main point of contact</label>
+        <locationX>1561</locationX>
+        <locationY>371</locationY>
+        <defaultConnector>
+            <targetReference>Update_Credit_RM_on_Trade</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.Wealth_Team__r.Main_Point_of_Contact__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Id</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Wealth_Team__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Update_Prior_Wealth_Firm</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Plus-2878
+- We want to update related Trades only if Contact&apos;s GWS RM previous value is null and Current Value is Non Null.
+- For now We want to run this for only limited Sales Channel where Sales Channel  name in (&apos;RIA&apos;,&apos;IBD&apos;,&apos;Wirehouse&apos;,&apos;AMER Home Office&apos;)
+- Retrieve trades created within last 10 days</description>
+        <name>Update_Credit_RM_on_Trade</name>
+        <label>Add Credit RM on Trade</label>
+        <locationX>1563</locationX>
+        <locationY>588</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Validated_Contact</name>
+            <conditionLogic>(1 AND 2) AND (3 OR 4 OR 5 OR 6)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Generalist_RM__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Generalist_RM__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.GWS_Account__c</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <stringValue>IBD</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.GWS_Account__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>RIA</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.GWS_Account__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Wirehouse</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Account.GWS_Account__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>AMER Home Office</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Related_Trade</targetReference>
+            </connector>
+            <label>Validated Contact</label>
+        </rules>
+    </decisions>
+    <description>Plus-2878 Updating related trade when Contact get assign GWS RM</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>Plus-2878 We ware retrieving last ten days trades to update</description>
+        <name>lastTenDays</name>
+        <dataType>Date</dataType>
+        <expression>{!$Flow.CurrentDate} - 10</expression>
+    </formulas>
+    <interviewLabel>Contact-After Update-Main Point of Contact {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact-After Update-Main Point of Contact</label>
+    <loops>
+        <name>Prepare_Trade_Update_List</name>
+        <label>Prepare Trade Update List</label>
+        <locationX>1968</locationX>
+        <locationY>648</locationY>
+        <collectionReference>Get_Related_Trade</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Assign_Credit_RM_to_Trade</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Update_List_of_Trades</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Plus 2878 - Get Trades  Related to FA(Advisor) and Credit RM is not assigned.</description>
+        <name>Get_Related_Trade</name>
+        <label>Get Related Trade</label>
+        <locationX>1829</locationX>
+        <locationY>648</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Prepare_Trade_Update_List</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Advisor__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Credit_RM__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>CreatedDate</field>
+            <operator>GreaterThanOrEqualTo</operator>
+            <value>
+                <elementReference>lastTenDays</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>Trade__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Credit_RM__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>- Update all Trades related to Triggering Record(contact)</description>
+        <name>Update_List_of_Trades</name>
+        <label>Update List of Trades</label>
+        <locationX>1970</locationX>
+        <locationY>874</locationY>
+        <inputReference>TradeListtoUddate</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Prior_Wealth_Firm</name>
+        <label>Update Prior Wealth Firm</label>
+        <locationX>1779</locationX>
+        <locationY>366</locationY>
+        <connector>
+            <targetReference>Update_Credit_RM_on_Trade</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Main_Point_of_Contact__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Main_Point_of_Contact__c</field>
+        </inputAssignments>
+        <object>Wealth_Team__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>1435</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Contact_was_main_point_of_contact</targetReference>
+        </connector>
+        <object>Contact</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+    <triggerOrder>1300</triggerOrder>
+    <variables>
+        <name>TradeListtoUddate</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Trade__c</objectType>
+    </variables>
+</Flow>

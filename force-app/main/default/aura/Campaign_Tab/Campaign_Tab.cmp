@@ -1,0 +1,3 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="public">
+	<CT_UI:LEXSmartTabs SmartLists="Campaign_SmartlistTab_New;Campaign_SmartlistTab_Configure;Campaign_SmartlistTab;Campaign_SmartlistTab_Mail;Campaign_SmartlistTab_History;Campaign_SmartlistTab_Archive" manageFor="true" showHeader="false" manageForFilter="" parameters="containerType=Regular"/>
+</aura:component>

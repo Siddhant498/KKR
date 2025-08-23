@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Check if KCS Private Group Exists</description>
+        <name>Check_if_KCS_Private_Group_Exists</name>
+        <label>Check if KCS Private Group Exists</label>
+        <locationX>776</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Group_Exists</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_KCS_Private_Group.DeveloperName</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_User_Visibility_Level_Is_Not_Private</targetReference>
+            </connector>
+            <label>Group Exists</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Check if User Membersip Exists for User</description>
+        <name>Check_If_User_Membership_Exists_for_User</name>
+        <label>Check If User Membership Exists for User</label>
+        <locationX>182</locationX>
+        <locationY>755</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Outcome_1_of_Check_If_User_Membership_Exists_for_User</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_KCS_Private_User_Group_Membership</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Delete_User_Membership_from_KCS_Private_Group</targetReference>
+            </connector>
+            <label>Outcome 1 of Check If User Membership Exists for User</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Check User Visibility is  Not Private</description>
+        <name>Check_User_Visibility_Level_Is_Not_Private</name>
+        <label>Check User Visibility Level Is Not Private</label>
+        <locationX>446</locationX>
+        <locationY>539</locationY>
+        <defaultConnector>
+            <targetReference>Get_KCS_Private_Group_User_Membership_Repeat</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>User_Visibility_Not_Private</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.User_Visibility__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Public</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.User_Visibility__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_KCS_Private_User_Group_Membership</targetReference>
+            </connector>
+            <label>User Visibility Not Private</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Validate User exists in Private group</description>
+        <name>Validate_User_Exists_in_KCS_Private_Group</name>
+        <label>Validate User Exists in KCS Private Group</label>
+        <locationX>710</locationX>
+        <locationY>755</locationY>
+        <defaultConnectorLabel>Membership Exists</defaultConnectorLabel>
+        <rules>
+            <name>User_Group_Membership_Does_Not_Exist</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_KCS_Private_User_Group_Membership</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Add_User_Membership_to_KCS_Private_Group</targetReference>
+            </connector>
+            <label>User Group Membership Does Not Exist</label>
+        </rules>
+    </decisions>
+    <description>The flow is triggered when a user record is created or updated.
+
+Step 1: Check if the KCS Private Access group exists.
+
+Step 2: If the group exists, check the user&apos;s visibility field.
+
+If visibility is &quot;Public&quot;:
+       --&gt;Check if the user is already a member of the KCS Private Access group.
+       --&gt;If the user is a member, remove them from the group by deleting the group member record.
+If visibility is &quot;Private&quot;:
+        --&gt;Check if the user is already added to the KCS Private Access group.
+        --&gt;If the user is not a member, add them to the group by creating a new group member record.</description>
+    <environments>Default</environments>
+    <interviewLabel>KCS Assign Group Membership {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>KCS Assign Group Membership</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <description>Add user to KCS Private Group</description>
+        <name>Add_User_Membership_to_KCS_Private_Group</name>
+        <label>Add User Membership to KCS Private Group</label>
+        <locationX>578</locationX>
+        <locationY>863</locationY>
+        <inputAssignments>
+            <field>GroupId</field>
+            <value>
+                <elementReference>Get_KCS_Private_Group.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>UserOrGroupId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>GroupMember</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordDeletes>
+        <description>Delete User Membership from KCS Private Group</description>
+        <name>Delete_User_Membership_from_KCS_Private_Group</name>
+        <label>Delete User Membership from KCS Private Group</label>
+        <locationX>50</locationX>
+        <locationY>863</locationY>
+        <inputReference>Get_KCS_Private_User_Group_Membership</inputReference>
+    </recordDeletes>
+    <recordLookups>
+        <description>Get KCS Private Group</description>
+        <name>Get_KCS_Private_Group</name>
+        <label>Get KCS Private Group</label>
+        <locationX>776</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_if_KCS_Private_Group_Exists</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Label.KCS_Private_Group</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Get KCs Private Group User Membership Repeat</description>
+        <name>Get_KCS_Private_Group_User_Membership_Repeat</name>
+        <label>Get KCS Private Group User Membership Repeat</label>
+        <locationX>710</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Validate_User_Exists_in_KCS_Private_Group</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>GroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_KCS_Private_Group.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>GroupMember</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Get KCs Private Group User Membership</description>
+        <name>Get_KCS_Private_User_Group_Membership</name>
+        <label>Get KCS Private Group User Membership</label>
+        <locationX>182</locationX>
+        <locationY>647</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_If_User_Membership_Exists_for_User</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>GroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_KCS_Private_Group.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>GroupMember</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>650</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_KCS_Private_Group</targetReference>
+        </connector>
+        <filterLogic>(1 AND 2) OR(1 AND 2 AND 3) OR( 1 AND 3 AND( 4 OR 5)) OR (1 AND 4)  OR (1 AND 5)</filterLogic>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>User_Visibility__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Private</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>User_Visibility__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>User_Visibility__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Public</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>User_Visibility__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>User</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

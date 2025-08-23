@@ -1,0 +1,782 @@
+<!--
+  @description       : 
+  @author            : Sridhar Kadera
+  @last modified on  : 06-21-2024
+  @last modified by  : Hymavathi Pogili
+  
+-->
+<template>
+    <!--<div class="app slds-p-around_x-large"> -->
+    <lightning-card  variant="Narrow">
+        <!--------------- Page Header --------------------->
+        <div style="height:40px; margin:3px; margin-bottom:20px;">
+        <div class="slds-page-header slds-truncate slds-m-around_medium slds-text-align_center">
+            <div class="slds-page-header__row">
+                <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                        <div class="slds-media__body">
+                            <div class="slds-page-header__name">
+                                <div class="slds-page-header__name-title">
+                                    <h1>
+                                        <span class="slds-page-header__title slds-truncate" title="CST Intake Form Request">CST Intake Form Request</span>
+                                    </h1>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        <!--------------- Requestor Information Section --------------------->
+        <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade slds-m-around_medium">
+                <span class="slds-truncate slds-p-horizontal_small slds-align_absolute-center" title="Section Title"><strong>Requestor Information</strong></span>
+            </h3>
+        </div>
+        <div class="slds-grid slds-gutters slds-m-around_medium">
+            <div class="slds-col slds-size_1-of-12">
+                <span></span>
+            </div>
+            <div class="slds-col slds-size_5-of-12">
+                <lightning-input type="search" class="textFont requestedFor" label="Requested For" name="requestedFor" placeholder="Search Contact" value={requestedFor} onchange={handleSearchTermChange} required disabled={isDisabled} field-level-help="First and last name of individual opening ticket"></lightning-input>  
+                <template if:true={showUsers}>
+                    <ul class="slds-listbox slds-listbox_vertical" style="overflow: auto; max-height: 100px;" role="presentation" >
+                        <template for:each={objects} for:item="object">
+                            <li key={object.Id} role="presentation" class="slds-listbox__item">
+                                <div id="option16" class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta" role="option">
+                                    <span class="slds-media__figure slds-listbox__option-icon">
+                                        <span class="slds-icon_container slds-icon-standard-account">
+                                            <lightning-icon icon-name={contactIconName} size="small" alternative-text={object.Name}></lightning-icon>
+                                        </span>
+                                    </span>
+                                    <span class="slds-media__body">
+                                        <span class="slds-listbox__option-text slds-listbox__option-text_entity" onclick={handleRequestedForChange} title={object.Name}>{object.Name}</span>
+                                    </span>
+                                </div>  
+                            </li>
+                        </template>
+                    </ul>
+                </template> 
+               <!-- <lightning-input type="text" name="requestedFor" label="Requested For" onchange={handleRequestedForChange} required value = {currentUser}></lightning-input>-->
+                <lightning-input type="text" name="department" label="Department" onchange={handleChange} value={department} required disabled={isDisabled} read-only field-level-help="Department of the user submitting the ticket"></lightning-input>
+                <lightning-input type="email" name="email" label="Email" onchange={handleChange} value={email} required disabled={isDisabled} read-only field-level-help="Email of user submitting ticket"></lightning-input>
+            </div>
+            <div class="slds-col slds-size_5-of-12">
+                
+                <c-multi-custom-lookup label={contactObjLabel} place-holder={contactPlaceHolder} additional-watchers={additionalWatchers} name="additionalWatchers - test" icon-name={contactIconName}
+                object-api-name={objectApiName} contact-flag={contactCheck} onsendcontacts={handlerSelectedContacts} is-disabled={isDisabled}></c-multi-custom-lookup>
+                <c-multi-custom-lookup label={contactObjLabel} place-holder={contactPlaceHolder} icon-name={contactIconName}
+                object-api-name={objectApiName}></c-multi-custom-lookup>
+                <c-multi-custom-lookup label={watcherObjLabel} place-holder={watcherPlaceHolder} distribution-list={distributionList} icon-name={watcherIconName}
+                watcher-object-api-name={watcherObjectApiName} watcher-flag={watcherCheck} onsendwatchers = {handlerSelectedWatchers} is-disabled={isDisabled}></c-multi-custom-lookup>
+            </div>
+            <div class="slds-col slds-size_1-of-12">
+                <span></span>
+            </div>
+        </div>
+        <!--------------- Document Information Section --------------------->
+        <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade slds-m-around_medium">
+                <span class="slds-truncate slds-p-horizontal_small slds-align_absolute-center" title="Section Title"><strong>Document Information</strong></span>
+            </h3>
+        </div>
+        <div class="slds-grid slds-gutters slds-m-around_medium">
+            <div class="slds-col slds-size_1-of-12">
+                <span></span>
+            </div>
+            <div class="slds-col slds-size_5-of-12">
+                <lightning-combobox  class="textFont" name="documentType" label="Document Type" value={documentType}
+                placeholder="Select Document Type"
+                options={documentTypeOptions}
+                onchange={handleChange}
+                required disabled={isDisabled} field-level-help="Type of document being requested"
+                >
+                </lightning-combobox>
+                <template if:true={showDocumentSubType}>
+                    <lightning-combobox  class="textFont" name="documentSubType" label="Document Sub Type" value={documentSubType}
+                    placeholder="Select Document Sub Type"
+                    options={documentSubTypeOptions}
+                    onchange={handleChange}
+                    required disabled={isDisabled} field-level-help="Type of document subtype being requested"
+                    >
+                    </lightning-combobox> 
+                </template>
+                <!--<template if:true={hideonSave}>-->
+                <!--<lightning-input type="text" class="textFont" name="attachmentFile" label="Attachment File Link / Pathway" value={attachmentFile} onchange={handleChange} required={fieldRequirements.isAttachementFileLinkRequired} disabled={isDisabled} 
+                field-level-help="Provide link or pathway to provide documents. If no file link or pathway is being used, please upload your attachment(s) using the 'Upload/View Files' button mentioned below. Please note the max size limit is 100mb per file."></lightning-input>-->
+                <!--</template>-->
+                    <!--<div class="slds-m-top_small slds-align_right">
+                        <lightning-button variant="neutral" class="textFont" label="Upload/View Files" onclick={showFilesModal}></lightning-button>
+                    </div>-->
+                <div style="padding-top: 2.8rem">
+                <lightning-input type="text" class="textFont" name="funds" label="Funds" value={funds} onchange={handleChange} disabled={isDisabled} field-level-help="Fund(s) which the Posting / Mailing is relevant for"></lightning-input>
+                </div>
+            </div>
+            <div class="slds-col slds-size_5-of-12">
+                <template if:true={showPostalType}>
+                    <lightning-combobox  class="textFont" name="postalType" label="Posting / Mailing Type" value={postalType}
+                        placeholder="Select Posting / Mailing Type"
+                        options={postalTypeOptions}
+                        onchange={handleChange}
+                        required disabled={isDisabled} field-level-help="Type of posting / mailing activity being requested"
+                    >
+                    </lightning-combobox>
+                </template>
+                <template if:true={portalTypeVisible}>
+                <lightning-combobox  class="textFont" name="portalType" label="Portal Type" value={portalType}
+                    placeholder="Select PortalType"
+                    options={PortalTypeOptions}
+                    onchange={handleChange} required disabled={isDisabled} field-level-help="Indicate where documents should be posted"
+                >   
+                </lightning-combobox> 
+                </template>
+                <!--<template if:true={hideonSave}>-->
+                <lightning-input type="text" class="textFont" name="attachmentFile" label="Attachment File Link / Pathway" value={attachmentFile} onchange={handleChange} required={fieldRequirements.isAttachementFileLinkRequired} disabled={isDisabled} 
+                field-level-help="Provide link or pathway to provide documents. If no file link or pathway is being used, please upload your attachment(s) using the 'Upload/View Files' button mentioned below. Please note the max size limit is 100mb per file."></lightning-input>
+                <!--</template>-->
+                    <div class="slds-m-top_small slds-align_right">
+                        <lightning-button variant="neutral" class="textFont" label="Upload/View Files" onclick={showFilesModal}></lightning-button>
+                    </div>
+                <!--<div style="padding-top: 0.50rem">-->
+                    <lightning-input type="text" class="textFont" name="investors" label="Investors" value={investors} onchange={handleChange} disabled={isDisabled} 
+                    field-level-help="Please note 'all investors' or 'all active investors' are acceptable responses, otherwise specific investors can be listed when appropriate" ></lightning-input>
+                <!--</div>-->     
+            </div>
+            <div class="slds-col slds-size_1-of-12">
+                <span></span>
+            </div>
+        </div>
+        <!--------------- Mailing Information Section --------------------->
+        <template if:true ={mailingInformationVisible}>
+            <div class="slds-section slds-is-open">
+                <h3 class="slds-section__title slds-theme_shade slds-m-around_medium">
+                    <span class="slds-truncate slds-p-horizontal_small slds-align_absolute-center" title="Section Title"><strong>Mailing Information</strong></span>
+                </h3>
+            </div>
+            <div class="slds-grid slds-gutters slds-m-around_medium">
+                <div class="slds-col slds-size_1-of-12">
+                    <span></span>
+                </div>
+                <div class="slds-col slds-size_10-of-12" style="padding-left:0px;padding-right:0px">
+                    <div class="slds-grid slds-wrap slds-gutters slds-m-around_medium" style="margin:0px">
+                    <lightning-combobox  class="slds-col slds-size_6-of-12 textFont" name="mailingTemplate" label="Mailing Template" value={mailingTemplate}
+                    placeholder="Select Mailing Template"
+                    options={mailingTempOptions}
+                    onchange={handleChange}
+                    required disabled={isDisabled} field-level-help="Type of mailing that will be sent to clients"
+                    >
+                    </lightning-combobox>
+                    <template if:true={fieldRequirements.isDueDateRequired}>
+                        <lightning-input class="slds-col slds-size_6-of-12 textFont" type="date" name="dueDate" label="Due Date" value={dueDate} onchange={handleChange} required={fieldRequirements.isDueDateRequired} disabled={postDisabled}  field-level-help="Due Date for action requested in document / mailing"></lightning-input>
+                    </template>
+                    <template if:true={fieldRequirements.isSubjectLineRequired}>
+                        <lightning-input class="slds-col slds-size_6-of-12 textFont" type="text" name="subjectLine" label="Subject Line" value={subjectLine} onchange={handleChange} required={fieldRequirements.isSubjectLineRequired} disabled={isDisabled}  field-level-help="Subject Line for email"></lightning-input>
+                    </template>
+                    <template if:true={fieldRequirements.isTitleRequired}>
+                        <lightning-input class="slds-col slds-size_6-of-12 textFont" type="text" name="title" label="Title" value={title}  onchange={handleChange} required={fieldRequirements.isTitleRequired} disabled={isDisabled}  field-level-help="Title in email body (bold header)"></lightning-input>
+                    </template>   
+                    <template if:true={fieldRequirements.isMeetingDateRequired}>
+                        <lightning-input class="slds-col slds-size_6-of-12 textFont" type="date" name="meetingDate" value={meetingDate}  label="Meeting Date" onchange={handleChange} required={fieldRequirements.isMeetingDateRequired} disabled={isDisabled} field-level-help="Date of meeting referenced in document / mailing "></lightning-input>
+                    </template>
+                    <template if:true={fieldRequirements.isEffectiveDateRequired}>
+                        <lightning-input class="slds-col slds-size_6-of-12 textFont" type="date" name="effeciveDate" value={effeciveDate} label="Effective Date" onchange={handleChange} required={fieldRequirements.isEffectiveDateRequired} disabled={isDisabled}  field-level-help="Date referenced in document / mailing (will be converted to Month, Quarter, and/or Year as appropriate)"></lightning-input>
+                    </template>
+                    <template if:true={fieldRequirements.isContactDetailsRequired}>
+                        <lightning-input class="slds-col slds-size_6-of-12 textFont" type="text" name="contactDetails" value={contactDetails} label="Contact Details" onchange={handleChange} required={fieldRequirements.isContactDetailsRequired} disabled={isDisabled}  field-level-help="Contact names and email addresses who recipients of the document / mailing should contact with questions"></lightning-input><br/>
+                    </template>
+            
+                    <!-- Report Date -->
+                    <template if:true={fieldRequirements.isReportDateRequired}>
+                        <lightning-input type="date" class="slds-col slds-size_6-of-12 textFont" name="reportDate" 
+                                        value={reportDate} label="Report Date" onchange={handleChange} 
+                                        required={fieldRequirements.isReportDateRequired} disabled={isDisabled} 
+                                        field-level-help="Date of report referenced in document / mailing"></lightning-input>
+                    </template>
+
+                    <!-- Period Date -->
+                    <template if:true={fieldRequirements.isPeriodDateRequired}>
+                        <lightning-input type="date" class="slds-col slds-size_6-of-12 textFont" name="periodDate" 
+                                        value={periodDate} label="Period Date" onchange={handleChange} 
+                                        required={fieldRequirements.isPeriodDateRequired} disabled={isDisabled} 
+                                        field-level-help="Period Date referenced in document / mailing"></lightning-input>
+                    </template>
+
+                    <!-- Product Name -->
+                    <template if:true={fieldRequirements.isProductNameRequired}>
+                        <lightning-input type="text" class="slds-col slds-size_6-of-12 textFont" name="productName" 
+                                        value={productName} label="Product Name" onchange={handleChange} 
+                                        required={fieldRequirements.isProductNameRequired} disabled={isDisabled} 
+                                        field-level-help="Product Name referenced in document / mailing"></lightning-input>
+                    </template>
+
+                    <!-- Private Footnote -->
+                    <template if:true={fieldRequirements.isPrivateFootNoteRequired}>
+                        <div class="slds-col slds-size_6-of-12">
+                            <div style="padding-top: 0.25rem;color: #444444;font-size: 16px;">
+                                <abbr class="slds-required" title="required">*</abbr> Private Footnote
+                                <lightning-helptext content="Indicate whether the private footnote should be included in mailing"></lightning-helptext>
+                            </div>
+                            <lightning-radio-group name="privatefootnote" label="Private Footnote" options={options} 
+                                                value={privatefootnote} onchange={handleChange} 
+                                                type="radio" variant="label-hidden" class="textFont" 
+                                                required={fieldRequirements.isPrivateFootNoteRequired} 
+                                                disabled={isDisabled}></lightning-radio-group>
+                        </div>
+                    </template>
+
+                    <!-- Amount Called -->
+                    <template if:true={fieldRequirements.isAmountCalledRequired}>
+                        <lightning-input type="text" class="slds-col slds-size_6-of-12 textFont" name="amountCalled" 
+                                        value={amountCalled} label="Amount Called" onchange={handleChange} 
+                                        required={fieldRequirements.isAmountCalledRequired} disabled={isDisabled}></lightning-input>
+                    </template>
+
+                    <!-- Amount Received -->
+                    <template if:true={fieldRequirements.isAmountReceivedRequired}>
+                        <lightning-input type="text" class="slds-col slds-size_6-of-12 textFont" name="amountReceived" 
+                                        value={amountReceived} label="Amount Received" onchange={handleChange} 
+                                        required={fieldRequirements.isAmountReceivedRequired} disabled={isDisabled}></lightning-input>
+                    </template>
+
+                    <!-- Commitment Currency -->
+                    <template if:true={fieldRequirements.isCommitmentCurrencyRequired}>
+                        <lightning-input type="text" class="slds-col slds-size_6-of-12 textFont" name="commitmentCurrency" 
+                                        value={commitmentCurrency} label="Commitment Currency" onchange={handleChange} 
+                                        required={fieldRequirements.isCommitmentCurrencyRequired} disabled={isDisabled}></lightning-input>
+                    </template>
+
+                    <!-- Last 4 Account -->
+                    <template if:true={fieldRequirements.isLast4AccountRequired}>
+                        <lightning-input type="text" class="slds-col slds-size_6-of-12 textFont" name="last4Account" 
+                                        value={last4Account} label="Last 4 Account #" onchange={handleChange} 
+                                        required={fieldRequirements.isLast4AccountRequired} disabled={isDisabled}></lightning-input>
+                    </template>
+                    
+                    <!-- PortCo Name -->
+                    <template if:true={fieldRequirements.isPortCoNameRequired}>
+                        <lightning-input type="text" class="slds-col slds-size_6-of-12 textFont" name="portCoName" 
+                                        value={portCoName} label="PortCo Name" onchange={handleChange} 
+                                        required={fieldRequirements.isPortCoNameRequired} disabled={isDisabled} 
+                                        field-level-help="Name of Portfolio Company referenced in document / mailing"></lightning-input>
+                    </template>
+
+                    <!-- Deal Name -->
+                    <template if:true={fieldRequirements.isDealNameRequired}>
+                        <lightning-input type="text" class="slds-col slds-size_6-of-12 textFont" name="dealName" 
+                                        value={dealName} label="Deal Name" onchange={handleChange} 
+                                        required={fieldRequirements.isDealNameRequired} disabled={isDisabled} 
+                                        field-level-help="Name of Deal referenced in document / mailing"></lightning-input>
+                    </template>
+
+                    <!-- Opt-Out Language -->
+                    <template if:true={fieldRequirements.isOptOutLaunguageRequired}>
+                        <div class="slds-col slds-size_6-of-12">
+                            <div style="padding-top: 0.25rem;color: #444444;font-size: 16px;">
+                                <abbr class="slds-required" title="required">*</abbr> Opt-Out Language
+                                <lightning-helptext content="Indicate whether opt-out language should be included in mailing"></lightning-helptext>
+                            </div>
+                            <lightning-radio-group name="optOutLanguage" label="Opt-Out Language" options={options} 
+                                                value={optOutLanguage} onchange={handleChange} 
+                                                variant="label-hidden" class="textFont" 
+                                                type="radio" required={fieldRequirements.isOptOutLaunguageRequired} 
+                                                disabled={isDisabled}></lightning-radio-group>
+                        </div>
+                    </template>
+
+                    <!-- Regulatory Disclosure -->
+                    <template if:true={fieldRequirements.isRequlatoryDisclousureRequired}>
+                        <div class="slds-col slds-size_6-of-12">
+                            <div style="padding-top: 0.25rem;color: #444444;font-size: 0.75rem;">
+                                <abbr class="slds-required" title="required">*</abbr> Regulatory Disclosure
+                                <lightning-helptext content="Indicate whether the regulatory disclosure should be included in mailing"></lightning-helptext>
+                            </div>
+                            <lightning-radio-group name="regulatoryDisclosure" label="Regulatory Disclosure" options={options} 
+                                                value={regulatoryDisclosure} onchange={handleChange} 
+                                                type="radio" class="textFont" variant="label-hidden" 
+                                                required={fieldRequirements.isRequlatoryDisclousureRequired} 
+                                                disabled={isDisabled}></lightning-radio-group>
+                        </div>
+                    </template>
+
+                    <!-- Amount Under/Over-funded -->
+                    <template if:true={fieldRequirements.isAmountUnderOverFundedRequired}>
+                        <lightning-input type="text" class="slds-col slds-size_6-of-12 textFont" name="amountUnderOverfunded" 
+                                        value={amountUnderOverfunded} label="Amount Under/Over-funded" onchange={handleChange} 
+                                        required={fieldRequirements.isAmountUnderOverFundedRequired} disabled={isDisabled}></lightning-input>
+                    </template>
+
+                    <!-- Bank -->
+                    <template if:true={fieldRequirements.isBankRequired}>
+                        <lightning-input type="text" class="slds-col slds-size_6-of-12 textFont" name="bank" 
+                                        value={bank} label="Bank" onchange={handleChange} 
+                                        required={fieldRequirements.isBankRequired} disabled={isDisabled}></lightning-input>
+                    </template>
+                    </div>
+                </div>
+                <div class="slds-col slds-size_1-of-12">
+                    <span></span>
+                </div>
+            </div>
+            <template if:true={fieldRequirements.isFreeTextRequired}>
+                <div class="slds-grid slds-gutters slds-m-around_medium">
+                    <div class="slds-col slds-size_1-of-12">
+                        <span></span>
+                    </div>
+                    <div class="slds-col slds-size_10-of-12">
+                        <lightning-input-rich-text label-visible label="Free Text" name="freeText" value={freeText} onchange={handleChange} class="visibleLines textFont" 
+                        disabled={isDisabled} required={fieldRequirements.isFreeTextRequired}
+                        field-level-help="Large free-text block in email body used to add non-standard content (e.g., explanations, descriptions, fully ad-hoc content)"
+                        ></lightning-input-rich-text>
+                          <div class="free-text-error slds-form-element__help slds-text-color_error slds-hidden"></div>
+                    </div>
+                </div>
+            </template>
+
+        </template>
+        <!--------------- Request Information Section --------------------->
+        <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade slds-m-around_medium">
+                <span class="slds-truncate slds-p-horizontal_small slds-align_absolute-center" title="Section Title"><strong>Request Information</strong></span>
+            </h3>
+        </div>
+        <div class="slds-grid slds-gutters slds-m-around_medium">
+            <div class="slds-col slds-size_1-of-12">
+                <span></span>
+            </div>
+            <div class="slds-col slds-size_5-of-12">
+                <lightning-input type="text" class="textFont" name="requestName" label="Request Name" value={requestName} onchange={handleChange} required disabled={isDisabled} field-level-help="Name / description of request"></lightning-input>
+                <lightning-combobox  name="priorityLevel" class="textFont" label="Priority Level" value={priorityLevel}
+                    placeholder="Select Priority Level"
+                    options={priorityLevelOptions}
+                    onchange={handleChange} required disabled={isDisabled} 
+                    field-level-help="'Urgent' requests can be made for truly urgent matters. Urgent requests will be completed in 1-4 hours. 'Complete Today' requests will be completed by end of day and are a standard type of request."
+                >
+            </lightning-combobox>
+            <template if:true={showRequestType}>
+                <lightning-combobox  name="requestType" class="textFont" label="Request Type" value={requestType}
+                    placeholder="Select Request Type"
+                    options={requestTypeOptions}
+                    onchange={handleChange} disabled={isDisabled}
+                    required
+                    read-only
+                    field-level-help="Type of posting / mailing activity being requested"
+                >
+                </lightning-combobox>
+            </template>
+            <!--<lightning-input type="text" class="textFont" name="funds" label="Funds" value={funds} onchange={handleChange} disabled={isDisabled} field-level-help="Fund(s) which the Posting / Mailing is relevant for"></lightning-input>-->
+            </div>
+            <div class="slds-col slds-size_5-of-12">
+                <lightning-input type="date" class="textFont" name="requestDueDate" min={minDate} value={requestDueDate} label="Request Due Date" onchange={handleDateChange} required disabled={postDisabled} field-level-help="The date of which requester wants the mailing to be sent out / document posted to the portal"></lightning-input>
+                <template if:true={showLevel}>
+                 <lightning-combobox  name="level" class="textFont" label="Level" value={level}
+                    placeholder="Select Level"
+                    options={levelOptions}
+                    disabled={isDisabled}
+                    required
+                    field-level-help="Indicates if Posting / Mailing is Fund-level (everyone in Fund receives same content) vs. Investor-level (each Investor receives own content)"
+                >
+                </lightning-combobox>
+                </template>
+                <div style="padding-top: 0.50rem;color: #444444;font-size: 16px;">
+                     <abbr lwc-enmikoh2qu="" class="slds-required" title="required">*</abbr>
+                     Cut Ups
+                     <lightning-helptext class="slds-p-left_x-small" content="If your request requires cut ups to be performed by the DPT team, please indicate 'Yes' below"></lightning-helptext>
+                    </div>
+                    <lightning-radio-group name="cutUps"
+                    label="Cut Ups"
+                    options={options}
+                    value={selectedCutUp}
+                    onchange={handleChange}
+                    variant="label-hidden"
+                    class = "privateFootnote textFont"
+                    type="radio"
+                    disabled={isDisabled}
+                    >
+                </lightning-radio-group>
+                <div></div>
+                    <!--<div style="padding-top: 0.50rem">
+                    <lightning-input type="text" class="textFont" name="investors" label="Investors" value={investors} onchange={handleChange} disabled={isDisabled} 
+                    field-level-help="Please note 'all investors' or 'all active investors' are acceptable responses, otherwise specific investors can be listed when appropriate" ></lightning-input>
+                    </div>-->
+                <lightning-input type="text" class="textFont" name="caseNumber" value={caseNumber} label="Case Number" onchange={handleChange} disabled={isDisabled} read-only></lightning-input>    
+            </div>
+            <div class="slds-col slds-size_1-of-12">
+                <span></span>
+            </div>
+        </div>
+        <div class="slds-grid slds-gutters slds-m-around_medium">
+            <div class="slds-col slds-size_1-of-12">
+                <span></span>
+            </div>
+            <div class="slds-col slds-size_10-of-12">
+                <lightning-textarea name="commentsfield" class="textFont" label="Comments" onchange={handleChange} value={commentsfield} disabled={isDisabled} field-level-help="Add any additional information you think could be useful for the fulfillment team"></lightning-textarea>
+            </div>
+        </div>
+        <!---DPT processing Section--->
+        <template if:true={dptProcessingEnable}>
+        <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade slds-m-around_medium">
+                <span class="slds-truncate slds-p-horizontal_small slds-align_absolute-center" title="Section Title"><strong>DPT Processing Section</strong></span>
+            </h3>
+        </div>
+        <div class="slds-grid slds-gutters slds-m-around_medium">
+            <div class="slds-col slds-size_1-of-12">
+                <span></span>
+            </div>
+            <div class="slds-col slds-size_5-of-12">
+                <div class="slds-card slds-has-top-magnet">
+                     <lightning-input type="search" name="dptAssignee"  class="DPTProcessingAssigneeClass textFont" label="DPT Processing Assignee" value={requestedForDtpAssignee} onchange={handleChange} required disabled={dptEditable}></lightning-input><br>
+                <template if:true={isDptDisplayUsers}>
+                    <ul class="slds-listbox slds-listbox_vertical" style="overflow: auto; max-height: 100px;" role="presentation" >
+                        <template for:each={dptUsers} for:item="dtpUser">
+                            <li key={dtpUser.Id} role="presentation" class="slds-listbox__item">
+                                <div id="option17" class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta" role="option">
+                                    <span class="slds-media__figure slds-listbox__option-icon">
+                                        <span class="slds-icon_container slds-icon-standard-account">
+                                            <lightning-icon icon-name={contactIconName} size="small" alternative-text={dtpUser.Name}></lightning-icon>
+                                        </span>
+                                    </span>
+                                    <span class="slds-media__body">
+                                        <span class="slds-listbox__option-text slds-listbox__option-text_entity" onclick={handleRequestForDTPAssignee} title={dtpUser.Name}>{dtpUser.Name} </span>
+                                    </span>
+                                </div>  
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+                </div>
+                <div class="slds-card slds-has-top-magnet">
+                <lightning-textarea type="text" name="batchURLs"  class="textAreaBody" value={batchURLs} label="Batch URLs"  onchange={handleChange} required disabled={dptEditable}></lightning-textarea>
+      
+                </div>
+            </div>
+            <div class="slds-col slds-size_5-of-12">
+                <div class="slds-card slds-has-top-magnet">
+                    <lightning-input type="text" name="batchIDs"  class="textFont" value={batchIDs} label="Batch IDs" onchange={handleChange} required disabled={dptEditable} read-only style="height: 62px"></lightning-input>
+            
+                </div>
+                <div class="slds-card slds-has-bottom-magnet">
+                     <lightning-input type="date" name="postedDateTime"  class="textFont" value={postedDateTime} label="Posted Date/Time" onchange={handleChange}  disabled={dptEditable}></lightning-input>
+         
+                </div>
+            </div>
+        </div>
+        </template>
+        <!---DPT processing Section Ends-->
+        <!---RIO Processing Section--->
+        <template if:true={rioProcessingEnable}>
+        <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title slds-theme_shade slds-m-around_medium">
+                <span class="slds-truncate slds-p-horizontal_small slds-align_absolute-center" title="Section Title"><strong>RIO Processing Section</strong></span>
+            </h3>
+        </div>
+        <div class="slds-grid slds-gutters slds-m-around_medium">
+            <div class="slds-col slds-size_1-of-12">
+                <span></span>
+            </div>
+            <div class="slds-col slds-size_5-of-12">
+                <!-- <lightning-input type="search" name="rioAssignee"  label="RIO Processing Assignee" onchange={handleChange} disabled={rioEditable}></lightning-input> -->                
+                <lightning-input type="search" name="rioAssignee" class="RIOProcessingAssigneeClass textFont" label="RIO Processing Assignee" value={requestedForRioAssignee} onchange={handleChange} required disabled={rioEditable}></lightning-input>
+                <template if:true={isRioDisplayUsers}>
+                    <ul class="slds-listbox slds-listbox_vertical" style="overflow: auto; max-height: 100px;" role="presentation" >
+                        <template for:each={rioUsers} for:item="rioUser">
+                            <li key={rioUser.Id} role="presentation" class="slds-listbox__item">
+                                <div id="option18" class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta" role="option">
+                                    <span class="slds-media__figure slds-listbox__option-icon">
+                                        <span class="slds-icon_container slds-icon-standard-account">
+                                            <lightning-icon icon-name={contactIconName} size="small" alternative-text={rioUser.Name}></lightning-icon>
+                                        </span>
+                                    </span>
+                                    <span class="slds-media__body">
+                                        <span class="slds-listbox__option-text slds-listbox__option-text_entity" onclick={handleRequestForRIOAssignee} title={rioUser.Name}>{rioUser.Name}                  				   </span>
+                                    </span>
+                                </div>  
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+                  <lightning-textarea type="text" class="textFont" name="campaignURL"  value={campaignURL} label="Campaign URL" onchange={handleChange} required disabled={rioEditable}></lightning-textarea>
+            </div>     
+            <div class="slds-col slds-size_5-of-12">   
+                    <lightning-input type="datetime-local" class="textFont" name="mailedDateTime"  value={mailedDateTime} label="Mailed Date/Time" onchange={handleChange} disabled={rioEditable}></lightning-input>
+            </div>
+        </div>
+        <!---RIO Processing Section Ends-->
+        </template>
+        <div class="slds-m-top_large slds-grid slds-grid_align-center slds-align–absolute-center">
+            <template if:true={buttonVisibility.exit}>
+            <lightning-button variant="brand" label="Exit" type="Exit" onclick={handleExit} ></lightning-button>
+            </template>
+            <template if:true={buttonVisibility.save}>
+            &nbsp;&nbsp;
+            <lightning-button variant="brand" label="Save" onclick={handleSave} ></lightning-button>
+            </template>
+            <template if:true={buttonVisibility.saveSubmit}> 
+            &nbsp;&nbsp;
+            <lightning-button variant="brand" label="Save & Submit" onclick={handleSaveSubmit}></lightning-button>
+            </template>
+            <template if:true={buttonVisibility.discard}>
+            &nbsp;&nbsp;
+            <lightning-button variant="brand" label="Discard" onclick={handleDiscard}></lightning-button>
+            </template>
+            <template if:true={buttonVisibility.postDocuments}>
+            &nbsp;&nbsp;
+            <lightning-button variant="brand" label="Document(s) Posted" onclick={handlePostDocuments}></lightning-button>
+            </template> 
+            <template if:true={buttonVisibility.mailingSent}>
+            &nbsp;&nbsp;
+            <lightning-button variant="brand" label="Mailing(s) Sent" onclick={handleMailingSent}></lightning-button>
+            </template>
+            <template if:true={buttonVisibility.addComments}>
+            &nbsp;&nbsp;
+            <lightning-button variant="brand" label="Add Comments" onclick={handleComments}></lightning-button>
+            </template>
+            <template if:true={buttonVisibility.hold}>
+            &nbsp;&nbsp;
+            <lightning-button variant="brand" label="Request on Hold" onclick={handleHold}></lightning-button>
+            </template>
+            <template if:true={buttonVisibility.cancel}>
+            &nbsp;&nbsp;
+            <lightning-button variant="brand" label="Cancel Request" onclick={handleCancel}></lightning-button>
+            </template>
+            <template if:true={buttonVisibility.reOpen}>
+                &nbsp;&nbsp;
+            <lightning-button variant="brand" label="Reopen" onclick={handleReopen}></lightning-button>
+            </template>
+        </div>
+        <template if:true={isShowModal}>
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open slds-modal_small">
+                <div class="slds-modal__container" style="width:72%;max-width:60rem">
+                    <!-- modal header start -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={hidePopup}>
+                            <lightning-icon icon-name="utility:close"
+                            alternative-text="close"
+                            variant="inverse"
+                            size="small" ></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">{modelHeader}</h2>
+                    </header>
+                    <!-- modal body start -->
+                    <template if:true={showEnterComments}>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                        <div class="slds-p-around_medium">                          
+                            <lightning-textarea name="comm" label="Enter Comments" value={comments} onchange={handleAddedComments} required disabled={disableComment}></lightning-textarea>
+                        </div>
+                    </div>
+                    </template>
+                    <template if:true={uploadFilesVisible}>
+                    <div class="slds-modal__content slds-p-around_medium slds-table_col-bordered slds-table_bordered" id="modal-content-id-1">    
+                        <template if:true={displayUploadFile}>
+                            <template if:true={isuploadFiles}>
+                            <div class="slds-align_absolute-center slds-m-bottom_small">
+                                <div class="slds-form-element">
+                                    <div class="slds-form-element__label"> 
+                                       <template if:true={fieldRequirements.isAttachementsRequired}>
+                                       <abbr lwc-enmikoh2qu="" class="slds-required" title="required">*</abbr>
+                                       </template>
+                                       <span>Attachments</span>
+                                        <lightning-helptext content="If you are not using a link or pathway to provide documents, please upload your attachment(s). Please note the max size limit is 100mb per file."></lightning-helptext>
+                                    </div>
+                                   <div style="padding-top: 0.050rem;">
+                            <lightning-input type="file" 
+                            accept={acceptedFormats}
+                            onchange={openfileUpload} 
+                            multiple
+                            disabled={isFileInputDisabled}>
+                            <!-- disabled={isDisabled}>-->
+                            </lightning-input>   
+                                    </div>
+                                </div>
+                            </div>
+                            </template>
+                        </template>
+                        <template if:true={showFilesTable}>
+                            <div class="slds-p-around_medium">                          
+                                <lightning-datatable
+                                columns={columns}
+                                data={fil}
+                                key-field="id"
+                                selected-rows={selectedRows}
+                                onrowaction={handleRowAction}
+                                onrowselection={handleRowSelection}>
+                                </lightning-datatable>
+                            </div>
+                        </template>
+                        <div style="width:100%;text-align:right;padding-right:1rem">
+                        <template if:true={showDownloadAll}>
+                         <lightning-button label="Download All" 
+                                            variant="brand" 
+                                            onclick={startDownload} 
+                                             class="slds-m-right_medium"  
+                                            disabled={isDownloadAll}>
+                         </lightning-button>
+                         </template>
+                          <template if:true={showDeleteAll}>
+                                <lightning-button label="Delete All" 
+                                                    variant="brand" 
+                                                    onclick={startDeleteAll} 
+                                                    class="" 
+                                                    disabled={isDeleteAll}>
+                         </lightning-button>
+                        </template>
+                        </div>
+                    </div>
+                    </template>
+                    <!-- modal footer start-->
+                    <footer class="slds-modal__footer slds-grid slds-grid_align-center slds-grid_vertical-align-center">
+                        <h1 class="slds-text-body_medium slds-align-middle slds-m-right_small">
+                            <template if:false={showEnterComments}>
+                            Please make sure you select the "Save" button for every 10 files you upload.
+                            </template>
+                            <template if:true={showEnterComments}>
+                                <template if:false={showAddAttachmentButton}>
+                                    <template if:false={disableComment}>
+                                        To post your comment with attachments selected, select "Save Comment".
+                                    </template>
+                                </template>
+                            </template>
+                        </h1>
+                        <template if:true={showAddAttachmentButton}>
+                            <button class="slds-button slds-button_neutral" onclick={handleAddAttachements}>Add Attachments</button>
+                         </template>
+                            <button class="slds-button slds-button_neutral" onclick={handleSaveFileUpload} disabled={isSaveDisable}>{saveLabel}</button>
+                        <button class="slds-button slds-button_neutral" onclick={hidePopup}>Close</button>   
+                    </footer>
+                    <template if:true={uploadSpinner}>
+                             <div class="spinner">
+                                 <lightning-spinner  class="spins" alternative-text="Saving" size="medium" variant="brand" data-text={spinnerText}></lightning-spinner>
+                             </div>
+                    </template>
+                    <template if:true={isDownloading}>
+                             <div class="spinner">
+                                 <lightning-spinner  class="spins" alternative-text="Downloading" size="medium" variant="brand" data-text={spinnerText}></lightning-spinner>
+                             </div>
+                    </template>
+                
+                </div>
+            </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+     <!--agreeTermForCloseStart-->
+    <template if:true={closeAgreeModel}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open" style="opacity: 0.9;background: #999999;">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close"
+                            alternative-text="close"
+                            variant="inverse"
+                            size="small" 
+                            onclick={handleCancelClose}></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-08" class="slds-text-heading_medium slds-hyphenate"><b>Are you sure you want to close without saving your files to your request?</b></h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-8">
+                    <p>To ensure your documents are added to the request, please click "Save" before closing this window. If you wish to close without saving, select "Confirm"
+                    </p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={handleCancelClose} title="Cancel">Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={handleConfirmClose} title="OK">Confirm</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    <template if:true={showCommTable}>
+        <div class="slds-p-around_large">
+            <div class="slds-grid slds-gutters slds-m-around_medium">
+                <div class="slds-col slds-size_1-of-12">
+                    <span></span>
+                </div>
+                <div class="slds-col slds-size_10-of-12">
+                <lightning-card title="Comments" icon-name="standard:case_comment">        
+                    <template if:true={commData}>
+                        <template for:each={commData} for:item="comm">
+                            <div  key={comm.sno} class="slds-show slds-is-relative slds-border_bottom">
+                            <lightning-layout vertical-align="center">
+                                <lightning-layout-item>
+                                    <img src={comm.photo} alt="Profile photo"/>
+                                </lightning-layout-item>
+                                <lightning-layout-item padding="around-small">
+                                    <a href="#" onclick={handleClick}>
+                                        <p>{comm.createdBy}
+                                            
+                                        </p>
+                                    </a>
+                                    <p><small>
+                                        <lightning-formatted-date-time value={comm.createdDate}
+                                           year="numeric"
+                                           month="long"
+                                           day="2-digit"
+                                           hour="2-digit"
+                                           minute="2-digit"
+                                           second="2-digit"                                   
+                                           hour12></lightning-formatted-date-time>
+                                           <!--<lightning-formatted-date-time value={comm.createdDate} format-style="long"></lightning-formatted-date-time>-->
+                                       </small>
+                                   </p>
+                                   
+                                </lightning-layout-item>
+                            </lightning-layout>
+                            
+                            <lightning-formatted-rich-text class="slds-var-m-bottom_medium" value={comm.comment}>
+                            </lightning-formatted-rich-text>
+                            <div style="margin-bottom:5px">
+                                <template if:true={comm.isAttach}><span style="font-size: 14px;">Attachment(s) Added</span>
+                                     <lightning-button variant="neutral" label="View Files" data-id={comm.id} data-title={comm.comment} onclick={showCommentsFilesModal} style="margin-left:10px"></lightning-button>
+                                   
+                                </template>
+                            </div>
+                            </div>
+                        </template>
+                    </template>
+                </lightning-card>
+                </div>
+                <div class="slds-col slds-size_1-of-12">
+                    <span></span>
+                </div>
+                </div>
+            </div>
+        </template>
+    
+    <!--Agree Terms Model starts here-->
+    <template if:true={showAgreeTermsOpen}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open" style="opacity: 0.9;background: #999999;">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close"
+                            alternative-text="close"
+                            variant="inverse"
+                            size="small" 
+                            onclick={AgreeTermsClose}></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-04" class="slds-text-heading_medium slds-hyphenate"><b>{agreeTermHeader}</b></h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-5">
+                    <p>{agreeTermBody}
+                    </p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={AgreeTermsClose} title="Cancel">Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={handleConfirm} title="OK">Confirm</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+     <!--Agree Terms Model Ends here-->
+    </lightning-card>
+    <!--</div> -->
+    <template if:true={showSpinner}>
+    <div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; backdrop-filter: blur(0px); display: flex; align-items: center; justify-content: center; z-index: 9999;">
+     <lightning-spinner class="spins"  size="large"  variant="brand" alternative-text="Loading" data-text={spinnerText}></lightning-spinner>
+    </div>
+    </template>
+</template>

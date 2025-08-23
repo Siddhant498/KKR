@@ -1,0 +1,127 @@
+<template>
+    <div class="slds-card">
+        <div class="slds-card__body slds-card__body_inner">
+            <div class="slds-grid slds-wrap slds-gutters">
+                <!-- Match Section -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                    <div class="match-section-box">
+                        <div class="match-section-header">
+                            Product and Sales View Match
+                        </div>
+                        <div class="match-section-body">
+                            <div class="slds-grid slds-gutters slds-p-bottom_x-small slds-align_absolute-center">
+                                <div class="slds-col slds-size_2-of-3 slds-text-body_regular" >
+                                    Confidence
+                                </div>
+                                <div class="slds-col slds-size_1-of-3 slds-text-align_right" style="padding : 0.75rem 0.5rem !important">
+                                    <lightning-icon
+                                        icon-name={confidenceIconName}
+                                        size="xx-small"
+                                        alternative-text="Confidence Match"
+                                        variant="success"
+                                        title="Confidence Match"
+                                        class={confidenceIconClass}
+                                    ></lightning-icon>
+                                </div>
+                            </div>
+                            <hr class="horizontal-line"></hr>
+                            <div class="slds-grid slds-gutters slds-align_absolute-center">
+                                <div class="slds-col slds-size_2-of-3 slds-text-body_regular">
+                                    Midpoint Amount
+                                </div>
+                                <div class="slds-col slds-size_1-of-3 slds-text-align_right" style="padding : 0.75rem 0.5rem !important">
+                                    <lightning-icon
+                                        icon-name={midpointIconName}
+                                        size="xx-small"
+                                        alternative-text="Midpoint Match"
+                                        variant="success"
+                                        title="Midpoint Match"
+                                        class={midpointIconClass}
+                                    ></lightning-icon>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Confidence Section -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                    <div class="confidence-box">
+                        <div class="confidence-header">
+                            RM Confidence
+                        </div>
+                        <div class="confidence-body">
+                            <div class={rmConfidenceLowClass}>
+                                Low
+                            </div>
+                            <div class={rmConfidenceMedClass}>
+                                Med
+                            </div>
+                            <div class={rmConfidenceHighClass}>
+                                High
+                            </div>
+                        </div>
+                    </div>
+                    <div class="confidence-box">
+                        <div class="confidence-header">
+                            Product Confidence
+                        </div>
+                        <div class="confidence-body">
+                            <div class={productConfidenceLowClass}>
+                                Low
+                            </div>
+                            <div class={productConfidenceMedClass}>
+                                Med
+                            </div>
+                            <div class={productConfidenceHighClass}>
+                                High
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Midpoint Section -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                    <!-- RM Midpoint Amount -->
+                    <div class="midpoint-box">
+                        <div class="midpoint-header">
+                            RM Midpoint Amount
+                        </div>
+                        <div class="box-value">
+                            <lightning-formatted-number value={rmMidpoint} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                            
+                        </div>
+                    </div>
+                    <!-- Product Midpoint Amount -->
+                    <div class="midpoint-box">
+                        <div class="midpoint-header">
+                            Product Midpoint Amount
+                        </div>
+                        <div class="box-value">
+                            <lightning-formatted-number value={productMidpoint} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                            
+                        </div>
+                    </div>
+                </div>
+                <!-- Dates Section -->
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
+                    <div class="date-box">
+                        <div class="slds-button_brand date-header">
+                            Last Modified Date
+                        </div>
+                        <div class="box-value">
+                            {lastModifiedDate}
+                        </div>
+                    </div>
+                    <div class="date-box">
+                        <div class="slds-button_brand date-header">
+                            KCS Sales Close Date
+                        </div>
+                        <div class="box-value">
+                            {closeDate}
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,56 @@
+<!--*****************************************************************************************************
+* Name          : hardBouncedBanner
+* Description   : This is a LWC component on contact detail page to add Banner 
+* Author        : Hymavathi Pogili
+* Created Date  : 02/08/2023
+* User Story    : JIRA(FECS-4961)- for any contact with the "has hard bounced" field checked off,
+                 Add a banner on the CRM contact,
+                "This contact has an invalid email address."
+* Change History :
+* DATE(MM-DD-YYYY)      NAME                DESCRIPTION
+  02/14/2023            JIRA(FECS-5781)     Need to add Banner to list of attached contacts
+                                            Impacted Contact
+* 
+*******************************************************************************************************-->
+<template>
+    <div class="slds-card" if:true={IsDisplay}>
+        <div class="slds-card__header slds-grid">
+            <div class="slds-notify slds-notify_alert background" role="alert">
+                <h2>{message.HasHardBouncedBanner}&nbsp;
+                </h2>
+            </div>
+        </div>
+    </div>
+    <div class="slds-card" if:true={ImpactedContactBanner}>
+        <div class="slds-card__header slds-grid">
+            <div class="slds-notify slds-notify_alert background" role="alert">
+                <h2>Impacted Contact&nbsp;
+                </h2>
+            </div>
+        </div>
+    </div>
+    <div class="slds-card" if:true={isLpacContact}>
+        <div class="slds-card__header slds-grid">
+            <div class="slds-notify slds-notify_alert background" role="alert">
+                <h2>LPAC Contact&nbsp;
+                </h2>
+            </div>
+        </div>
+    </div>
+    <div class="slds-card" if:true={isContactBounced}>
+        <div class="slds-card__header slds-grid">
+            <div class="slds-notify slds-notify_alert background" role="alert">
+                <h2>This Contact is Bounced&nbsp;
+                </h2>
+            </div>
+        </div>
+    </div>
+    <div class="slds-card" if:true={hasPendingCCR}>
+        <div class="slds-card__header slds-grid">
+            <div class="slds-notify slds-notify_alert background" role="alert">
+                <h2>This Contact has a Pending Archive Contact Change Request with Client Services&nbsp;
+                </h2>
+            </div>
+        </div>
+    </div>
+</template>

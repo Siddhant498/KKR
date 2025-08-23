@@ -1,0 +1,943 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>52.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Check_Fund_N_A</name>
+        <label>Check Fund N/A</label>
+        <locationX>182</locationX>
+        <locationY>1895</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Funds_N_A__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Investor_N_A</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Check_Investor_N_A</name>
+        <label>Check Investor N/A</label>
+        <locationX>182</locationX>
+        <locationY>2195</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Investor_N_A__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Contact_Company</name>
+        <label>Contact Company</label>
+        <locationX>578</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.AccountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Contact.AccountId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Product</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Investor_Company</name>
+        <label>Investor Company</label>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.AccountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Investor__r.CT_PE__Account__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Product</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Populate_Contact_Lookup</name>
+        <label>Populate Contact Lookup</label>
+        <locationX>314</locationX>
+        <locationY>995</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.ContactId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>0031H00002Ns3O5QAJ</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Default_Fields</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Populate_Default_Fields</name>
+        <label>Populate Default Fields</label>
+        <locationX>292</locationX>
+        <locationY>1295</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Counterparty__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>RequestorTypePopulation</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.Direction__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>DirectionPopulation</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Default_Fields_0</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Populate_Product_Lookup</name>
+        <label>Populate Product Lookup</label>
+        <locationX>314</locationX>
+        <locationY>695</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Product__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Fund__r.CT_PE__Fund__r.Id</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Contact</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Reason_Population</name>
+        <label>Reason Population</label>
+        <locationX>160</locationX>
+        <locationY>1511</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Reason</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ReasonPopulation</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Fund_N_A</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Uncheck_Fund_N_A</name>
+        <label>Uncheck Fund N/A</label>
+        <locationX>446</locationX>
+        <locationY>1895</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Funds_N_A__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Investor_N_A</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Uncheck_Investor_N_A</name>
+        <label>Uncheck Investor N/A</label>
+        <locationX>446</locationX>
+        <locationY>2195</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Investor_N_A__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Update_Company_to_Contact_Company</name>
+        <label>Update Company to Contact Company</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.AccountId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Contact.AccountId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Product</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Update_Company</name>
+        <label>Update Company?</label>
+        <locationX>446</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Update_Product</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_Company_Lookup</name>
+            <conditionLogic>(1 OR 2) AND 3 AND 4 AND 5</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.ContactId</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ContactId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.AccountId</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.Contact.AccountId</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Dashboard</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Company_to_Contact_Company</targetReference>
+            </connector>
+            <label>Update Company Lookup</label>
+        </rules>
+        <rules>
+            <name>Investor_Recordtype_Investor</name>
+            <conditionLogic>(1 OR 2 ) AND 3 AND 4</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Investor Request</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Investor Request - Child</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Investor__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Investor__r.CT_PE__Account__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Investor_Company</targetReference>
+            </connector>
+            <label>Investor Recordtype- Investor</label>
+        </rules>
+        <rules>
+            <name>Investor_Recordtype_No_Investor</name>
+            <conditionLogic>(1 OR 2) AND 3 AND 4 AND 5 AND 6</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Investor Request</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Investor Request - Child</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Investor__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ContactId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.AccountId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Contact.AccountId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Contact_Company</targetReference>
+            </connector>
+            <label>Investor Recordtype- No Investor</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Update_Contact</name>
+        <label>Update Contact?</label>
+        <locationX>446</locationX>
+        <locationY>887</locationY>
+        <defaultConnector>
+            <targetReference>Update_Default_Fields</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_Contact_Lookup</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.L2_Inquiry_Type__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.ContactId</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Status</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Resolved</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Populate_Contact_Lookup</targetReference>
+            </connector>
+            <label>Update Contact Lookup</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Update_Default_Fields</name>
+        <label>Update Default Fields</label>
+        <locationX>446</locationX>
+        <locationY>1187</locationY>
+        <defaultConnector>
+            <targetReference>Update_Fund_N_A</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Populate_Fields</name>
+            <conditionLogic>((1 AND 2 AND 3) OR 4 OR 5) AND 6 AND 7</conditionLogic>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L2_Inquiry_Type__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L2_Inquiry_Type__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordTypeId</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>0121H000001eYIyQAM</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordTypeId</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>0124C0000008wm1QAA</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Populate_Default_Fields</targetReference>
+            </connector>
+            <label>Populate Fields?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Update_Default_Fields_0</name>
+        <label>Update Reason</label>
+        <locationX>292</locationX>
+        <locationY>1403</locationY>
+        <defaultConnector>
+            <targetReference>Update_Fund_N_A</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Reason_Default</name>
+            <conditionLogic>((1 AND 2 AND 3) OR 4 OR 5) AND 6 AND 7 AND (8 OR 9)</conditionLogic>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L2_Inquiry_Type__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L2_Inquiry_Type__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordTypeId</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>0121H000001eYIyQAM</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordTypeId</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>0124C0000008wm1QAA</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Reason</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Reason</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Reason_Population</targetReference>
+            </connector>
+            <label>Reason Default</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Update_Fund_N_A</name>
+        <label>Update Fund N/A</label>
+        <locationX>446</locationX>
+        <locationY>1787</locationY>
+        <defaultConnector>
+            <targetReference>Update_Investor_N_A</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Fund_N_A_Check</name>
+            <conditionLogic>((1 OR 2 OR 3 OR 4 OR 5 OR 6 OR 7) AND 9) OR (8 AND 9)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Name Change (Onboarding)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Name Change (Inquiries)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Contact (Inquiries)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Portal (Inquiries)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Investor (Inquiries)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Appian (Onboarding)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CPG Central (Onboarding)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L2_Inquiry_Type__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Fund__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Fund_N_A</targetReference>
+            </connector>
+            <label>Fund N/A Check</label>
+        </rules>
+        <rules>
+            <name>Fund_N_A_Uncheck</name>
+            <conditionLogic>(1 AND 2 AND 3 AND 4 AND 5 AND 6 AND 7 AND 8 AND 9) OR (9 AND 10)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.L2_Inquiry_Type__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Name Change (Onboarding)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Name Change (Inquiries)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Contact (Inquiries)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Portal (Inquiries)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Investor (Inquiries)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Appian (Onboarding)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>CPG Central (Onboarding)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Fund__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L2_Inquiry_Type__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Uncheck_Fund_N_A</targetReference>
+            </connector>
+            <label>Fund N/A Uncheck</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Update_Investor_N_A</name>
+        <label>Update Investor N/A</label>
+        <locationX>446</locationX>
+        <locationY>2087</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Investor_N_A_Check</name>
+            <conditionLogic>((1 OR 2 OR 3 OR 4 OR 5 OR 6) AND 8) OR (7 AND 8)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Mailing Only (Distribution &amp; Content Generation)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Posting &amp; Mailing (Distribution &amp; Content Generation)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CPG Central (Onboarding)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Appian (Onboarding)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Close (Onboarding)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fund Event (Inquiries)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L2_Inquiry_Type__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Investor__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Check_Investor_N_A</targetReference>
+            </connector>
+            <label>Investor N/A Check</label>
+        </rules>
+        <rules>
+            <name>Investor_N_A_Uncheck</name>
+            <conditionLogic>(1 AND 2 AND 3 AND 4 AND 5 AND 6 AND 8) OR (7 AND 8)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Mailing Only (Distribution &amp; Content Generation)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Posting &amp; Mailing (Distribution &amp; Content Generation)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>CPG Central (Onboarding)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Appian (Onboarding)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Close (Onboarding)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L0_L1_Inquiry_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>Fund Event (Inquiries)</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.L2_Inquiry_Type__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Investor__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Uncheck_Investor_N_A</targetReference>
+            </connector>
+            <label>Investor N/A Uncheck</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Update_Product</name>
+        <label>Update Product?</label>
+        <locationX>446</locationX>
+        <locationY>587</locationY>
+        <defaultConnector>
+            <targetReference>Update_Contact</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Update_Product_Lookup</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Fund__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Product__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Populate_Product_Lookup</targetReference>
+            </connector>
+            <label>Update Product Lookup</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>DirectionPopulation</name>
+        <dataType>String</dataType>
+        <expression>IF(OR(
+AND(ISPICKVAL( {!$Record.L0_L1_Inquiry_Type__c} , &apos;LPAC (Onboarding)&apos;),ISPICKVAL( {!$Record.L2_Inquiry_Type__c}  , &apos;Onboarding&apos;)),
+AND(ISPICKVAL( {!$Record.L0_L1_Inquiry_Type__c}, &apos;Subscription (Onboarding)&apos;),ISPICKVAL( {!$Record.L2_Inquiry_Type__c} , &apos;Missing Tax Information&apos;)),
+AND(ISPICKVAL( {!$Record.L0_L1_Inquiry_Type__c}, &apos;Investor (Inquiries)&apos;),ISPICKVAL( {!$Record.L2_Inquiry_Type__c} , &apos;Tax Information Update&apos;)),
+AND(ISPICKVAL( {!$Record.L0_L1_Inquiry_Type__c}, &apos;Posting &amp; Mailing (Distribution &amp; Content Generation)&apos;),ISPICKVAL( {!$Record.L2_Inquiry_Type__c} , &apos;Request&apos;)),
+AND(ISPICKVAL( {!$Record.L0_L1_Inquiry_Type__c}, &apos;Posting &amp; Mailing (Distribution &amp; Content Generation)&apos;),ISPICKVAL( {!$Record.L2_Inquiry_Type__c} , &apos;Revision&apos;)),
+AND(ISPICKVAL( {!$Record.L0_L1_Inquiry_Type__c}, &apos;Posting &amp; Mailing (Distribution &amp; Content Generation)&apos;),ISPICKVAL( {!$Record.L2_Inquiry_Type__c}, &apos;Other&apos;)),
+AND(ISPICKVAL( {!$Record.L0_L1_Inquiry_Type__c}, &apos;Mailing Only (Distribution &amp; Content Generation)&apos;),ISPICKVAL( {!$Record.L2_Inquiry_Type__c}, &apos;Request&apos;)),
+AND(ISPICKVAL( {!$Record.L0_L1_Inquiry_Type__c}, &apos;Mailing Only (Distribution &amp; Content Generation)&apos;),ISPICKVAL( {!$Record.L2_Inquiry_Type__c}, &apos;Other&apos;)),
+ISPICKVAL( {!$Record.L0_L1_Inquiry_Type__c}, &apos;Missing Wire (Distribution &amp; Content Generation)&apos;)),
+&apos;Outbound&apos;,
+&apos;Inbound&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>IsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>ReasonPopulation</name>
+        <dataType>String</dataType>
+        <expression>IF(OR(
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Subscription (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Contact &amp; Permission Onboarding&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Close (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Set-up Consultation&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Transfer (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Request&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Name Change (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Request&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Posting &amp; Mailing (Distribution &amp; Content Generation)&apos;),ISPICKVAL( {!$Record.L2_Inquiry_Type__c}, &apos;Request&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Portal (Inquiries)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Third Party Question(s) / Issues&apos;)),
+ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;LPAC (Onboarding)&apos;),
+ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Contact (Inquiries)&apos;),
+ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Investor (Inquiries)&apos;),
+ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Mailing Only (Distribution &amp; Content Generation)&apos;),
+ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Appian (Onboarding)&apos;),
+ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;CPG Central (Onboarding)&apos;)),
+&apos;Process&apos;,
+IF(OR(
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Subscription (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Operational Issue&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Subscription (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Other&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Subscription (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Missing Tax Information&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Transfer (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Operational Issue&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Name Change (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Operational Issue&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Portal (Inquiries)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Login Issue&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Posting &amp; Mailing (Distribution &amp; Content Generation)&apos;),ISPICKVAL( {!$Record.L2_Inquiry_Type__c}, &apos;Revision&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Posting &amp; Mailing (Distribution &amp; Content Generation)&apos;),ISPICKVAL( {!$Record.L2_Inquiry_Type__c}, &apos;Other&apos;)),
+ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Missing Wire (Distribution &amp; Content Generation)&apos;),
+ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Missing Wire (Inquiries)&apos;)),
+&apos;&apos;,
+&apos;Information&apos;))</expression>
+    </formulas>
+    <formulas>
+        <name>RequestorTypePopulation</name>
+        <dataType>String</dataType>
+        <expression>IF(OR(
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Subscription (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Contact &amp; Permission Onboarding&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Subscription (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Operational Question(s)&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Subscription (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Operational Issue&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Subscription (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Other&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Transfer (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Operational Question(s)&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Transfer (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Operational Issue&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Name Change (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Operational Question(s)&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Name Change (Onboarding)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Operational Issue&apos;)),
+AND(ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Contact (Inquiries)&apos;),ISPICKVAL({!$Record.L2_Inquiry_Type__c}, &apos;Ad-Hoc Contact &amp; Permission Setup&apos;)),
+ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Posting &amp; Mailing (Distribution &amp; Content Generation)&apos;),
+ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Mailing Only (Distribution &amp; Content Generation)&apos;),
+ISPICKVAL( {!$Record.L0_L1_Inquiry_Type__c}, &apos;Appian (Onboarding)&apos;),
+ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Analysis (Data &amp; Analytics)&apos;),
+ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Close (Onboarding)&apos;),
+ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;Data (Data &amp; Analytics)&apos;),
+ISPICKVAL( {!$Record.L0_L1_Inquiry_Type__c}, &apos;Portfolio Company (Inquiries)&apos;),
+ISPICKVAL({!$Record.L0_L1_Inquiry_Type__c}, &apos;CPG Central (Onboarding)&apos;)),
+&apos;Internal&apos;,
+&apos;Client&apos;)</expression>
+    </formulas>
+    <interviewLabel>Inquiry Flow - Before Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Inquiry Flow - Before Update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>320</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Company</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

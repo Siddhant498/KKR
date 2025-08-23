@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_list_has_record</name>
+        <label>Check list has record</label>
+        <locationX>710</locationX>
+        <locationY>647</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>List_not_equal_to_null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Existing_User_from_Group</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Removing_Inactive_User</targetReference>
+            </connector>
+            <label>List not equal to null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_List_has_record_to_Delete</name>
+        <label>Check List has record to Delete</label>
+        <locationX>1238</locationX>
+        <locationY>647</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>List_Id_to_delete</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Existing_Record_from_Group_2</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Removing_Profile_Changed_User</targetReference>
+            </connector>
+            <label>List Id to delete</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Profile_Status</name>
+        <label>Check Profile Status</label>
+        <locationX>908</locationX>
+        <locationY>431</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>User_is_Active</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>KCS-Business Strategy</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.IsActive</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>See_User_Already_exist_or_not</targetReference>
+            </connector>
+            <label>User is Active</label>
+        </rules>
+        <rules>
+            <name>User_is_InActive</name>
+            <conditionLogic>1</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.IsActive</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Existing_User_from_Group</targetReference>
+            </connector>
+            <label>User is InActive</label>
+        </rules>
+        <rules>
+            <name>Profile_Gets_Changed</name>
+            <conditionLogic>1 AND 2 AND 3</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record__Prior.Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>KCS-Business Strategy</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Profile.Name</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>KCS-Business Strategy</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.IsActive</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Existing_Record_from_Group_2</targetReference>
+            </connector>
+            <label>Profile Gets Changed</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_user_exist_or_not_before_adding_to_group</name>
+        <label>Check user exist or not before adding to group</label>
+        <locationX>182</locationX>
+        <locationY>647</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Check_Already_exist_user_List_Null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>See_User_Already_exist_or_not</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Add_User_to_Public_group</targetReference>
+            </connector>
+            <label>Check Already exist user List Null</label>
+        </rules>
+    </decisions>
+    <description>Get Public Group: Retrieves the &apos;KCS_Business_Strategy_Approval_Group&apos; public group record.
+
+Check Profile Status:
+-&gt; User is Active: Checks if the user is active and has the &apos;KCS-Business Strategy&apos; profile. If yes, it verifies whether the triggered user is not a member of the &apos;KCS_Business_Strategy_Approval_Group&apos;. If the user is not a member, they are added to the group.
+-&gt; User is Inactive: If the triggered user has the &apos;System Administrator&apos; or &apos;KCS-Business Strategy&apos; profile and is inactive, the flow removes the user from the &apos;KCS_Business_Strategy_Approval_Group&apos; if they are a member.
+-&gt; Profile Gets Changed: If the triggered user&apos;s profile is changed from &apos;System Administrator&apos; or &apos;KCS-Business Strategy&apos; to a different profile, the flow removes the user from the &apos;KCS_Business_Strategy_Approval_Group&apos; if they are a member.</description>
+    <environments>Default</environments>
+    <interviewLabel>KCS Assign User to Group {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>KCS Assign User to Group</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Add_User_to_Public_group</name>
+        <label>Add User to Public group</label>
+        <locationX>50</locationX>
+        <locationY>755</locationY>
+        <inputAssignments>
+            <field>GroupId</field>
+            <value>
+                <elementReference>Get_Public_Group.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>UserOrGroupId</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <object>GroupMember</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordDeletes>
+        <name>Removing_Inactive_User</name>
+        <label>Removing Inactive User</label>
+        <locationX>578</locationX>
+        <locationY>755</locationY>
+        <inputReference>Get_Existing_User_from_Group</inputReference>
+    </recordDeletes>
+    <recordDeletes>
+        <name>Removing_Profile_Changed_User</name>
+        <label>Removing Profile Changed User</label>
+        <locationX>1106</locationX>
+        <locationY>755</locationY>
+        <inputReference>Get_Existing_Record_from_Group_2</inputReference>
+    </recordDeletes>
+    <recordLookups>
+        <name>Get_Existing_Record_from_Group_2</name>
+        <label>Get Existing Record from Group 2</label>
+        <locationX>1238</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_List_has_record_to_Delete</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>GroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Public_Group.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>GroupMember</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Existing_User_from_Group</name>
+        <label>Get Existing User from Group</label>
+        <locationX>710</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_list_has_record</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>GroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Public_Group.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>GroupMember</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Public_Group</name>
+        <label>Get Public Group</label>
+        <locationX>908</locationX>
+        <locationY>323</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Profile_Status</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>KCSPublicGroupName</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>See_User_Already_exist_or_not</name>
+        <label>See User Already exist or not</label>
+        <locationX>182</locationX>
+        <locationY>539</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_user_exist_or_not_before_adding_to_group</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>UserOrGroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>GroupId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Public_Group.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>GroupMember</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>782</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Public_Group</targetReference>
+        </connector>
+        <filterFormula>OR(ISNEW() , ISCHANGED({!$Record.IsActive}) , ISCHANGED({!$Record.Profile.Id})) &amp;&amp; IF(CONTAINS({!$Record.Profile.Name} ,&apos;KCS&apos;) || CONTAINS({!$Record__Prior.Profile.Name},&apos;KCS&apos;), True, False)</filterFormula>
+        <object>User</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+    <variables>
+        <name>KCSPublicGroupName</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <value>
+            <stringValue>KCS_Business_Strategy_Approval_Group</stringValue>
+        </value>
+    </variables>
+</Flow>

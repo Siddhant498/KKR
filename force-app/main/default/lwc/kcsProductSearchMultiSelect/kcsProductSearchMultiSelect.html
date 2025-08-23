@@ -1,0 +1,119 @@
+<template>
+    
+    <div class="slds-m-around_medium">
+        <div class="slds-form-element">
+            
+            <div class="slds-form-element__control">
+                <div class="slds-combobox_container">
+                    
+                    <div class={txtclassname} 
+                        data-id="resultBox" 
+                        aria-expanded="false" 
+                        aria-haspopup="listbox" 
+                        role="combobox">
+                        
+                      <!-- <div 
+                        class="slds-form-element__control slds-input-has-icon slds-input-has-icon slds-input-has-icon_left" 
+                        role="none">
+                        <span class="required">*</span>
+                            <lightning-input  data-id="userinput" 
+                                             placeholder={placeholder}
+                                             label={label} name="searchText" 
+                                             onchange={searchField} class="leftspace"
+                                             title="If this is a general meeting or you do not know please tag the respective “Platform” of the product(s) being discussed"></lightning-input>
+                            <span class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_left iconheight " style="margin-top: 2px;">
+                                <lightning-icon class="slds-icon slds-icon slds-icon_small slds-icon-text-default" 
+                                                icon-name="utility:search" 
+                                                size="x-small" 
+                                                alternative-text="icon" ></lightning-icon>
+                            </span>
+                        </div> --> 
+                         <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="inputId">
+                                <span class="required">*</span>
+                                {label} 
+                                <lightning-helptext icon-name="utility:info" class = "slds-m-left_x-small" content="If this is a general meeting or you do not know please tag the respective “Platform” of the product(s) being discussed.">
+                                    
+                                </lightning-helptext>
+                            </label>
+                            <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left">
+                                
+                                <lightning-input
+                                    variant= "label-hidden"
+                                    data-id="userinput" 
+                                    placeholder={placeholder}
+                                    name="searchText" 
+                                    onchange={searchField} 
+                                    class="leftspace" 
+                                    id="inputId"></lightning-input>
+                                <span class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_left iconheight">
+                                    <lightning-icon 
+                                        class="slds-icon slds-icon_small slds-icon-text-default" 
+                                        icon-name="utility:search" 
+                                        size="x-small" 
+                                        alternative-text="icon"></lightning-icon>
+                                </span>
+                            </div>
+                        </div> 
+                        
+                        <div 
+                        class="slds-form-element__control slds-input-has-icon slds-input-has-icon slds-input-has-icon_left-right" 
+                        role="none">
+                            <template for:each={selectedRecords} for:item="serecord">
+                                <span key={serecord.recId}>
+                                    <lightning-pill label={serecord.recName} name={serecord.recId} onremove={removeRecord}>
+                                            <lightning-icon icon-name="standard:product"  variant="circle" 
+                                                            alternative-text={serecord.recName}></lightning-icon>
+                                    </lightning-pill>
+                                </span>
+                            </template>
+                        </div>
+                    
+                        <!-- Second part display result -->
+                        <div id="listbox-id-1" 
+                             class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid" 
+                             role="listbox">
+                            <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                                <template for:each={searchRecords} for:item="serecord">
+                                    <li role="presentation" class="slds-listbox__item" key={serecord.recId}>
+                                        
+                                        <div data-id={serecord.recId} 
+                                             data-name={serecord.recName}
+                                             data-email={serecord.recEmail}
+                                             onclick={setSelectedRecord} 
+                                             class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta" 
+                                             role="option">
+                                            <span class="slds-media__figure">
+                                                <span class="slds-icon_container slds-icon-standard-account">
+                                                    <lightning-icon icon-name="standard:product" 
+                                                                    class="slds-icon slds-icon slds-icon_small slds-icon-text-default" 
+                                                                    size="x-small">
+                                                                    </lightning-icon>
+                                                </span>
+                                            </span>
+                                            <span class="slds-media__body">
+                                                <span class="slds-listbox__option-text slds-listbox__option-text_entity">
+                                                                                                <b>{serecord.recName}</b></span>
+                                                <span class="slds-listbox__option-meta slds-listbox__option-meta_entity">
+                                                                                  {serecord.subText}</span>
+                                            </span>
+                                        </div>
+                                    </li>
+                                </template>
+                            </ul>
+                        </div>
+                        <div if:true={messageFlag}>
+                            No result found.
+                        </div>
+                        <div if:true={LoadingText}>
+                            Loading...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+     </div>
+    
+<!--</lightning-card>-->
+
+</template>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AuraDefinitionBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>50.0</apiVersion>
+    <description>Display component when deal is changed to Completed, and  contains link to Delta. user should then be able to &apos;close&apos; popup</description>
+</AuraDefinitionBundle>

@@ -1,0 +1,3 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="public">
+	<CT_UI:LEXSmartTabs SmartLists="REC_Shadow_Pipeline_Shadow;REC_Shadow_Pipeline_Active;REC_Shadow_Pipeline_Closed" manageFor="false" showHeader="false" manageForFilter="" parameters="containerType=Regular" widgetDefaults="StatusMail=Contacts Confirmed,Members Added;StatusHistory=Campaign Sent"/>
+</aura:component>

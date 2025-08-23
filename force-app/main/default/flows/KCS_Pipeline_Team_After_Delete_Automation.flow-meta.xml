@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_AdditionalCoverageNames_with_Member_s_Name</name>
+        <label>Assign AdditionalCoverageNames with Member&apos;s Name</label>
+        <locationX>1056</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>AdditionalCoverageNames</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>AdditionalCoverageNamesVal</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Pipeline_Team_Loop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_CreditRMNames_with_Member_s_Name</name>
+        <label>Assign CreditRMNames with Member&apos;s Name</label>
+        <locationX>528</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>CreditRMNames</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CreditRMNamesVal</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Pipeline_Team_Loop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_GeneralistRMNames_with_Member_s_Name</name>
+        <label>Assign GeneralistRMNames with Member&apos;s Name</label>
+        <locationX>264</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>GeneralistRMNames</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GeneralistRMNamesVal</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Pipeline_Team_Loop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_RealEstateRMNames_with_Member_s_Name</name>
+        <label>Assign RealEstateRMNames with Member&apos;s Name</label>
+        <locationX>792</locationX>
+        <locationY>611</locationY>
+        <assignmentItems>
+            <assignToReference>RealEstateRMNames</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>RealEstateRMNamesVal</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Pipeline_Team_Loop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Remove_Trailing_Commas_and_Build_Final_Concat_String</name>
+        <label>Remove Trailing Commas and Build Final Concat String</label>
+        <locationX>176</locationX>
+        <locationY>887</locationY>
+        <assignmentItems>
+            <assignToReference>GeneralistRMNames</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CleanGMRoleText</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>CreditRMNames</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CleanCRMRoleText</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>RealEstateRMNames</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CleanRERMRoleText</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>AdditionalCoverageNames</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>CleanACRoleText</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>VarPipelineRecord.KCS_Pipeline_Team__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ConcatPipelineString</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>VarPipelineRecord.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.OpportunityId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Pipeline_Record</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Group_By_Role</name>
+        <label>Group By Role</label>
+        <locationX>792</locationX>
+        <locationY>503</locationY>
+        <defaultConnector>
+            <targetReference>Pipeline_Team_Loop</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Generalist_RM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Pipeline_Team_Loop.TeamMemberRole</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Generalist RM</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_GeneralistRMNames_with_Member_s_Name</targetReference>
+            </connector>
+            <label>Generalist RM</label>
+        </rules>
+        <rules>
+            <name>Credit_RM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Pipeline_Team_Loop.TeamMemberRole</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Credit RM</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_CreditRMNames_with_Member_s_Name</targetReference>
+            </connector>
+            <label>Credit RM</label>
+        </rules>
+        <rules>
+            <name>Real_Estate_RM</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Pipeline_Team_Loop.TeamMemberRole</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Real Estate RM</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_RealEstateRMNames_with_Member_s_Name</targetReference>
+            </connector>
+            <label>Real Estate RM</label>
+        </rules>
+        <rules>
+            <name>Additional_Coverage</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Pipeline_Team_Loop.TeamMemberRole</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Additional Coverage</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_AdditionalCoverageNames_with_Member_s_Name</targetReference>
+            </connector>
+            <label>Additional Coverage</label>
+        </rules>
+    </decisions>
+    <description>(KS1-2747)
+1.Triggers when Pipeline Team Member Record is Deleted for Investor Pipeline.
+2.Retrieves All the Records of OpportunityTeamMember whose Pipeline is Triggering Record&apos;s Pipeline, except the triggering record and loop throught each item.
+3.Inside the Loop use Assignment Element to Group Team Members by Roles and append them into a Text Variable.
+4.After the last item from the loop, Use Assignment Element to clean Up Commas at the end of each Role&apos;s Last Team Member and Build the Final Pipeline Team Concatenated String by combining all the role-based strings into &apos;Pipeline Team&apos; field of Pipeline Record Variable whose Pipeline Id is set to Triggering record&apos;s Pipeline Id.
+5.Update the &apos;Pipeline Team&apos; field on Pipeline record using Pipeline Record Variable.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>AdditionalCoverageNamesVal</name>
+        <dataType>String</dataType>
+        <expression>{!AdditionalCoverageNames}+{!Pipeline_Team_Loop.Name}+ &quot;, &quot;</expression>
+    </formulas>
+    <formulas>
+        <name>CleanACRoleText</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!AdditionalCoverageNames}, LEN({!AdditionalCoverageNames})-2)</expression>
+    </formulas>
+    <formulas>
+        <name>CleanCRMRoleText</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!CreditRMNames}, LEN({!CreditRMNames})-2)</expression>
+    </formulas>
+    <formulas>
+        <name>CleanGMRoleText</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!GeneralistRMNames}, LEN({!GeneralistRMNames})-2)</expression>
+    </formulas>
+    <formulas>
+        <name>CleanRERMRoleText</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!RealEstateRMNames}, LEN({!RealEstateRMNames})-2)</expression>
+    </formulas>
+    <formulas>
+        <name>ConcatPipelineString</name>
+        <dataType>String</dataType>
+        <expression>IF({!GeneralistRMNames} &lt;&gt; &quot;&quot;, &quot;Generalist RM: &quot;+{!GeneralistRMNames}+BR(), &quot;&quot;)+IF({!CreditRMNames} &lt;&gt; &quot;&quot;, &quot;Credit RM: &quot;+{!CreditRMNames}+BR(), &quot;&quot;)+IF({!RealEstateRMNames} &lt;&gt; &quot;&quot;, &quot;Real Estate RM: &quot;+{!RealEstateRMNames}+BR(), &quot;&quot;)+IF({!AdditionalCoverageNames} &lt;&gt; &quot;&quot;, &quot;Additional Coverage: &quot;+{!AdditionalCoverageNames}, &quot;&quot;)</expression>
+    </formulas>
+    <formulas>
+        <name>CreditRMNamesVal</name>
+        <dataType>String</dataType>
+        <expression>{!CreditRMNames}+{!Pipeline_Team_Loop.Name}+&quot;, &quot;</expression>
+    </formulas>
+    <formulas>
+        <name>GeneralistRMNamesVal</name>
+        <dataType>String</dataType>
+        <expression>{!GeneralistRMNames} +{!Pipeline_Team_Loop.Name} + &quot;, &quot;</expression>
+    </formulas>
+    <formulas>
+        <name>RealEstateRMNamesVal</name>
+        <dataType>String</dataType>
+        <expression>{!RealEstateRMNames}+{!Pipeline_Team_Loop.Name}+&quot;, &quot;</expression>
+    </formulas>
+    <interviewLabel>KCS Pipeline Team After Delete Automation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>KCS Pipeline Team After Delete Automation</label>
+    <loops>
+        <name>Pipeline_Team_Loop</name>
+        <label>Pipeline Team Loop</label>
+        <locationX>176</locationX>
+        <locationY>395</locationY>
+        <collectionReference>Get_Pipeline_Team</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Group_By_Role</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Remove_Trailing_Commas_and_Build_Final_Concat_String</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Exception</name>
+        <label>Create Exception</label>
+        <locationX>440</locationX>
+        <locationY>1103</locationY>
+        <inputAssignments>
+            <field>Component_Name__c</field>
+            <value>
+                <stringValue>KCS Pipeline Team After Delete Automation</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Error_Message__c</field>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>KKR_Application__c</field>
+            <value>
+                <stringValue>KCS</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Log_Level__c</field>
+            <value>
+                <stringValue>Error</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <stringValue>Error From KCS Pipeline Team After Delete Automation</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Object_Name__c</field>
+            <value>
+                <stringValue>Pipeline Team Member</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>status__c</field>
+            <value>
+                <stringValue>Failed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Transaction_Error_Log__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Pipeline_Team</name>
+        <label>Get Pipeline Team</label>
+        <locationX>176</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Pipeline_Team_Loop</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>OpportunityId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.OpportunityId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>OpportunityTeamMember</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Pipeline_Record</name>
+        <label>Update Pipeline Record</label>
+        <locationX>176</locationX>
+        <locationY>995</locationY>
+        <faultConnector>
+            <targetReference>Create_Exception</targetReference>
+        </faultConnector>
+        <inputReference>VarPipelineRecord</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Pipeline_Team</targetReference>
+        </connector>
+        <filterFormula>{!$Record.Opportunity.RecordType.Name}=&quot;Investor&quot;</filterFormula>
+        <object>OpportunityTeamMember</object>
+        <recordTriggerType>Delete</recordTriggerType>
+        <triggerType>RecordBeforeDelete</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>AdditionalCoverageNames</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>CreditRMNames</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>GeneralistRMNames</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>RealEstateRMNames</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>VarPipelineRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Opportunity</objectType>
+    </variables>
+</Flow>

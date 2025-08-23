@@ -1,0 +1,79 @@
+/* 
+.medium-checkbox {
+    width: 1.25rem;
+    height: 1.25rem; 
+}
+
+.custom-table {
+    border: 2px solid #005fb2; 
+    border-collapse: collapse; 
+    border-radius: 8px; 
+    overflow: hidden; 
+}
+
+.custom-table th,
+.custom-table td {
+    border: 1px solid #d8d8d8;
+    padding: 10px;
+    text-align: left; 
+}
+
+.custom-header {
+    background-color: #f3f3f3; 
+    color: #005fb2; 
+    font-weight: bold; 
+}
+
+
+
+ */
+ .slds-box {
+    border: 2px solid #d9d9d9; /* Primary color for the border */
+    border-radius: 8px;
+    /*background-color: #f0f0f0; /* Light grey background color */
+}
+
+.form-width {
+    width: 100%; /* Full width for the form */
+}
+
+.medium-checkbox {
+    width: 1.25rem;
+    height: 1.25rem; 
+}
+
+.pulse-icon {
+    margin-left: 0.5rem; /* Space between the input fields and the icon */
+    cursor: pointer;
+    display: flex; /* Use flex to align icon properly */
+    align-items: center; /* Center the icon vertically */
+    height: 100%; /* Ensure it takes full height of the container */
+}
+
+.custom-table {
+    border: 2px solid #005fb2; /* Primary color for the table border */
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.custom-table th,
+.custom-table td {
+    border: 1px solid #d8d8d8; /* Light grey border for cells */
+    padding: 10px;
+    text-align: left;
+}
+
+.custom-header {
+    background-color: #f3f3f3; /* Light grey background */
+    color: #005fb2; /* Header text color */
+    font-weight: bold;
+}
+.align-items-center {
+    align-items: center; /* Center items vertically */
+}
+
+.slds-grid .slds-col {
+    display: flex; /* Ensure the columns are flex containers */
+    align-items: center; /* Center contents of the columns vertically */
+}

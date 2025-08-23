@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <processMetadataValues>
+            <name>index</name>
+            <value>
+                <numberValue>0.0</numberValue>
+            </value>
+        </processMetadataValues>
+        <name>myDecision</name>
+        <label>myDecision</label>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>default</defaultConnectorLabel>
+        <rules>
+            <name>myRule_1</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_myRule_1</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_1_pmetdec</targetReference>
+            </connector>
+            <label>Has Deal Changed?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_1_pmetdec</name>
+        <label>Previously Met Decision</label>
+        <locationX>100</locationX>
+        <locationY>100</locationY>
+        <defaultConnector>
+            <targetReference>myRule_1_A1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Not Previously Met</defaultConnectorLabel>
+        <rules>
+            <name>myRule_1_pmetnullrule</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>myVariable_old</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_1_A1</targetReference>
+            </connector>
+            <label>Previously Met - Null</label>
+        </rules>
+        <rules>
+            <name>myRule_1_pmetrule</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>formula_myRule_1_pmetrule</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Previously Met - Prev</label>
+        </rules>
+    </decisions>
+    <description>Generate Platform event for signalling deal code to Appian  - Updating to add Deal Budget Exp</description>
+    <formulas>
+        <processMetadataValues>
+            <name>originalFormula</name>
+            <value>
+                <stringValue>OR( ISCHANGED([CT_PE__Project__c].Project_Name__c ),
+ISCHANGED([CT_PE__Project__c].GICS_Id__c ),
+ISCHANGED([CT_PE__Project__c].Geography__c ),
+ISCHANGED([CT_PE__Project__c].Currency_Equity_Need__c),
+ISCHANGED([CT_PE__Project__c].EN_High_REE__c),
+ISCHANGED([CT_PE__Project__c].EN_Low_REE__c),
+ISCHANGED([CT_PE__Project__c].EqHi__c),
+ISCHANGED([CT_PE__Project__c].EqHiA__c),
+ISCHANGED([CT_PE__Project__c].EqLo__c),
+ISCHANGED([CT_PE__Project__c].EqLoA__c),
+ISCHANGED([CT_PE__Project__c].ENCur__c),
+ISCHANGED([CT_PE__Project__c].Currency_KKR_Investment__c),
+ISCHANGED([CT_PE__Project__c].Khi__c),
+ISCHANGED([CT_PE__Project__c].KInv_High_REE__c),
+ISCHANGED([CT_PE__Project__c].KInv_Low_REE__c),
+ISCHANGED([CT_PE__Project__c].Klo__c),
+ISCHANGED([CT_PE__Project__c].Debt_Quantum_REE__c),
+ISCHANGED([CT_PE__Project__c].Lender_REEV2__c),
+ISCHANGED([CT_PE__Project__c].Lender_Other_REE__c),
+ISCHANGED([CT_PE__Project__c].Platform_Deal__c),
+ISCHANGED([CT_PE__Project__c].Platform_Details__c),
+ISCHANGED([CT_PE__Project__c].BU__c),
+ISCHANGED([CT_PE__Project__c].CurrencyISOCode),
+ISCHANGED([CT_PE__Project__c].Operating_Partner__c),
+ISCHANGED([CT_PE__Project__c].RE__c),
+AND(ISCHANGED([CT_PE__Project__c].Deal_Budget_Expenditure__c ), ([CT_PE__Project__c].Deal_Budget_Expenditure__c &gt; 0)),
+AND(ISCHANGED([CT_PE__Project__c].Exp_Closing_Date_REE__c),
+([CT_PE__Project__c].LastModifiedById &lt;&gt; &apos;0051H000009hJmYQAU&apos; ))
+)</stringValue>
+            </value>
+        </processMetadataValues>
+        <name>formula_myRule_1</name>
+        <dataType>Boolean</dataType>
+        <expression>OR( ISCHANGED({!myVariable_current.Project_Name__c} ),
+ISCHANGED({!myVariable_current.GICS_Id__c} ),
+ISCHANGED({!myVariable_current.Geography__c} ),
+ISCHANGED({!myVariable_current.Currency_Equity_Need__c}),
+ISCHANGED({!myVariable_current.EN_High_REE__c}),
+ISCHANGED({!myVariable_current.EN_Low_REE__c}),
+ISCHANGED({!myVariable_current.EqHi__c}),
+ISCHANGED({!myVariable_current.EqHiA__c}),
+ISCHANGED({!myVariable_current.EqLo__c}),
+ISCHANGED({!myVariable_current.EqLoA__c}),
+ISCHANGED({!myVariable_current.ENCur__c}),
+ISCHANGED({!myVariable_current.Currency_KKR_Investment__c}),
+ISCHANGED({!myVariable_current.Khi__c}),
+ISCHANGED({!myVariable_current.KInv_High_REE__c}),
+ISCHANGED({!myVariable_current.KInv_Low_REE__c}),
+ISCHANGED({!myVariable_current.Klo__c}),
+ISCHANGED({!myVariable_current.Debt_Quantum_REE__c}),
+ISCHANGED({!myVariable_current.Lender_REEV2__c}),
+ISCHANGED({!myVariable_current.Lender_Other_REE__c}),
+ISCHANGED({!myVariable_current.Platform_Deal__c}),
+ISCHANGED({!myVariable_current.Platform_Details__c}),
+ISCHANGED({!myVariable_current.BU__c}),
+ISCHANGED({!myVariable_current.CurrencyIsoCode}),
+ISCHANGED({!myVariable_current.Operating_Partner__c}),
+ISCHANGED({!myVariable_current.Re__c}),
+AND(ISCHANGED({!myVariable_current.Deal_Budget_Expenditure__c} ), ({!myVariable_current.Deal_Budget_Expenditure__c} &gt; 0)),
+AND(ISCHANGED({!myVariable_current.Exp_Closing_Date_REE__c}),
+({!myVariable_current.LastModifiedById} &lt;&gt; &apos;0051H000009hJmYQAU&apos; ))
+)</expression>
+    </formulas>
+    <formulas>
+        <processMetadataValues>
+            <name>originalFormula</name>
+            <value>
+                <stringValue>OR( ISCHANGED([CT_PE__Project__c].Project_Name__c ),
+ISCHANGED([CT_PE__Project__c].GICS_Id__c ),
+ISCHANGED([CT_PE__Project__c].Geography__c ),
+ISCHANGED([CT_PE__Project__c].Currency_Equity_Need__c),
+ISCHANGED([CT_PE__Project__c].EN_High_REE__c),
+ISCHANGED([CT_PE__Project__c].EN_Low_REE__c),
+ISCHANGED([CT_PE__Project__c].EqHi__c),
+ISCHANGED([CT_PE__Project__c].EqHiA__c),
+ISCHANGED([CT_PE__Project__c].EqLo__c),
+ISCHANGED([CT_PE__Project__c].EqLoA__c),
+ISCHANGED([CT_PE__Project__c].ENCur__c),
+ISCHANGED([CT_PE__Project__c].Currency_KKR_Investment__c),
+ISCHANGED([CT_PE__Project__c].Khi__c),
+ISCHANGED([CT_PE__Project__c].KInv_High_REE__c),
+ISCHANGED([CT_PE__Project__c].KInv_Low_REE__c),
+ISCHANGED([CT_PE__Project__c].Klo__c),
+ISCHANGED([CT_PE__Project__c].Debt_Quantum_REE__c),
+ISCHANGED([CT_PE__Project__c].Lender_REEV2__c),
+ISCHANGED([CT_PE__Project__c].Lender_Other_REE__c),
+ISCHANGED([CT_PE__Project__c].Platform_Deal__c),
+ISCHANGED([CT_PE__Project__c].Platform_Details__c),
+ISCHANGED([CT_PE__Project__c].BU__c),
+ISCHANGED([CT_PE__Project__c].CurrencyISOCode),
+ISCHANGED([CT_PE__Project__c].Operating_Partner__c),
+ISCHANGED([CT_PE__Project__c].RE__c),
+AND(ISCHANGED([CT_PE__Project__c].Deal_Budget_Expenditure__c ), ([CT_PE__Project__c].Deal_Budget_Expenditure__c &gt; 0)),
+AND(ISCHANGED([CT_PE__Project__c].Exp_Closing_Date_REE__c),
+([CT_PE__Project__c].LastModifiedById &lt;&gt; &apos;0051H000009hJmYQAU&apos; ))
+)</stringValue>
+            </value>
+        </processMetadataValues>
+        <name>formula_myRule_1_pmetrule</name>
+        <dataType>Boolean</dataType>
+        <expression>OR( ISCHANGED({!myVariable_old.Project_Name__c} ),
+ISCHANGED({!myVariable_old.GICS_Id__c} ),
+ISCHANGED({!myVariable_old.Geography__c} ),
+ISCHANGED({!myVariable_old.Currency_Equity_Need__c}),
+ISCHANGED({!myVariable_old.EN_High_REE__c}),
+ISCHANGED({!myVariable_old.EN_Low_REE__c}),
+ISCHANGED({!myVariable_old.EqHi__c}),
+ISCHANGED({!myVariable_old.EqHiA__c}),
+ISCHANGED({!myVariable_old.EqLo__c}),
+ISCHANGED({!myVariable_old.EqLoA__c}),
+ISCHANGED({!myVariable_old.ENCur__c}),
+ISCHANGED({!myVariable_old.Currency_KKR_Investment__c}),
+ISCHANGED({!myVariable_old.Khi__c}),
+ISCHANGED({!myVariable_old.KInv_High_REE__c}),
+ISCHANGED({!myVariable_old.KInv_Low_REE__c}),
+ISCHANGED({!myVariable_old.Klo__c}),
+ISCHANGED({!myVariable_old.Debt_Quantum_REE__c}),
+ISCHANGED({!myVariable_old.Lender_REEV2__c}),
+ISCHANGED({!myVariable_old.Lender_Other_REE__c}),
+ISCHANGED({!myVariable_old.Platform_Deal__c}),
+ISCHANGED({!myVariable_old.Platform_Details__c}),
+ISCHANGED({!myVariable_old.BU__c}),
+ISCHANGED({!myVariable_old.CurrencyIsoCode}),
+ISCHANGED({!myVariable_old.Operating_Partner__c}),
+ISCHANGED({!myVariable_old.Re__c}),
+AND(ISCHANGED({!myVariable_old.Deal_Budget_Expenditure__c} ), ({!myVariable_old.Deal_Budget_Expenditure__c} &gt; 0)),
+AND(ISCHANGED({!myVariable_old.Exp_Closing_Date_REE__c}),
+({!myVariable_old.LastModifiedById} &lt;&gt; &apos;0051H000009hJmYQAU&apos; ))
+)</expression>
+    </formulas>
+    <interviewLabel>Signal_Deal_Code_Update-9_InterviewLabel</interviewLabel>
+    <label>Signal Deal Update</label>
+    <processMetadataValues>
+        <name>ObjectType</name>
+        <value>
+            <stringValue>CT_PE__Project__c</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>ObjectVariable</name>
+        <value>
+            <elementReference>myVariable_current</elementReference>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OldObjectVariable</name>
+        <value>
+            <elementReference>myVariable_old</elementReference>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>TriggerType</name>
+        <value>
+            <stringValue>onAllChanges</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Workflow</processType>
+    <recordCreates>
+        <name>myRule_1_A1</name>
+        <label>create platform event object</label>
+        <locationX>100</locationX>
+        <locationY>200</locationY>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>String</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Event Type</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideReferenceTo</name>
+                <value>
+                    <stringValue></stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>String</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Event_Type__c</field>
+            <value>
+                <stringValue>projectNameUpdate</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>String</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Object Name</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideReferenceTo</name>
+                <value>
+                    <stringValue></stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>String</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Object_Name__c</field>
+            <value>
+                <stringValue>Deal</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>String</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Record Id</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideReferenceTo</name>
+                <value>
+                    <stringValue></stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>Reference</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Record_Id__c</field>
+            <value>
+                <elementReference>myVariable_current.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <processMetadataValues>
+                <name>dataType</name>
+                <value>
+                    <stringValue>String</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>isRequired</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideLabel</name>
+                <value>
+                    <stringValue>Record Name</stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>leftHandSideReferenceTo</name>
+                <value>
+                    <stringValue></stringValue>
+                </value>
+            </processMetadataValues>
+            <processMetadataValues>
+                <name>rightHandSideType</name>
+                <value>
+                    <stringValue>Reference</stringValue>
+                </value>
+            </processMetadataValues>
+            <field>Record_Name__c</field>
+            <value>
+                <elementReference>myVariable_current.Name</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Record_Event__e</object>
+    </recordCreates>
+    <startElementReference>myDecision</startElementReference>
+    <status>Obsolete</status>
+    <variables>
+        <name>myVariable_current</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>true</isOutput>
+        <objectType>CT_PE__Project__c</objectType>
+    </variables>
+    <variables>
+        <name>myVariable_old</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <objectType>CT_PE__Project__c</objectType>
+    </variables>
+</Flow>

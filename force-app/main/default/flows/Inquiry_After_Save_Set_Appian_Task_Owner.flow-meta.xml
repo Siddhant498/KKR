@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>L2_Inquiry_Type</name>
+        <label>L2 Inquiry Type</label>
+        <locationX>314</locationX>
+        <locationY>923</locationY>
+        <defaultConnector>
+            <targetReference>Update_to_JL</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>&lt;&gt; Missing Wiring Data</defaultConnectorLabel>
+        <rules>
+            <name>Missing_Wiring_Data</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.L2_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Missing Wiring Data</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_to_KKR_Investor_Capital_Services</targetReference>
+            </connector>
+            <label>Missing Wiring Data</label>
+        </rules>
+        <rules>
+            <name>Missing_EQ_Data</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.L2_Inquiry_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Missing EQ Data</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_to_EG</targetReference>
+            </connector>
+            <label>Missing EQ Data</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Last_Mod_By_RIO_Integration_User</name>
+        <label>Last Mod By RIO Integration User?</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Update_Non_MWD_Owner</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>RIO_Integration_User</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.LastModifiedById</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>0057e00000UYxILAA1</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>L2_Inquiry_Type</targetReference>
+            </connector>
+            <label>RIO Integration User</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Owner</name>
+        <label>Owner</label>
+        <locationX>314</locationX>
+        <locationY>323</locationY>
+        <defaultConnectorLabel>N/A</defaultConnectorLabel>
+        <rules>
+            <name>Owner_Saurabh_Bhatla</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.OwnerId</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>0051H000007WDGgQAO</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Last_Mod_By_RIO_Integration_User</targetReference>
+            </connector>
+            <label>Owner = Saurabh Bhatla</label>
+        </rules>
+        <rules>
+            <name>Last_Modified_by_RIO_Integration_User</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.LastModifiedById</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>0057e00000UYxILAA1</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>L2_Inquiry_Type</targetReference>
+            </connector>
+            <label>Last Modified by RIO Integration User</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>ISNEW</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <interviewLabel>Inquiry - After Save - Set Wealth Team {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Inquiry - After Save - Set Appian Task Owner</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>Update Not Missing Wiring Data Owner. Current owner: Jasmine Law</description>
+        <name>Update_Non_MWD_Owner</name>
+        <label>Update &lt;&gt; MWD Owner</label>
+        <locationX>138</locationX>
+        <locationY>539</locationY>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <stringValue>0051H000009hK9nQAE</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Assigned to Emily Guss</description>
+        <name>Update_to_EG</name>
+        <label>Update to EG</label>
+        <locationX>314</locationX>
+        <locationY>1031</locationY>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <stringValue>0051H000009hK7DQAU</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Assigned to Jasmine Law</description>
+        <name>Update_to_JL</name>
+        <label>Update to JL</label>
+        <locationX>578</locationX>
+        <locationY>1031</locationY>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <stringValue>0051H000009hK9nQAE</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_to_KKR_Investor_Capital_Services</name>
+        <label>Update to KKR Investor Capital Services</label>
+        <locationX>50</locationX>
+        <locationY>1031</locationY>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <stringValue>0055a000009UAMvAAO</stringValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Owner</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Record_Type_Fmla__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Appian Task</stringValue>
+            </value>
+        </filters>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

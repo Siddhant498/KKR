@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Set_RIO_Override_to_True</name>
+        <label>Set RIO Override to True</label>
+        <locationX>176</locationX>
+        <locationY>311</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.RIO_Override__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <environments>Default</environments>
+    <interviewLabel>Contact Flow - Before Update - RIO Override to True for FA Converts {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact Flow - Before Update - RIO Override to True for FA Converts</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_RIO_Override_to_True</targetReference>
+        </connector>
+        <filterFormula>OR(
+AND({!$Record__Prior.RecordType.Name} = &apos;External Contact&apos;, {!$Record.RecordType.Name} = &apos;FA Contact&apos;, {!$Record__Prior.RIO_Contact_Visibility__c} = True),
+AND({!$Profile.Name} = &apos;Client Services&apos;, OR({!$Record.RecordType.Name} = &apos;FA Contact&apos;, {!$Record.RecordType.Name} = &apos;External Contact&apos;))
+)</filterFormula>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

@@ -1,0 +1,62 @@
+.THIS {
+}
+
+.THIS .modalContent {
+    padding: 1% 2% 1% 2%;
+    overflow: hidden;
+}
+
+.THIS .filterInput {
+    padding: 0.2rem 0.5rem 0.2rem 0.5rem;
+}
+.THIS .helptext{
+    padding: 0.0rem 0.0rem 0.0rem 1.5rem;
+}
+.THIS .matchesText {
+    font-size: 90%;
+    padding: 0.2rem 2.0rem 1.0rem 2.0rem;
+}
+
+.THIS .treeWrapper {
+    height: 20vw;
+    overflow-y: scroll;
+}
+
+@media (max-width: 1000px) {
+
+    .THIS .treeWrapper {
+        height: 40vh;
+        overflow-y: scroll;
+    }
+
+}
+
+.THIS .treeContainer {
+    width: 100%;
+    max-width: 100%;
+}
+
+.THIS .hidden {
+    display: none;
+}
+
+.THIS .shown {
+    visibility: visible;
+}
+
+.THIS .treeItem {
+    padding-right: 1.5rem;
+}
+
+.THIS .expandCollapse {
+    margin: 0% 2% 0% 0%;
+}
+
+.THIS .treeNode {
+    width: 100%;
+    overflow: hidden;
+}
+
+.THIS .checkbox {
+    float: right;
+}

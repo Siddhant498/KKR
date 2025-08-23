@@ -1,0 +1,3 @@
+<apex:page standardController="Opportunity">
+    <apex:outputPanel style="text-align:center;font-size:15px;color:black;background-color:yellow;width:100%;display:block">Regional Split Under Allocated</apex:outputPanel>
+</apex:page>

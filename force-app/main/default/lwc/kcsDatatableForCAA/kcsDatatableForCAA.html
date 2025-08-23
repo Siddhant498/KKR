@@ -1,0 +1,45 @@
+<template>
+    <lightning-card title={tableName} icon-name="custom:custom63">
+        <template if:true={error}>
+            <div class="slds-text-color_error slds-m-around_medium">
+                {error}
+            </div>
+        </template>
+
+        <template if:true={data.length}>
+            <div class="slds-scrollable">
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                    <thead>
+                        <tr>
+                            <th>Selected</th>
+                            <th>Contact ID</th>
+                            <th>Contact Name</th>
+                            <th>Company Name</th>
+                            <th>Contact Email</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={data} for:item="contact">
+                            <tr key={contact.contactId}>
+                                <td class="checkbox-cell">
+                                    <input type="checkbox"
+                                           data-id={contact.contactId}
+                                           checked={contact.isSelected}
+                                           disabled />
+                                </td>
+                                <td>{contact.contactId}</td>
+                                <td>{contact.contactName}</td>
+                                <td>{contact.companyName}</td>
+                                <td>{contact.contactEmail}</td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </div>
+        </template>
+
+        <template if:false={data.length}>
+            <div class="slds-m-around_medium">No data available.</div>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,92 @@
+<template>
+    <!-- Add related list for KKR Relationship -->
+    <article class="slds-card slds-card_boundary">
+            <div class="slds-page-header">
+                <div class="slds-page-header__row">
+                    <div class="slds-page-header__col-title slds-align-middle">
+                        <div class="slds-media slds-media_center">
+                            <div class="slds-media__figure">
+                                <lightning-icon
+                                    icon-name={iconName}
+                                    size="small"
+                                    alternative-text={sobjectLabelPlural}
+                                    title={sobjectLabelPlural}>
+                                </lightning-icon>
+                            </div>
+                            <div class="slds-media__body slds-align-middle">
+                                <h2 class="slds-card__header-title">
+                                    <a class="slds-card__header-link" onclick={handleRedirect}>
+                                        <span title={sobjectLabelPlural} class="slds-truncate slds-var-m-right_xx-small">
+                                            {sobjectLabelPlural}
+                                        </span>
+                                        <span title={numOfRecords} class="slds-shrink-none slds-var-m-right_xx-small">
+                                            {numOfRecords}
+                                        </span>
+                                    </a>
+                                </h2>
+                            </div>
+                        </div>
+                    </div>
+   
+                    <div class="slds-page-header__col-actions my-action">
+                        <div class="slds-page-header__controls">
+                            <div class="slds-page-header__control">
+                                <lightning-button-icon
+                                    icon-name="utility:refresh"
+                                    variant="border-filled"
+                                    alternative-text={refreshLabel}
+                                    title={refreshLabel}
+                                    onclick={eventRefresh}>
+                                </lightning-button-icon>
+                            </div>
+                             <div class="slds-page-header__control fundingSourceNewButton">
+                                <lightning-button label="New" title={newLabel} onclick={handleNew}></lightning-button>
+                            </div> 
+                        </div>
+                    </div>
+                </div>
+   
+                <template if:true={hasRecords}>
+                    <div class="slds-page-header__row show">
+                        <div class="slds-page-header__col-meta slds-text-body_small">
+                            <div aria-live="polite" role="status" class="slds-grid slds-wrap">
+                                <span data-show={showInfoDetails} class="show">{items}</span>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+                
+            </div>
+   
+            <div lwc:if={numOfRecords} class="show slds-border_top">
+                <div lwc:ref="table" class="slds-is-relative">
+                    <template lwc:if={showSpinner}>
+                        <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                    </template>
+   
+                        <c-kcs-lookup-custom-datatable-type
+                            class="slds-max-medium-table_stacked"
+                            key-field="Id"
+                            data={kkrRelationshipData}
+                            columns={columns}
+                            onlookupchanged={lookupChanged}
+                            onvalueselect={handleSelection}
+                            draft-values={draftValues}
+                            oncellchange={handleCellChange}
+                            onsave={handleSave}
+                            oncancel={handleCancel}
+                            onrowaction={handleRowAction} 
+                            sorted-by={sortBy} 
+                            sorted-direction={sortDirection} 
+                            onsort={doSorting}
+                            hide-checkbox-column>
+                        </c-kcs-lookup-custom-datatable-type>
+                   
+                </div>
+   
+                <div class="slds-card__footer my-footer">
+                    <a class="slds-card__footer-action" onclick={handleRedirect}>View All</a>
+                </div>
+            </div>
+        </article>
+</template>

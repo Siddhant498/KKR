@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>52.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Is_New_SMA_Fund</name>
+        <label>Is New SMA Fund?</label>
+        <locationX>182</locationX>
+        <locationY>335</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>New_SMA_Fund</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Id</leftValueReference>
+                <operator>WasSet</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Product_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Separate Account</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_New_Inquiry</targetReference>
+            </connector>
+            <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+            <label>New SMA Fund</label>
+        </rules>
+    </decisions>
+    <formulas>
+        <name>Inquiry_Subject</name>
+        <dataType>String</dataType>
+        <expression>&quot;New SMA &quot; + {!$Record.Name} + &quot; added to RIO may require FoF Control&quot;</expression>
+    </formulas>
+    <interviewLabel>Fund Flow - After Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Fund Flow - After Update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_New_Inquiry</name>
+        <label>Create New Inquiry</label>
+        <locationX>50</locationX>
+        <locationY>455</locationY>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>Add FoF Control: https://kkr.lightning.force.com/lightning/n/FoF_Controls</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Fund__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>L0_L1_Inquiry_Type__c</field>
+            <value>
+                <stringValue>Dashboard (Data &amp; Analytics)</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>L2_Inquiry_Type__c</field>
+            <value>
+                <stringValue>Data Governance</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <stringValue>0051H000009hK17QAE</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>RecordTypeId</field>
+            <value>
+                <stringValue>0125a000000i0RNAAY</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Root_Cause1__c</field>
+            <value>
+                <stringValue>a3h5a000004LLK9AAO</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <elementReference>Inquiry_Subject</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_New_SMA_Fund</targetReference>
+        </connector>
+        <object>CT_PE__Fund_Vehicle__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+</Flow>

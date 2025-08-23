@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>57.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>Checking for Unsubscribed Contact Attribute Type</description>
+        <name>Does_Unsubscribed_Contact_Attribute_Exist</name>
+        <label>Does &apos;Unsubscribed&apos; Contact Attribute Exist</label>
+        <locationX>380</locationX>
+        <locationY>575</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Contact_Attribute_Type.Active__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Contact_Attribute_for_Subscribed_and_Is_Active</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Check if Subscribed Attribute Exist</description>
+        <name>Is_Subscribed</name>
+        <label>Is Subscribed</label>
+        <locationX>182</locationX>
+        <locationY>815</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes4</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Contact_Attribute_for_Subscribed_and_Is_Active.Active__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Contact_Attribute</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Is Unsubcribe Active</description>
+        <name>Is_Unsubcribe_Active</name>
+        <label>Is Unsubcribe Active</label>
+        <locationX>974</locationX>
+        <locationY>815</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes5</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Contact_Attribute_For_Unsubscribed.Active__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Subscribed_If_Unsubscribe_exists</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Is_Unsubscribe_Attribute</name>
+        <label>Is Unsubscribe Attribute</label>
+        <locationX>677</locationX>
+        <locationY>455</locationY>
+        <defaultConnector>
+            <targetReference>Fetch_Subscription_Attribute_Type</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes2</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Contact_Attribute_Type.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Does_Unsubscribed_Contact_Attribute_Exist</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <description>Check if the Contact Attribute is Subscribed of Unsubscribed and make it Is Active False</description>
+    <environments>Default</environments>
+    <interviewLabel>Contact Attribute- After Save Check Unsubscribe {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact Attribute- After Save Check Unsubscribe</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <description>Fetch the Attribute Type for Subscription</description>
+        <name>Fetch_Subscription_Attribute_Type</name>
+        <label>Fetch Subscription Attribute Type</label>
+        <locationX>974</locationX>
+        <locationY>575</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Contact_Attribute_For_Unsubscribed</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Contact_Attribute_Type__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact_Attribute_Type__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Get Contact Attribute before updation</description>
+        <name>Get_Contact_Attribute_for_Subscribed_and_Is_Active</name>
+        <label>Get Contact Attribute for Subscribed and Is Active</label>
+        <locationX>182</locationX>
+        <locationY>695</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_Subscribed</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Contact_Attribute_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Contact_Attribute_Type.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Contact__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Contact__r.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact_Attribute__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Get Contact Attribute For Unsubscribed</description>
+        <name>Get_Contact_Attribute_For_Unsubscribed</name>
+        <label>Get Contact Attribute For Unsubscribed</label>
+        <locationX>974</locationX>
+        <locationY>695</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_Unsubcribe_Active</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Contact__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Contact__r.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Contact_Attribute_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Fetch_Subscription_Attribute_Type.Unsubscribed_Contact_Attribute_Type__r.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact_Attribute__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <description>Get the Contact Attribute Type Id and &apos;Unsubscribed Attribute type&apos;</description>
+        <name>Get_Contact_Attribute_Type</name>
+        <label>Fetch for Unsubscribe</label>
+        <locationX>677</locationX>
+        <locationY>335</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Is_Unsubscribe_Attribute</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Unsubscribed_Contact_Attribute_Type__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Contact_Attribute_Type__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact_Attribute_Type__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Contact_Attribute</name>
+        <label>Update Contact Attribute</label>
+        <locationX>50</locationX>
+        <locationY>935</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Get_Contact_Attribute_for_Subscribed_and_Is_Active.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Active__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <object>Contact_Attribute__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <description>Update Subscribed If Unsubscribe exists</description>
+        <name>Update_Subscribed_If_Unsubscribe_exists</name>
+        <label>Update Subscribed If Unsubscribe exists</label>
+        <locationX>842</locationX>
+        <locationY>935</locationY>
+        <inputAssignments>
+            <field>Active__c</field>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>551</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Contact_Attribute_Type</targetReference>
+        </connector>
+        <object>Contact_Attribute__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

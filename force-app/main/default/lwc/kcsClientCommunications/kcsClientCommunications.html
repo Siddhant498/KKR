@@ -1,0 +1,158 @@
+<template>
+    <!-- <lightning-card class="slds-p-around_none slds-m-top_none"> -->
+    <!-- <lightning-tabset class="slds-tabs_default slds-tabs_large slds-p-around_none slds-m-top_none slds-m-bottom_none"> -->
+    <lightning-card label="Interactions" value="Interactions">
+        <div class="slds-grid slds-grid_align-spread slds-m-top_none slds-m-bottom_small">
+            <div class="slds-grid slds-grid_align-start slds-m-top_none slds-align-middle">
+                <lightning-icon icon-name="custom:custom60" alternative-text="All" size="small"
+                    class="slds-m-right_small"></lightning-icon>
+                <h2 class="slds-text-heading_medium slds-p-left_small">All</h2>
+            </div>
+            <div class="slds-size_1-of-2 slds-large-size_1-of-4">
+                <lightning-combobox name="interactionTypeFilterAll" label="Interaction Type: "
+                    class="slds-p-around_small"
+                    field-level-help="Select an interaction type to filter the All interactions by that type. If you do not select an interaction type, all interactions will be displayed."
+                    value={interactionTypeFilterAll} placeholder="Select an interaction type"
+                    options={interactionTypeOptions} onchange={handleInteractionTypeFilterAllEventsChange}>
+                </lightning-combobox>
+            </div>
+        </div>
+
+        <template if:true={allEventsToDisplay.length}>
+            <div style="overflow:visible; height:500px" ><!--height:300px-->
+                <!-- KS1-4119 Changes - Start -->
+                    <c-kcs-lookup-custom-datatable-type
+                        key-field="ActivityID"
+                        data={filteredAllEvents}
+                        columns={columns}
+                        hide-checkbox-column="true"
+                        onrowaction={handleRowAction} 
+                        onloadmore={handleLoadMoreAllEvents}
+                        enable-infinite-loading is-loading={isLoading} 
+                        show-row-number-column="true" 
+                        load-more-offset="10"
+                        onlookupchanged={lookupChanged}
+                        onvalueselect={handleSelection}
+                        draft-values={draftValues}
+                        oncellchange={handleCellChange}
+                        onsave={handleSave}
+                        oncancel={handleCancel}
+                        onsort={handleSortAllEvents}
+                        sorted-by={sortBy}
+                        sorted-direction={sortedDirection}>
+                    </c-kcs-lookup-custom-datatable-type>
+                <!-- KS1-4119 Changes - End -->
+            </div>
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+        </template>
+        <template if:true={allError}>
+            <p style="color: black; font-size: 16px; text-align: center; padding: 20px;">{allError}</p>
+        </template>
+
+        <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+            <div class="slds-grid slds-grid_align-start slds-align-middle">
+                <lightning-icon icon-name="custom:custom68" alternative-text="Upcoming" size="small"
+                    class="slds-m-right_small"></lightning-icon>
+                <h2 class="slds-text-heading_medium slds-p-left_small">Upcoming</h2>
+            </div>
+            <div class="slds-size_1-of-2 slds-large-size_1-of-4">
+                <lightning-combobox name="interactionTypeFilter" label="Interaction Type: " class="slds-p-around_small"
+                    field-level-help="Select an interaction type to filter the upcoming interactions by that type. If you do not select an interaction type, all upcoming interactions will be displayed."
+                    value={interactionTypeFilter} placeholder="Select an interaction type"
+                    options={interactionTypeOptions} onchange={handleInteractionTypeFilterChange}>
+                </lightning-combobox>
+            </div>
+        </div>
+        <template if:true={upcomingEventsToDisplay.length}>
+            <div style="height:300px">
+                <!-- KS1-4119 Changes - Start -->
+                    <c-kcs-lookup-custom-datatable-type
+                        key-field="ActivityID"
+                        data={filteredUpcomingEvents}
+                        columns={columns}
+                        hide-checkbox-column="true"
+                        onrowaction={handleRowAction} 
+                        onloadmore={handleLoadMore}
+                        enable-infinite-loading is-loading={isLoading} 
+                        show-row-number-column="true" 
+                        load-more-offset="10"
+                        onlookupchanged={lookupChanged}
+                        onvalueselect={handleSelection}
+                        draft-values={draftValues}
+                        oncellchange={handleCellChange}
+                        onsave={handleSave}
+                        oncancel={handleCancel}
+                        onsort={handleSortUpcomingEvents}
+                        sorted-by={sortBy}
+                        sorted-direction={sortedDirection}>
+                    </c-kcs-lookup-custom-datatable-type>
+                <!-- KS1-4119 Changes - End -->
+            </div>
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+        </template>
+        <template if:true={upcomingError}>
+            <p style="color: black; font-size: 16px; text-align: center; padding: 20px;">{upcomingError}</p>
+        </template>
+    </lightning-card>
+    <template if:true={showModal}>
+        <c-kcs-rich-text-model onclosemodal={handleCloseModal} onsavemodal={handleSaveModal}
+            onsaveemailmodal={handleSaveEmailModal} rich-text={selectedMeetingNotes} subject={selectedSubject}>
+        </c-kcs-rich-text-model>
+    </template>
+    <!-- </lightning-card> -->
+      <!-- KS1-4145 Changes - Start -->
+    <template if:true={showEventModal}>
+        <section role="dialog" class="slds-modal slds-modal_large slds-fade-in-open">
+            <div class="slds-modal__container">
+                <!-- modal header start -->
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={handleEventCloseModal}>
+                        <lightning-icon icon-name="utility:close"
+                                        alternative-text="close"
+                                        variant="inverse"
+                                        size="small" >
+                        </lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>         
+                </header>
+                <!-- modal body start -->
+                <div class="slds-modal__content slds-p-around_medium">
+                    <c-kcs-edit-meeting-notes record-id={selectedEventId} dynamic-record-id={recordId} onactivitycreated={handleEventAfterSave} onhasunnsavedchanges={hasUnsavedChanges}></c-kcs-edit-meeting-notes>
+                </div>
+                <!-- modal footer start-->
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={handleEventCloseModal}>Close</button>
+                </footer>  
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template> 
+    <!-- KS1-4145 Changes - End -->
+
+    <!-- START : KS1-4116 Changes -->
+    <!-- Confirmation Modal -->
+    <template  if:true={showConfirmModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" style="z-index:10002; width:50%; margin:0 auto;">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Are you sure you want to close?</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p>Any unsaved meeting notes will be lost. What would you like to do?</p>
+                </div>
+                <footer class="slds-modal__footer">
+                    <button class="slds-button slds-button_brand" onclick={handleSaveAndClose}>Save Interaction</button>
+                    <button class="slds-button slds-button_neutral" onclick={handleGoBack}>Go Back</button>
+                    <button class="slds-button slds-button_neutral" onclick={handleCloseWithoutSaving}>Close Without Saving</button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" style="z-index:10001;"></div>
+    </template>
+    <!-- END : KS1-4116 Changes -->
+  
+</template>

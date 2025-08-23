@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>CKA_Company</name>
+        <label>CKA Company</label>
+        <locationX>314</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>True</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.Record_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CKA</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_AccountTeamMemberChange_for_Delete_Action</targetReference>
+            </connector>
+            <label>True</label>
+        </rules>
+    </decisions>
+    <description>1.Set the trigger Criteria on coverage Team Object.
+  Triggers when record is Deleted.
+2.Add the Decision Element to check if Company record Type is &apos;CKA&apos;.
+3.Only If the Company Record Type is &apos;CKA&apos;, we create AccountTeamMemberChange Record
+   Add a &apos;Create Records&apos; element and map the necessary &apos;Coverage Team&apos; record field values to &apos;AccountTeamMemberChange&apos; 
+   record fields.
+4.Add the fault path to create records that handles any errors that might occur during the record creation.</description>
+    <environments>Default</environments>
+    <interviewLabel>KCS Tracking Coverage Team Role Changes for Delete Action {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>KCS Tracking Coverage Team Role Changes for Delete Action</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_AccountTeamMemberChange_for_Delete_Action</name>
+        <label>Create AccountTeamMemberChange for Delete Action</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <faultConnector>
+            <targetReference>Create_Exception</targetReference>
+        </faultConnector>
+        <inputAssignments>
+            <field>KCS_Action__c</field>
+            <value>
+                <stringValue>Delete</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>KCS_Company__c</field>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>KCS_Original_Secondary_Role__c</field>
+            <value>
+                <elementReference>$Record.KCS_Secondary_Role__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>KCS_Original_Team_Role__c</field>
+            <value>
+                <elementReference>$Record.TeamMemberRole</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>KCS_TeamMember__c</field>
+            <value>
+                <elementReference>$Record.UserId</elementReference>
+            </value>
+        </inputAssignments>
+        <object>KCS_AccountTeamMemberChange__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Exception</name>
+        <label>Create Exception</label>
+        <locationX>314</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Component_Name__c</field>
+            <value>
+                <stringValue>KCS Tracking Coverage Team Role Changes for Delete Action</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Error_Message__c</field>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>KKR_Application__c</field>
+            <value>
+                <stringValue>KCS</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Log_Level__c</field>
+            <value>
+                <stringValue>Error</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <stringValue>Error From KCS Tracking Coverage Team Role Changes for Delete Action</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Object_Name__c</field>
+            <value>
+                <stringValue>AccountTeamMemberChange</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>status__c</field>
+            <value>
+                <stringValue>Failed</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Transaction_Error_Log__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <start>
+        <locationX>188</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>CKA_Company</targetReference>
+        </connector>
+        <object>AccountTeamMember</object>
+        <recordTriggerType>Delete</recordTriggerType>
+        <triggerType>RecordBeforeDelete</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,77 @@
+<aura:component controller="LEX_TaskComponentController"
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction"
+                access="global"
+                >
+    <aura:attribute name="totaltasks" type="Task__c[]" />
+    <aura:attribute name="myColumns" type="List" />
+    <aura:attribute name="ismodalClicked" type="Boolean" />
+    <aura:attribute name="newNoteModalOpen" type="Boolean" />
+    <aura:attribute name="currentTaskId" type="String" />
+    <aura:attribute name="continueInfiniteLoading" type="Boolean" />
+    <aura:attribute name="sortBy" type="String"/>
+    <aura:attribute name="sortDirection" type="String"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    
+    <!--Lightning Datatable-->
+    <div class="slds-form--stacked">
+        <div class="{!($Browser.formFactor == 'DESKTOP') ? 'slds-grid slds-wrap' : 'slds-grid slds-wrap formHeight'}">
+            <div class="slds-size--1-of-1 slds-medium-size--1-of-1 slds-large-size--1-of-1 slds-p-horizontal--medium">
+                <article class="slds-card slds-card_boundary" style="border: solid 1px rgb(221, 219, 218)">
+                    <div class="slds-page-header slds-page-header_joined slds-page-header_bleed slds-shrink-none slds-is-relative">
+                        <header class="slds-media slds-media--center slds-has-flexi-truncate">
+                            <div class="slds-col slds-has-flexi-truncate firstHeaderRow">
+                                <div class="slds-media slds-no-space slds-grow">
+                                    <lightning:icon iconName="standard:custom" alternativeText="Tasks" title="HeaderIcon" size="small" class="slds-m-right--medium" />
+                                    <div class="slds-media__body slds-align-middle">
+                                        <h2 class="slds-card__header-title" style="font-weight: bold">Tasks</h2>
+                                    </div>
+                                    <div>
+                                        <lightning:button label="Refresh Tasks" onclick="{!c.closeModalAndReload}" class="slds-m-around--xxx-small slds-button slds-button--neutral slds-float_right" />
+                                    </div>
+                                </div>
+                            </div>
+                        </header>
+                    </div>
+                    <lightning:datatable
+                                         data="{!v.totaltasks}"
+                                         columns="{!v.myColumns}"
+                                         keyField="id"
+                                         hideCheckboxColumn="true"
+                                         is-loading="true"
+                                         enableInfiniteLoading="{!v.continueInfiniteLoading}"
+                                         loadMoreOffset="0"
+                                         onloadmore="{!c.loadMoreNotes}"
+                                         onrowaction="{!c.handleRowAction}"
+                                         sortedBy="{!v.sortBy}"
+                                         sortedDirection="{!v.sortDirection}"
+                                         onsort="{!c.handleSort}"/>
+                </article>
+            </div>
+        </div>
+    </div>
+    <!--Lightning Datatable-->
+    
+    <!-- Screen Flow Open-->
+    <aura:if isTrue="{!v.ismodalClicked}">
+        <div role="dialog" tabindex="-1" aria-labelledby="header43" aura:id="Modalbox" class="slds-modal slds-fade-in-open slds-modal_medium">
+            <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                    <lightning:buttonIcon iconName="utility:close"
+                                          onclick="{! c.closeModal }"
+                                          alternativeText="close"
+                                          variant="bare-inverse"
+                                          class="slds-modal__close slds-m-left_large"/>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <div>
+                        <c:LEX_TasksLightningFlow taskId="{!v.currentTaskId}"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aura:if>
+    <div class="slds-backdrop " aura:id="Modalbackdrop"></div>
+    <!---->
+    
+</aura:component>

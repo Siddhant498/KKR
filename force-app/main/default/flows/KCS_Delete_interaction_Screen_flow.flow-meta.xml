@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Navigate_to_Account</name>
+        <label>Navigate to Account</label>
+        <locationX>50</locationX>
+        <locationY>566</locationY>
+        <actionName>c:kcsNavigateToRecord</actionName>
+        <actionType>component</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>recordId</name>
+            <value>
+                <elementReference>Interaction_Primary_Company</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>c:kcsNavigateToRecord</nameSegment>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>63.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <description>//You can only delete meetings where you are the created by, owner, and/or host of the interaction.</description>
+        <name>Check_condition_for_Delete</name>
+        <label>Check condition for Delete</label>
+        <locationX>182</locationX>
+        <locationY>242</locationY>
+        <defaultConnector>
+            <targetReference>Validation_Message</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Check_owner_host_and_created_by</name>
+            <conditionLogic>or</conditionLogic>
+            <conditions>
+                <leftValueReference>Interaction_CreatedById</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>$User.Id</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Interaction_Originator</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>$User.Id</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Interaction_OwnerId</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <elementReference>$User.Id</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>kcsAdminCustompermission</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>KCSUsersProfile</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>User</targetReference>
+            </connector>
+            <label>Check owner host and created by</label>
+        </rules>
+    </decisions>
+    <description>Delete interaction Screen flow to over ride  the  the Delete  button Delete interaction Screen flow
+Created for KS1-3322</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Interaction_CreatedById</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!Get_Interaction_Details.CreatedById},15)</expression>
+    </formulas>
+    <formulas>
+        <name>Interaction_Originator</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!Get_Interaction_Details.KCS_Originator__c},15)</expression>
+    </formulas>
+    <formulas>
+        <name>Interaction_OwnerId</name>
+        <dataType>String</dataType>
+        <expression>LEFT({!Get_Interaction_Details.OwnerId},15)</expression>
+    </formulas>
+    <formulas>
+        <name>Interaction_Primary_Company</name>
+        <dataType>String</dataType>
+        <expression>{!Get_Interaction_Details.KCS_Primary_Company__c}</expression>
+    </formulas>
+    <formulas>
+        <name>kcsAdminCustompermission</name>
+        <dataType>Boolean</dataType>
+        <expression>{!$Permission.KCS_Admin} = TRUE</expression>
+    </formulas>
+    <formulas>
+        <description>KCSUsersProfile</description>
+        <name>KCSUsersProfile</name>
+        <dataType>Boolean</dataType>
+        <expression>{!$Profile.Name} = &quot;System Administrator&quot;</expression>
+    </formulas>
+    <formulas>
+        <name>userid</name>
+        <dataType>String</dataType>
+        <expression>UPPER({!$User.Id})</expression>
+    </formulas>
+    <interviewLabel>KCS Delete interaction Screen flow {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>KCS Delete interaction Screen flow</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordDeletes>
+        <description>Delete Interaction form standard button</description>
+        <name>Delete_Interaction</name>
+        <label>Delete Interaction</label>
+        <locationX>50</locationX>
+        <locationY>458</locationY>
+        <connector>
+            <targetReference>Navigate_to_Account</targetReference>
+        </connector>
+        <inputReference>Get_Interaction_Details</inputReference>
+    </recordDeletes>
+    <recordLookups>
+        <description>Created BY 
+Owner
+Host
+
+   //You can only delete meetings where you are the created by, owner, and/or host of the interaction.</description>
+        <name>Get_Interaction_Details</name>
+        <label>Get Interaction Details</label>
+        <locationX>182</locationX>
+        <locationY>134</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_condition_for_Delete</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>KCS_Activity__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>User</name>
+        <label>User_confirmation</label>
+        <locationX>50</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Delete_Interaction</targetReference>
+        </connector>
+        <fields>
+            <name>User_confirmation_del</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(24, 24, 24); font-size: 16px;&quot;&gt;Are you sure you want to delete this Interaction?&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Delete</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <description>You can only delete meetings where you are the created by, owner, and/or host of the interaction.</description>
+        <name>Validation_Message</name>
+        <label>Validation Message</label>
+        <locationX>314</locationX>
+        <locationY>350</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Validation_message_text</name>
+            <fieldText>&lt;p&gt;&lt;span style=&quot;color: rgb(231, 3, 3); font-size: 16px;&quot;&gt;You can only delete meetings where you are the created by, owner, and/or host of the interaction.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <nextOrFinishButtonLabel>Cancel</nextOrFinishButtonLabel>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Interaction_Details</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

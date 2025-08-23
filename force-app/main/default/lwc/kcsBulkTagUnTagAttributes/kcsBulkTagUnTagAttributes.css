@@ -1,0 +1,138 @@
+/*.horizontal-radio-group .slds-form-element__control .slds-radio {
+    display: inline-block !important;
+    margin-right: 10px; 
+}
+.slds-form-element__row {
+    display: inline-block;
+    align-items: center;
+}
+
+.slds-form-element__row > * {
+    margin-right: 1rem;
+}
+:host .two-columns .slds-form-element__control {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+:host .two-columns .slds-radio {
+    width: calc(100% / 2); /* Adjust columns by dividing by the desired number 
+}*/
+/* Custom CSS for horizontal radio buttons */
+/* Custom styling for the radio button group */
+.action-radio-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem; /* Adjust space between label and radio buttons */
+}
+
+.slds-radio-button-group {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem; /* Space between the radio buttons */
+}
+
+.slds-radio-button {
+    margin: 0;
+}
+/*
+.action-radio-group {
+    display: flex;
+    justify-content: flex-start;
+    gap: 1rem; /* Adjust the space between the radio buttons 
+}
+
+.slds-radio-button {
+    display: inline-block;
+    margin: 0;
+}*/
+
+
+.lookup-container {
+    position: relative;
+}
+
+.lookup-search {
+    position: relative;
+}
+
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    z-index: 2;
+    background: #ffffff;
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 0.5rem;
+}
+
+.search-item {
+    display: flex;
+    align-items: center;
+    padding: 0.25rem;
+    cursor: pointer;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.search-item:last-child {
+    border-bottom: none;
+}
+
+.search-item:hover {
+    background-color: #f4f6f9;
+}
+
+.search-item-name {
+    margin-left: 0.5rem;
+}
+
+.lookup-selected {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.0rem;
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    background: #f4f6f9;
+    width: 100%; /* Ensure the container spans the available width */
+}
+
+
+.lookup-selected lightning-icon {
+    margin-left: 0.5rem; /* Add space before the icon */
+}
+
+.lookup-selected button {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    margin-left: auto; /* Align the button to the end */
+    margin-right: 0.5rem;
+}
+.custom-container {
+    padding: 1rem; /* Custom padding for overall container */
+    border: 1px solid #e0e0e0; /* Border to resemble a card-like appearance */
+    border-radius: 0.25rem; /* Rounded corners */
+    background-color: #ffffff; /* White background for the container */
+}
+
+.table-title {
+    font-size: 1.0rem;
+    font-weight: bold;
+    margin-bottom: 0.25rem; /* space between title and message */
+}
+
+.message-note {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--lwc-colorTextWeak);
+}
+
+lightning-datatable {
+    margin-top: 0.5rem; /* Adjust the top margin to reduce space if necessary */
+}

@@ -1,0 +1,23 @@
+<apex:page showHeader="false" sidebar="false" lightningStylesheets="true">
+      <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004QNWf&QueryId=[CIRC]a1F1H000005yp3z%3Fpv0%3D'1.+Circled+/+Due+Diligence'~pv1%3D'Americas',[QUOTE]a1F1H000005yp3z%3Fpv0%3D'2.+Quoted+/+Term+Sheet'~pv1%3D'Americas',[ACTIVE]a1F1H000005yp3z%3Fpv0%3D'3.+Active+/+Underwriting'~pv1%3D'Americas',[PREVIEW]a1F1H000005yp3z%3Fpv0%3D'4.+Preview'~pv1%3D'Americas',[TRACK]a1F1H000005yp3z%3Fpv0%3D'5.+Tracking'~pv1%3D'Americas',[PORT]a1F1H000005yp3z%3Fpv0%3D'7.+Portfolio'~pv1%3D'Americas'&TemplateId=a1N1H000003mEei&ExcelAutoFitRows=1&DS7=3&FP0=1&DefaultPDF=1"
+               id="Americas_Real_Estate_Credit_Report" 
+               target="_blank">
+           Americas Real Estate Credit Report
+       </apex:outputLink>
+   </div>
+         <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004QNWf&QueryId=[CIRC]a1F1H000005yp3z%3Fpv0%3D'1.+Circled+/+Due+Diligence'~pv1%3D'Americas',[QUOTE]a1F1H000005yp3z%3Fpv0%3D'2.+Quoted+/+Term+Sheet'~pv1%3D'Americas',[ACTIVE]a1F1H000005yp3z%3Fpv0%3D'3.+Active+/+Underwriting'~pv1%3D'Americas',[PREVIEW]a1F1H000005yp3z%3Fpv0%3D'4.+Preview'~pv1%3D'Americas',[TRACK]a1F1H000005yp3z%3Fpv0%3D'5.+Tracking'~pv1%3D'Americas',[PORT]a1F1H000005yp3z%3Fpv0%3D'7.+Portfolio'~pv1%3D'Americas'&TemplateId=a1N1H000003mEei&ExcelAutoFitRows=1&DS7=3"
+               id="Americas_Real_Estate_Credit_Report_Excel" 
+               target="_blank">
+           Americas Real Estate Credit Report (Excel)
+       </apex:outputLink>
+   </div>
+         <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004QNWk&QueryId=[CIRC]a1F1H000005yp3z%3Fpv0%3D'1.+Circled+/+Due+Diligence'~pv1%3D'Asia',[QUOTE]a1F1H000005yp3z%3Fpv0%3D'2.+Quoted+/+Term+Sheet'~pv1%3D'Asia',[ACTIVE]a1F1H000005yp3z%3Fpv0%3D'3.+Active+/+Underwriting'~pv1%3D'Asia',[PREVIEW]a1F1H000005yp3z%3Fpv0%3D'4.+Preview'~pv1%3D'Asia',[TRACK]a1F1H000005yp3z%3Fpv0%3D'5.+Tracking'~pv1%3D'Asia',[PORT]a1F1H000005yp3z%3Fpv0%3D'7.+Portfolio'~pv1%3D'Asia'&TemplateId=a1N1H000003mEen&ExcelAutoFitRows=1&DS7=3&FP0=1&DefaultPDF=1"
+                      id="Asia_Real_Estate_Credit_Report" 
+               target="_blank">
+           Asia Real Estate Credit Report
+       </apex:outputLink>
+   </div>
+</apex:page>

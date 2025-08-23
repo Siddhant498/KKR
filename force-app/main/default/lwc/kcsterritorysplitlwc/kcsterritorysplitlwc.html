@@ -1,0 +1,106 @@
+<template>
+    <!-- <lightning-card> -->
+        <div class="slds-box slds-m-around_medium">
+            <header>
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+              <!-- <h2 class="slds-text-heading_small slds-m-bottom_medium">--> 
+                Search for Sales Channel and Territory
+                </h2>
+            </header>
+
+            <div class="slds-grid slds-align_absolute-center slds-m-bottom_medium">
+                     <div class="slds-grid slds-wrap slds-m-bottom_small">
+                        
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                        
+                                    <lightning-combobox
+                            name="scPicklist"
+                            label="Sales Channel"
+                            value={selctsaleschlvalue}
+                            options={firstOptions}
+                            onchange={handleFirstPicklistChange}>
+                            </lightning-combobox>
+                        </div>
+      <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                      <lightning-combobox
+            name="trPicklist"
+            label="Territory"
+            value={selctterritoryvalue}
+            options={filteredSecondOptions}
+            onchange={handleSecondPicklistChange}>
+            </lightning-combobox>         
+                        </div>
+
+         </div>
+
+            <!-- <p>Selected First Value: {selctsaleschllabel}</p>
+            <p>Selected Second Value: {selctterritorylabel}</p> -->
+
+                <!-- <lightning-record-edit-form object-api-name="Pipeline_Regional_Split__c" class="form-width">
+                    <lightning-messages></lightning-messages>
+                   
+                  <div class="slds-grid slds-wrap slds-m-bottom_small">
+                        
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning-input-field field-name="Sales_Channel__c" label="Sales Channel" variant="label-stacked"></lightning-input-field>
+                        </div>
+
+                        
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning-input-field field-name="Territory__c" value={teamRole} label="Territory" variant="label-stacked"></lightning-input-field>
+                        </div>
+    
+                    </div>
+            
+            </lightning-record-edit-form>
+             -->
+            
+                <!-- Add Row Icon -->
+                <div class="slds-col slds-size_1-of-12 slds-align-middle">
+                    <lightning-icon
+                        icon-name="utility:add"
+                        alternative-text="Add Row"
+                        size="small"
+                        title="Add Row"
+                        class="pulse-icon"
+                        onclick={addRow}>
+                    </lightning-icon>
+                </div>
+            </div>
+
+            <header>
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+
+                    Please Select Territory Split Records
+                    <lightning-helptext content="The selected Territory Split Records will receive equal Sales Credit if this Pipeline is Won"></lightning-helptext>
+                </h2>
+            </header>
+
+            <!-- Sales channel & Territory Team Members Table -->
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer custom-table">
+                <thead>
+                    <tr class="custom-header">
+                        <!--<th>sno</th>-->
+                        <th>Sales Channel</th>
+                        <th>Territory</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={territoySplitmembers} for:item="member">
+                        <tr key={member.sno}  >
+                         <!--  <td>{member.sno}</td>--> 
+                         
+                            <td>{member.SalesChannel}</td>
+                            <td>{member.Territory}</td>
+                            <td> <lightning-button-icon icon-name="utility:delete" onclick={removerow} data-id={member.sno}   class="slds-m-left_xx-small" title="Delete">
+
+                            </lightning-button-icon> </td>
+                       
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    <!-- </lightning-card> -->
+</template>

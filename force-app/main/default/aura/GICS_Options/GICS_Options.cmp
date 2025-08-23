@@ -1,0 +1,50 @@
+<!--
+  @description       : 
+  @author            : william.hawkins@cloudtheoryinc.com
+  @group             : 
+  @last modified on  : 2020-11-25
+  @last modified by  : william.hawkins@cloudtheoryinc.com
+  Modifications Log 
+  Ver   Date         Author                               Modification
+  1.0   2020-11-25   william.hawkins@cloudtheoryinc.com   Initial Version
+-->
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickAction,lightning:actionOverride,lightning:isUrlAddressable" controller="GICS_OptionController" access="global">
+    <ltng:require styles="{!$Resource.CT_PE__PE_Resources + '/PE_Resources/font-awesome-4.7.0/css/font-awesome.min.css'}"
+                  scripts="{!$Resource.jQuery}"
+                  afterScriptsLoaded="{!c.scriptsLoaded}"/>
+
+    <aura:attribute access="public" name="selectOptions" type="Object[]"/>
+    <aura:attribute access="public" name="selectedOptions" type="String"/>
+    <aura:attribute access="public" name="selectedFilter" type="String"/>
+    <aura:attribute access="public" name="entityId" type="String" />
+    <aura:attribute access="public" name="Industry" type="String" />
+
+    <aura:registerEvent name="xnOptionsEvent" type="c:GICS_Event"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <!--aura:handler name="change" value="{!v.selectOptions}" action="{!c.setupOptions}"/-->
+    <aura:attribute name="loaded" type="Boolean" default="true" />
+
+    <aura:method name="setSelected" action="{!c.setThisSelection}" access="public">
+        <aura:attribute name="selected" type="String[]" required="true" />
+    </aura:method>
+
+    <!-- <aura:if isTrue="{! v.loaded }"> -->
+    <div class="slds">
+        <div class="">
+
+            <div id="{!v.entityId + 'options-tabsContainer'}" class="slds-tabs--default">
+                <!-- TAB CONTENT GOES HERE -->
+            </div>
+        </div>
+
+    </div>
+    <!-- <aura:set attribute="else">
+        <lightning:spinner alternativeText="Loading" />
+    </aura:set>
+</aura:if> -->
+
+
+
+
+</aura:component>

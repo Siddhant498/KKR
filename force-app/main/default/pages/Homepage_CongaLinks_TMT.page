@@ -1,0 +1,27 @@
+<apex:page showHeader="false" sidebar="false" lightningStylesheets="true">
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004QJwfUAG&QueryId=[A1]a1F1H000005yfvb,[AD]a1F5a000008NqVb,[AI]a1F5a000008NqVg,[EA]a1F5a000008NqVl,[IE]a1F5a000008NqVq,[MA]a1F5a000008NqVv,[IM]a1F5a000008NqW0,[B1]a1F1H000005yfvX,[C1]a1F1H000005yfvg,[D1]a1F1H000005yfvP,[E1]a1F1H000005yfvR,[F1]a1F1H000005yfvL,[I1]a1F1H000005yg4l,[J1]a1F1H000005yg4q,[PI]a1F1H000006xsKk,[PM]a1F1H000006xsKp,[PG]a1F1H000006xsKl,[PS]a1F1H000006xsKu,[PU]a1F1H000006xsKm,[CI]a1F1H000006xsKz,[CM]a1F1H000006xsL4,[CG]a1F1H000006xsL0,[CS]a1F1H000006xsL9,[CU]a1F1H000006xsKq,[EI]a1F1H000006xsLE,[EM]a1F1H000006xsLJ,[EG]a1F1H000006xsLO,[ES]a1F1H000006xsLT,[EU]a1F1H000006xsLU,[MI]a1F1H000006xsLY,[MM]a1F1H000006xsLd,[MG]a1F1H000006xsLi,[MS]a1F1H000006xsLn,[MU]a1F1H000006xsLo,[PE]a1F1H000006xsPf,[CE]a1F1H000006xsPa,[EE]a1F1H000006xsPV,[ME]a1F1H000006xsPQ,[P1]a1F5a000007lIII,[Q1]a1F5a000007lIIN,[R1]a1F5a000007lIIJ,[S1]a1F5a000007lIIS,[A2]a1F5a000008NlRj,[C2]a1F5a000008NlRo,[E2]a1F5a000008NlRt,[M2]a1F5a000008NlRy,[A3]a1F5a000008NlS3,[B3]a1F5a000008NlS8,[C3]a1F5a000008NlSD,[D3]a1F5a000008NlSI,[AJ]a1F5a000008z5kh,[ID]a1F5a000008z5km,[IL]a1F5a000008z5kr&TemplateId=a1N5a00000FOmKkEAL&ExcelAutoFitRows=1&DS7=3" 
+               id="AMPE_TMT_Tracker_Excel" 
+               target="_blank">
+           AMPE TMT Tracker - Pipeline (Excel)
+       </apex:outputLink>
+       <br></br>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004QJwfUAG&QueryId=[G1]a1F1H000005yfvK,[H1]a1F1H000005yfvO,[I1]a1F1H000005yg4l,[J1]a1F1H000005yg4q,[K1]a1F1H000005yfvf,[L1]a1F1H000005yfve,[M1]a1F1H000005yfvU,[N1]a1F1H000005yg5t,[O1]a1F1H000005ynR1,[CD]a1F1H000005aT2l,[CC]a1F1H000005aT2q,[CR]a1F1H000005aT2v,[CA]a1F1H000005aT30,[CY]a1F1H000005aT2r,[CZ]a1F1H000005aT35,[CX]a1F1H000005aT3A,[CQ]a1F1H000005aT3F,[CT]a1F1H000005aT3K,[CB]a1F1H000005aT3P,[PR]a1F1H000006xr1c,[PD]a1F1H000006xr1h,[CU]a1F1H000006xsKq&TemplateId=a1N5a00000FOmKjEAL&ExcelAutoFitRows=1&DS7=3" 
+               id="AMPE_TMT_Tracker_Port_Excel" 
+               target="_blank">
+           AMPE TMT Tracker - Portfolio/Cross-Business (Excel)
+       </apex:outputLink>
+       <br></br>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L5a000008pshfEAA&QueryId=[MMP]a1F5a000008NqrS&TemplateId=a1N5a00000FOnSy&ExcelAutoFitRows=1&DS7=3" 
+                id="AMPE_MM_Company_Tracker" 
+                target="_blank">
+            AMPE TMT MM Company Tracker
+        </apex:outputLink>
+        <br></br>
+        <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L5a00000AgPPQEA3&QueryId=[CRG]a1F5a00000Jh5REEAZ%3Fpv0%3DPrivate+Equity+-+CRG,[FIG]a1F5a00000Jh5REEAZ%3Fpv0%3Dprivate+capital+investment,[TMT]a1F5a00000Jh5REEAZ%3Fpv0%3Dprivate+equity+-+tmt,[IND]a1F5a00000Jh5REEAZ%3Fpv0%3DPrivate+Equity+-+Industrials,[HC]a1F5a00000Jh5REEAZ%3Fpv0%3DHealth+Care+PE/Core,[TMTM]a1F5a00000Jh6ysEAB,[TMTS]a1F5a00000Jh6ynEAB,[TMTTS]a1F5a00000Jh6z2EAB&TemplateId=a1N5a00000GhiipEAB&ExcelAutoFitRows=1&DS7=3" 
+                id="TMT_Gold_Silver_Pipeline" 
+                target="_blank">
+            AMPE TMT Gold / Silver Pipeline
+        </apex:outputLink>
+   </div>
+</apex:page>

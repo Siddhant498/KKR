@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_to_Additional_Coverage_User_Names</name>
+        <label>Assign to Additional Coverage User Names</label>
+        <locationX>930</locationX>
+        <locationY>719</locationY>
+        <assignmentItems>
+            <assignToReference>varNewAddCovUsrNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>;</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varNewAddCovUsrNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varNewUserName</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Coverage_Team_Loop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_to_Credit_RM_User_Names</name>
+        <label>Assign to Credit RM User Names</label>
+        <locationX>138</locationX>
+        <locationY>719</locationY>
+        <assignmentItems>
+            <assignToReference>varNewCreditRMUsrNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>;</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varNewCreditRMUsrNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varNewUserName</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varNewRMUsrNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varNewRelationshipManager</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varNewRMRTF</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varNewRelationshipManagerRTF</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Coverage_Team_Loop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_to_Generalist_RM_User_Names</name>
+        <label>Assign to Generalist RM User Names</label>
+        <locationX>402</locationX>
+        <locationY>719</locationY>
+        <assignmentItems>
+            <assignToReference>varNewGenRMUsrNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>;</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varNewGenRMUsrNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varNewUserName</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varNewRMUsrNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varNewRelationshipManager</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varNewRMRTF</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varNewRelationshipManagerRTF</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Coverage_Team_Loop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_to_Real_Estate_RM_User_Names</name>
+        <label>Assign to Real Estate RM User Names</label>
+        <locationX>666</locationX>
+        <locationY>719</locationY>
+        <assignmentItems>
+            <assignToReference>varNewRealEstRMUsrNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>;</stringValue>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varNewRealEstRMUsrNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varNewUserName</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varNewRMUsrNames</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varNewRelationshipManager</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varNewRMRTF</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <elementReference>varNewRelationshipManagerRTF</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Coverage_Team_Loop</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assignment_to_Company_Record_var_fields</name>
+        <label>Assignment to Company Record var fields</label>
+        <locationX>50</locationX>
+        <locationY>995</locationY>
+        <assignmentItems>
+            <assignToReference>varTempTxt</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varNewCreditRMUsrNames</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCompanyRecord.Specialist_RM_Credit__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varCharRemover</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varTempTxt</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varNewGenRMUsrNames</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCompanyRecord.Primary_RM__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varCharRemover</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varTempTxt</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varNewRealEstRMUsrNames</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCompanyRecord.Specialist_RM_RE__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varCharRemover</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varTempTxt</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varNewAddCovUsrNames</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCompanyRecord.Additional_Coverage__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varCharRemover</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varTempTxt</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varNewRMUsrNames</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCompanyRecord.Relationship_Manager__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varCharRemover</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varTempTxt</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varNewRMRTF</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCompanyRecord.Relationship_Manager_RTF__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>varCharRemover</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>varCompanyRecord.Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_Company_Record</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Is_KCS_Institution_Type_not_equal_to_Private_Wealth</name>
+        <label>Is KCS Institution Type not equal to Private Wealth?</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Account.CPGC_Institution_Type__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <stringValue>106218</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Coverage_Team</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Role_Check</name>
+        <label>Role Check?</label>
+        <locationX>666</locationX>
+        <locationY>611</locationY>
+        <defaultConnector>
+            <targetReference>Coverage_Team_Loop</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Credit_RM</name>
+            <conditionLogic>1 AND NOT(2)</conditionLogic>
+            <conditions>
+                <leftValueReference>Coverage_Team_Loop.TeamMemberRole</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Credit RM</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varNewCreditRMUsrNames</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <elementReference>varNewUserName</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_to_Credit_RM_User_Names</targetReference>
+            </connector>
+            <label>Credit RM</label>
+        </rules>
+        <rules>
+            <name>Generalist_RM</name>
+            <conditionLogic>1 AND NOT(2)</conditionLogic>
+            <conditions>
+                <leftValueReference>Coverage_Team_Loop.TeamMemberRole</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Generalist RM</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varNewGenRMUsrNames</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <elementReference>varNewUserName</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_to_Generalist_RM_User_Names</targetReference>
+            </connector>
+            <label>Generalist RM</label>
+        </rules>
+        <rules>
+            <name>Real_Estate_RM</name>
+            <conditionLogic>1 AND NOT(2)</conditionLogic>
+            <conditions>
+                <leftValueReference>Coverage_Team_Loop.TeamMemberRole</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Real Estate RM</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varNewRealEstRMUsrNames</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <elementReference>varNewUserName</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_to_Real_Estate_RM_User_Names</targetReference>
+            </connector>
+            <label>Real Estate RM</label>
+        </rules>
+        <rules>
+            <name>Additional_Coverage</name>
+            <conditionLogic>1 AND NOT(2)</conditionLogic>
+            <conditions>
+                <leftValueReference>Coverage_Team_Loop.TeamMemberRole</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Additional Coverage</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>varNewAddCovUsrNames</leftValueReference>
+                <operator>Contains</operator>
+                <rightValue>
+                    <elementReference>varNewUserName</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_to_Additional_Coverage_User_Names</targetReference>
+            </connector>
+            <label>Additional Coverage</label>
+        </rules>
+    </decisions>
+    <description>Is KCS Institution Type not equal to Private Wealth?:
+Check trigger Record related company&apos;s KCS Institution Type is not Private Wealth.
+
+Get Coverage Team:
+Gets all Coverage Team records of related Company.
+
+Coverage Team Loop:
+Looping through all the Coverage Team records
+
+Role Check?: Check the coverage team record from loop iteration is of Role..
+-&gt; Credit RM: if role is &apos;Credit RM&apos; then add user name to &apos;varNewCreditRMUsrNames&apos;, &apos;varNewRMUsrNames&apos; and &apos;varNewRMRTF&apos; variables.
+-&gt; Generalist RM: if role is &apos;Generalist RM&apos; then add user name to &apos;varNewGenRMUsrNames&apos;, &apos;varNewRMUsrNames&apos; and &apos;varNewRMRTF&apos; variables.
+-&gt; Real Estate RM: if role is &apos;Real Estate RM&apos; then add user name to &apos;varNewRealEstRMUsrNames&apos;, &apos;varNewRMUsrNames&apos; and &apos;varNewRMRTF&apos; variables.
+-&gt; Additional Coverage: if role is &apos;Additional Coverage&apos; then add user name to &apos;varNewAddCovUsrNames&apos;.
+
+Assignment to Company Record var fields:
+Assigning &apos;Triggered Record Company&apos;s Id to a Record Variable &apos;varCompanyRecord&apos;
+Assigning &apos;varNewCreditRMUsrNames&apos; variable to Company variable field &apos;Specialist_RM_Credit__c&apos;
+Assigning &apos;varNewGenRMUsrNames&apos; variable to Company variable field &apos;Primary_RM__c&apos;
+Assigning &apos;varNewRealEstRMUsrNames&apos; variable to Company variable field &apos;Specialist_RM_RE__c&apos;
+Assigning &apos;varNewAddCovUsrNames&apos; variable to Company variable field &apos;Additional_Coverage__c&apos;
+Assigning &apos;varNewRMUsrNames&apos; variable to Company variable field &apos;Relationship_Manager__c&apos;
+Assigning &apos;varNewRMRTF&apos; variable to Company variable field &apos;Relationship_Manager_RTF__c&apos;
+
+Update Company Record:
+Updated the company record variable</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>This Variable Removes Extra character &apos;;&apos; at beginning of the text.</description>
+        <name>varCharRemover</name>
+        <dataType>String</dataType>
+        <expression>IF(BEGINS({!varTempTxt}, &apos;;&apos;), 
+RIGHT({!varTempTxt}, LEN({!varTempTxt})-1),
+{!varTempTxt})</expression>
+    </formulas>
+    <formulas>
+        <name>varNewRelationshipManager</name>
+        <dataType>String</dataType>
+        <expression>IF(CONTAINS({!varNewRMUsrNames}, {!varNewUserName}),&apos;&apos;, &apos;;&apos;+{!varNewUserName})</expression>
+    </formulas>
+    <formulas>
+        <name>varNewRelationshipManagerRTF</name>
+        <dataType>String</dataType>
+        <expression>IF(CONTAINS({!varNewRMRTF}, {!varNewUserName}),&apos;&apos;,
+&apos;;&apos;+&apos;&lt;a href=&quot;&apos;+{!$Label.KCS_Org_Domain}+{!Coverage_Team_Loop.UserId} +&apos;&quot; target=&quot;_self&quot;&gt;&apos;+{!varNewUserName}+&apos;&lt;/a&gt;&apos;)</expression>
+    </formulas>
+    <formulas>
+        <name>varNewUserName</name>
+        <dataType>String</dataType>
+        <expression>{!Coverage_Team_Loop.User.FirstName}+&apos; &apos;+{!Coverage_Team_Loop.User.LastName}</expression>
+    </formulas>
+    <interviewLabel>KCS Coverage Team After Delete Automation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>KCS Coverage Team After Delete Automation</label>
+    <loops>
+        <name>Coverage_Team_Loop</name>
+        <label>Coverage Team Loop</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <collectionReference>Get_Coverage_Team</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Role_Check</targetReference>
+        </nextValueConnector>
+        <noMoreValuesConnector>
+            <targetReference>Assignment_to_Company_Record_var_fields</targetReference>
+        </noMoreValuesConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Coverage_Team</name>
+        <label>Get Coverage Team</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Coverage_Team_Loop</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>AccountId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>AccountTeamMember</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_Company_Record</name>
+        <label>Update Company Record</label>
+        <locationX>50</locationX>
+        <locationY>1103</locationY>
+        <inputReference>varCompanyRecord</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Is_KCS_Institution_Type_not_equal_to_Private_Wealth</targetReference>
+        </connector>
+        <filterFormula>{!$Record.Account.RecordType.DeveloperName} = &apos;CKA&apos;</filterFormula>
+        <object>AccountTeamMember</object>
+        <recordTriggerType>Delete</recordTriggerType>
+        <triggerType>RecordBeforeDelete</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>varCompanyRecord</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <name>varNewAddCovUsrNames</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varNewCreditRMUsrNames</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varNewGenRMUsrNames</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varNewRealEstRMUsrNames</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varNewRMRTF</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varNewRMUsrNames</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varTempTxt</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

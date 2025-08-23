@@ -1,0 +1,218 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader,lightning:actionOverride"
+                access="global" controller="LEX_PartnerMeetingRequest_Ctrl">
+    <ltng:require styles="{!$Resource.commonFundEngineStyling}"/>
+
+    <aura:attribute name="meetingRequest" type="Partner_Meeting_Request__c"/>
+    <aura:attribute name="meetingGroups" type="LEX_PartnerMeetingRequest_Ctrl.MeetingGroupWrapper[]"/>
+    <aura:attribute name="meetingDays" type="LEX_PartnerMeetingRequest_Ctrl.MeetingDayWrapper[]"/>
+
+    <aura:attribute name="dtmIdsJSON" type="String" />
+    <aura:attribute name="dealTeamMembers" type="LEX_PartnerMeetingRequest_Ctrl.PresenterWrapper[]"/>
+    <aura:attribute name="dayOfTheWeek" type="LEX_PartnerMeetingRequest_Ctrl.PicklistEntryWrapper[]"/>
+    <aura:attribute name="dealForeignId" type="String" access="global"/>
+    <aura:attribute name="sObjName" type="String" />
+    <aura:attribute name="editModeStyle" type="String" />
+    <aura:attribute name="showSpinner" type="Boolean" default="false"/>
+    <aura:attribute name="pageIsReady" type="Boolean" default="false"/>
+    <aura:attribute name="errorMessage" type="String"/>
+    <aura:attribute name="lightningOutMsg" type="String"/>
+    <aura:attribute name="profileName" type="String" />
+    <aura:attribute name="meetingRequestName" type="String" />
+    <!-- Check if REEv2 Profiles -->
+    <aura:attribute name="isAdmin" type="Boolean" default="false"/>
+    <aura:attribute name="gaCheckbox" type="Boolean" default="false"/>
+    <aura:attribute name="isPartnerGroupRE" type="Boolean" default="false"/>
+    <aura:attribute name="partnerGroupName" type="Map"/>
+ 
+
+
+    <!-- Search internal contacts -->
+    <aura:attribute name="selectedResults" type="LEX_PartnerMeetingRequest_Ctrl.PresenterWrapper[]"/>
+    <aura:attribute name="filteredResults" type="LEX_PartnerMeetingRequest_Ctrl.PresenterWrapper[]"/>
+    <aura:attribute name="searchResults" type="LEX_PartnerMeetingRequest_Ctrl.PresenterWrapper[]"/>
+    <aura:attribute name="searchResultMsg" type="String"/>
+    <aura:attribute name="searchResultCssClass" type="String"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="change" value="{!v.meetingRequest.Partner_Meeting_Group__c}" action="{!c.onchangeMeetingGroup}"/>
+    
+
+    <aura:if isTrue="{! v.showSpinner }">
+        <lightning:spinner class="slds-align_absolute-center" alternativeText="Loading" size="medium"/>
+    </aura:if>
+
+    <aura:if isTrue="{! v.pageIsReady }">
+        <div style="{! v.editModeStyle }">
+            <aura:if isTrue="{! empty(v.dealForeignId) }">
+                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate slds-align_absolute-center">
+                    <aura:if isTrue="{! v.sObjName == 'CT_PE__Project__c'}">
+                        Partner Meeting Request
+                    </aura:if>
+                    <aura:if isTrue="{! v.sObjName == 'Partner_Meeting_Request__c'}">
+                        {! v.meetingRequest.Name }
+                    </aura:if>
+                </h2>
+                <div id="top-divider" class="slds-has-divider_top slds-m-vertical_large slds-grid_pull-padded-medium"/>
+            </aura:if>
+
+        
+
+            <!-- Error -->
+            <aura:if isTrue="{! not(empty(v.errorMessage)) }">
+                <div class="slds-size_1-of-1 slds-p-bottom_medium">
+                    <div class="slds-notify slds-notify_toast slds-theme_error slds-align_absolute-center">
+                        <span class="slds-assistive-text">error</span>
+                        <h5 class="slds-align_absolute-center">ERROR: {! v.errorMessage }</h5>
+                    </div>
+                </div>
+            </aura:if>
+
+            <div class="slds-button section-header-button slds-section__title-action" style="cursor:default;">
+                <span class="slds-m-left_x-small section-header-title meeting-header">Information</span>
+            </div>
+            <div class="slds-grid slds-wrap slds-p-around_x-small slds-p-bottom_medium">
+
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-bottom_small slds-p-right_x-small">
+                    <lightning:select value="{! v.meetingRequest.Partner_Meeting_Group__c }"
+                                      label="Partner Group" required="true">
+                        <option value="" text="Select one..." />
+                        <aura:iteration items="{! v.meetingGroups }" var="mg">
+                            <option value="{! mg.icmg.Id }" text="{! mg.icmg.Name }"/>
+                        </aura:iteration>
+                    </lightning:select>
+                </div>
+
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-bottom_small slds-p-right_x-small">
+                    <lightning:select value="{! v.meetingRequest.Meeting_Day__c }"
+                                      label="Available Meeting Days (US ET)" required="true">
+                        <option value="" text="Select one..." />
+                        <aura:iteration items="{! v.meetingDays }" var="md">
+                            <aura:if isTrue="{! md.display }">
+                                <option value="{! md.icmd.Id }" text="{! md.label }"
+                                        selected="{! equals(md.icmd.Id, v.meetingRequest.Meeting_Day__c) }"/>
+                            </aura:if>
+                        </aura:iteration>
+                    </lightning:select>
+                </div>
+
+                <aura:if isTrue="{!v.isAdmin}">
+                    <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-bottom_small slds-p-right_x-small">
+                        <lightning:input aura:id="gaContactCheckbox" type="checkbox" label="Include GA Colleagues?" checked="{!v.gaCheckbox}"  onchange="{!c.setGACheckbox}"/>
+                    </div>
+                    <aura:if isTrue="{!v.isPartnerGroupRE}"> 
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-bottom_small slds-p-right_x-small">
+                            <lightning:select label="Day Of the Week"
+                                            value="{! v.meetingRequest.Day_of_the_Week__c }"
+                                            required = "true">
+                                <option value="" text="Select one..." />
+                                <aura:iteration items="{! v.dayOfTheWeek }" var="o">
+                                    <option value="{! o.value }" text="{! o.label }"/>
+                                </aura:iteration>
+                            </lightning:select>
+                        </div>
+                    </aura:if>
+                    <aura:if isTrue="{!v.isPartnerGroupRE}"> 
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-bottom_small slds-p-right_x-small">
+                            <lightning:input label="Equity Check Size"
+                                            value="{! v.meetingRequest.Equity_Check_Size__c }"
+                                            type="number" min="0"
+                                            required = "true"/>
+                        </div>
+                        <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-bottom_small slds-p-right_x-small">
+                            <lightning:input label="Requested DD Budget"
+                                            value="{! v.meetingRequest.Requested_DD_Budget__c }"
+                                            type="number" min="0"
+                                            required = "true"/>
+                        </div>
+                    </aura:if>
+                </aura:if>
+
+                <div class="slds-size_1-of-1 slds-m-bottom_small">
+                    <lightning:textarea value="{! v.meetingRequest.Comments__c }" label="Other Comments"/>
+                </div>
+            </div>
+
+            <!-- Presenters -->
+            <div class="slds-button section-header-button slds-section__title-action" style="cursor:default;">
+                <span class="slds-m-left_x-small section-header-title meeting-header">Presenters</span>
+            </div>
+            <div class="slds-grid slds-wrap slds-p-around_x-small">
+                <aura:iteration items="{! v.selectedResults }" var="result" indexVar="index">
+                    <div class="slds-p-bottom_xx-small slds-p-right_xx-small">
+                        <div class="presenter_success" data-index="{! index }"
+                             onclick="{! c.unselectResult }">
+                            <lightning:card>
+                                <span class="slds-m-left_medium">{! result.presenterName }</span>
+                                <lightning:icon iconName="utility:close" size="xx-small" class="slds-m-horizontal_small"/>
+                            </lightning:card>
+                        </div>
+                    </div>
+                </aura:iteration>
+            </div>
+
+            <span class="slds-m-left_medium" style="color:rgba(112, 66, 112, 1);">
+                Click to add presenters from deal team members or search below
+            </span>
+            <!-- Deal Team Members -->
+            <div class="slds-grid slds-wrap slds-p-around_x-small">
+                <aura:iteration items="{! v.dealTeamMembers }" var="dtm" indexVar="index">
+                    <div class="slds-p-bottom_xx-small slds-p-right_xx-small">
+                        <div class="presenter_neutral" data-index="{! index }" data-origin="dealTeamMembers"
+                             onclick="{! c.selectResult }">
+                            <lightning:card>
+                                <span class="slds-m-horizontal_medium">{! dtm.presenterName }</span>
+                            </lightning:card>
+                        </div>
+                    </div>
+                </aura:iteration>
+            </div>
+
+            <!-- Search Internal Contact -->
+            <div class="slds-size_1-of-1 slds-p-horizontal_x-small">
+                <input type="search" id="search-internal-contact" class="slds-input" value=""
+                       placeholder="Enter text and press 'Enter' to search..."
+                       onkeyup="{! c.onkeyupSearchInternalContact }" />
+                <!-- error message -->
+                <aura:if isTrue="{! not(empty(v.searchResultMsg)) }">
+                    <ui:outputText class="{! v.searchResultCssClass }" value="{! v.searchResultMsg }"/>
+                </aura:if>
+            </div>
+            <div class="slds-grid slds-wrap slds-p-around_x-small slds-m-bottom_medium">
+                <aura:iteration items="{! v.filteredResults }" var="fr" indexVar="index">
+                    <div class="slds-p-bottom_xx-small slds-p-right_xx-small">
+                        <div class="presenter_neutral" data-index="{! index }" data-origin="filteredResults"
+                             onclick="{! c.selectResult }">
+                            <lightning:card>
+                                <span class="slds-m-horizontal_medium">{! fr.presenterName }</span>
+                            </lightning:card>
+                        </div>
+                    </div>
+                </aura:iteration>
+            </div>
+
+            <!-- Footer -->
+            <div class="slds-has-divider_bottom slds-m-vertical_medium slds-grid_pull-padded-medium"/>
+            <div class="slds-size_1-of-1">
+                <button class="{! 'slds-button slds-button_brand slds-float_right slds-m-left_small' + (empty(v.dealForeignId) ? '' : ' slds-m-bottom_medium') }"
+                        style="{!v.showSpinner == true ? 'disabled' : ''}"
+                        onclick="{! c.saveRecord }">
+                    Save
+                </button>
+                <aura:if isTrue="{! empty(v.dealForeignId) }">
+                    <button class="slds-button slds-button_neutral slds-float_right"
+                            onclick="{! c.closeModal }">
+                        Cancel
+                    </button>
+                </aura:if>
+            </div>
+        </div>
+
+        <aura:set attribute="else">
+            <aura:if isTrue="{! !empty(v.lightningOutMsg) }">
+                <div class="slds-align_absolute-center" style="color:#04844b;">
+                    <span>{! v.lightningOutMsg }</span>
+                </div>
+            </aura:if>
+        </aura:set>
+    </aura:if>
+</aura:component>

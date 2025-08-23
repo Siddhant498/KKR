@@ -1,0 +1,5 @@
+<apex:page showHeader="true" sidebar="true" docType="html-5.0">
+    <apex:form >
+        <CT_UI:S1SmartTabs smartLists="Pipeline_CuratedPipeline_AMPE_CRG;Portfolio_CuratedPipeline_AMPE_CRG" manageFor="0"/>
+    </apex:form>
+</apex:page>

@@ -1,0 +1,35 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,lightning:actionOverride,clients:availableForMailAppAppPage,clients:hasItemContext,clients:hasEventContext" access="global"  >
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:attribute name="isFlagEnabled" type="Boolean" default="true" />
+    <aura:attribute name="isCreate" type="Boolean" default="true" />
+    <aura:attribute name="a_messageBody_Str" type="string" />
+    <aura:attribute name="a_subject_Str" type="string" />
+    <aura:attribute name="a_dates_Str" type="String" />
+    <aura:attribute name="a_dates_Str_End" type="String" />
+    <aura:attribute name="a_people_Str" type="Object" />
+    <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 90rem !important;
+        width:100% !important;
+        }
+    </aura:html>
+    <aura:if isTrue="{!v.isCreate}">
+        <div style="display: flex; flex-direction: column; height: 100%;width: 100%">
+            <c:kCSMeetingNotes recordId="{!v.recordId}" 
+                               outlookFlag="{!v.isFlagEnabled}"
+                               messageMeetingDetails="{!v.a_messageBody_Str}"
+                               subjectOutlook="{!v.a_subject_Str}" 
+                               aDatesStr="{!v.a_dates_Str}"
+                               aDatesStrEnd="{!v.a_dates_Str_End}"
+                               attendees="{!v.a_people_Str}"
+                               onpassrecordid="{!c.handlePassRecordId}"></c:kCSMeetingNotes>
+        </div>
+    </aura:if>
+    <aura:if isTrue="{!!v.isCreate}">
+        <div style="display: flex; flex-direction: column; height: 100%;width: 100%">
+            <c:kcsEditMeetingNotes recordId="{!v.recordId}"
+                                   outlookFlag="{!v.isFlagEnabled}"></c:kcsEditMeetingNotes>
+        </div>
+    </aura:if>
+    
+</aura:component>

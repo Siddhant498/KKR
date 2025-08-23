@@ -1,0 +1,118 @@
+<aura:component controller="BulkPermissionClone_Controller" implements="force:hasRecordId,force:lightningQuickActionWithoutHeader" description="Component for cloning permissions using bulk action">
+
+    <aura:attribute name="name" type="String" default="BulkPermissionClone" />
+    <aura:attribute name="showErrors" type="Boolean" default="false" />
+    <aura:attribute name="errorMessages" type="String[]" />
+    <aura:attribute name="record" type="SObject" />
+    <aura:attribute name="customSetting" type="CT_UI__SmartTransfer__c" />
+    <aura:attribute name="smartWidgetNames" type="String[]" />
+    <!-- PRIVATE ATTRIBUTES -->
+    <aura:attribute name="missingWidgetValueMap" type="Map" access="private"
+                    description="Map of SmartWidget's componentId that have not provide their value"/>
+    <aura:attribute name="smartWidgetAuraId" type="String" access="private" default="smart-widget"
+                    description="AuraId of the SmartWidget to be rendered"/>
+    <aura:attribute name="autocompleteMap" type="Map" access="private"
+                    description="Map of AutoCompleteWrapper"/>
+    <aura:attribute name="additionalBottomSpace" type="String" access="private" default="0"
+                    description="Originally used to fix styling issue of dropdown autocomplete search results"/>
+
+    <!-- REGISTER EVENT -->
+    <aura:registerEvent name="smartEvent" type="CT_UI:SmartEvent"/>
+
+    <!-- HANDLE EVENTS -->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler event="CT_UI:SmartEvent" action="{!c.handleSmartEvent}"/>
+
+    <aura:html tag="style">
+        .cuf-content {
+        padding: 0 0rem !important;
+        }
+        .slds-p-around--medium {
+        padding: 0rem !important;
+        }
+        .slds-modal__content{
+        overflow-y:hidden !important;
+        height:unset !important;
+        max-height:unset !important;
+        }
+    </aura:html>
+
+    <!-- MODEL HEADER -->
+    <header class="modal-header slds-modal__header slds-size_1-of-1">
+        <h2 class="slds-text-heading--medium">{!v.customSetting.CT_UI__Label__c}</h2>
+    </header>
+
+    <!-- MODEL BODY -->
+    <div class="adder-modal-body">
+        <!-- DISPLAY ERRORS -->
+        <aura:if isTrue="{! v.showErrors }">
+            <div class="slds-size_1-of-1 slds-p-around_medium">
+                <div class="slds-theme_error slds-box slds-box_xx-small" >
+                    <div class="container">
+                        <div class="panel-header slds-float_right slds-p-around_xx-small"
+                             style="cursor: pointer;" onclick="{! c.closeErrorPanel }">
+                            <lightning:icon iconName="utility:close" variant="inverse" size="small"/>
+                        </div>
+                        <div class="panel-content">
+                            <div class="inlineEdit forcePageError">
+                                <div class="genericNotification slds-text-align_left">
+                        <span class="genericError">
+                            Review the following errors
+                        </span>
+                                </div>
+                                <ul class="errorsList">
+                                    <aura:iteration items="{! v.errorMessages }" var="errorMsg">
+                                        <li>{! errorMsg }</li>
+                                    </aura:iteration>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="panel-footer">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aura:if>
+
+        <aura:if isTrue="{!v.customSetting.CT_UI__Header_Info__c!=null}">
+            <div class=" slds-p-around_medium">
+                <div class="slds-notify slds-notify_alert" role="alert">
+                    <span class="slds-assistive-text">info</span>
+                    <lightning:icon iconName="utility:info" size="small" />
+                    <h2>{!v.customSetting.CT_UI__Header_Info__c}</h2>
+                </div>
+            </div>
+        </aura:if>
+
+        <!-- DISPLAY CLONE SOURCE -->
+        <div class="slds-p-horizontal_medium slds-p-top_medium">
+            <div class="slds-form-element slds-form-element_stacked slds-p-around_medium">
+                <label class="slds-form-element__label" for="clone-from">Clone From</label>
+                <div class="slds-form-element__control" id="clone-from">
+                    <lightning:formattedText value="{!v.record.Name}"/>
+                </div>
+            </div>
+        </div>
+
+        <!-- DISPLAY CLONE TARGET -->
+        <aura:iteration items="{!v.smartWidgetNames}" var="swName">
+            <CT_UI:SmartWidget aura:id="{!v.smartWidgetAuraId}"
+                               smartAdderName="{!v.name}"
+                               smartWidgetNames="{!swName}"
+                               isSmartAdder="true" />
+        </aura:iteration>
+
+        <aura:if isTrue="{! not(empty(v.additionalBottomSpace)) }">
+            <div style="{! 'height:' + v.additionalBottomSpace + ';'}" />
+        </aura:if>
+
+    </div>
+
+    <!-- MODEL FOOTER -->
+    <div class="modal-footer slds-modal__footer slds-size_1-of-1">
+        <div class="forceChangeRecordTypeFooter">
+            <lightning:button variant="Neutral" class="slds-button" label="Cancel" onclick="{!c.handleClose}"/>
+            <lightning:button variant="brand" class="slds-button" label="{!if(v.customSetting.Name=='Contact Permission Clone', 'Clone', 'Save')}" onclick="{!c.handleSave}"/>
+        </div>
+    </div>
+</aura:component>

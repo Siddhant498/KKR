@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <environments>Default</environments>
+    <interviewLabel>Deal Flow - Before Update - FIG Sector Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Deal Flow - Before Update - FIG Sector Update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Sector_FIGv2</name>
+        <label>Update Sector (FIG)</label>
+        <locationX>176</locationX>
+        <locationY>335</locationY>
+        <inputAssignments>
+            <field>Sector_FIG__c</field>
+            <value>
+                <elementReference>$Record.CT_PE__Sector__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Sector_FIGv2</targetReference>
+        </connector>
+        <filterLogic>1 AND NOT(2) AND 3</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>0121H000001NDP8QAO</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>BU__c</field>
+            <operator>Contains</operator>
+            <value>
+                <stringValue>NGT</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Industry_Team__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>FIG</stringValue>
+            </value>
+        </filters>
+        <object>CT_PE__Project__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

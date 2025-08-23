@@ -1,0 +1,31 @@
+.THIS .slds-file-selector{
+    display: flex;
+}
+.THIS .slds-file-selector__dropzone{
+    height: 100px;
+    width: -webkit-fill-available;
+    display: flex;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+    margin: auto;
+}
+
+.THIS .slds-file-selector__dropzone slot {
+    height: 100%;
+    width: 100%;
+}
+
+.THIS .slds-file-selector__dropzone slot label {
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    width: 225px;
+}
+
+.THIS .slds-file-selector__dropzone .slds-file-selector__text{ /*the right label*/
+    font-size: 100%;
+}

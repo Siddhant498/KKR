@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>myRule_1</name>
+        <label>Interest Level updates</label>
+        <locationX>182</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>myRule_4</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Interest Level updates false</defaultConnectorLabel>
+        <rules>
+            <name>Interest_Level_updates</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Interest_Level__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_1_A1</targetReference>
+            </connector>
+            <label>Interest Level updates</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>myRule_4</name>
+        <label>Ownership updates</label>
+        <locationX>182</locationX>
+        <locationY>947</locationY>
+        <defaultConnectorLabel>Ownership updates false</defaultConnectorLabel>
+        <rules>
+            <name>Ownership_updates</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Ownership__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>myRule_4_A1</targetReference>
+            </connector>
+            <label>Ownership updates</label>
+        </rules>
+    </decisions>
+    <description>Update Deal from Company - Interest Level and Ownership process using multiple criteria.</description>
+    <environments>Default</environments>
+    <interviewLabel>Update Deal from Company - Interest Level and Ownership {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Update Deal from Company - Interest Level and Ownership</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>myRule_1_A1</name>
+        <label>Update ED deals</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>myRule_1_A2</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Deal_Stage__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Early Diligence</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>IL_Eur__c</field>
+            <value>
+                <elementReference>$Record.Interest_Level__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.CT_PE__Projects__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_1_A2</name>
+        <label>Update FRB Deals</label>
+        <locationX>50</locationX>
+        <locationY>539</locationY>
+        <connector>
+            <targetReference>myRule_1_A3</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Deal_Stage__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>First Round Bids</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>IL_Eur__c</field>
+            <value>
+                <elementReference>$Record.Interest_Level__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.CT_PE__Projects__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_1_A3</name>
+        <label>Update BB Deals</label>
+        <locationX>50</locationX>
+        <locationY>647</locationY>
+        <connector>
+            <targetReference>myRule_1_A4</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Deal_Stage__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Binding Bids</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>IL_Eur__c</field>
+            <value>
+                <elementReference>$Record.Interest_Level__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.CT_PE__Projects__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_1_A4</name>
+        <label>Update On Hold Deals</label>
+        <locationX>50</locationX>
+        <locationY>755</locationY>
+        <connector>
+            <targetReference>myRule_4</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Deal_Stage__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>On Hold</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>IL_Eur__c</field>
+            <value>
+                <elementReference>$Record.Interest_Level__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.CT_PE__Projects__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_4_A1</name>
+        <label>Update ED Deals</label>
+        <locationX>50</locationX>
+        <locationY>1055</locationY>
+        <connector>
+            <targetReference>myRule_4_A2</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Deal_Stage__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Early Diligence</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Ownership_Eur__c</field>
+            <value>
+                <elementReference>$Record.Ownership__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.CT_PE__Projects__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_4_A2</name>
+        <label>Update FRB deals</label>
+        <locationX>50</locationX>
+        <locationY>1163</locationY>
+        <connector>
+            <targetReference>myRule_4_A3</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Deal_Stage__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>First Round Bids</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Ownership_Eur__c</field>
+            <value>
+                <elementReference>$Record.Ownership__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.CT_PE__Projects__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_4_A3</name>
+        <label>Update BB deals</label>
+        <locationX>50</locationX>
+        <locationY>1271</locationY>
+        <connector>
+            <targetReference>myRule_4_A4</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Deal_Stage__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Binding Bids</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Ownership_Eur__c</field>
+            <value>
+                <elementReference>$Record.Ownership__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.CT_PE__Projects__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>myRule_4_A4</name>
+        <label>Update On Hold deals</label>
+        <locationX>50</locationX>
+        <locationY>1379</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Deal_Stage__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>On Hold</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Ownership_Eur__c</field>
+            <value>
+                <elementReference>$Record.Ownership__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.CT_PE__Projects__r</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>myRule_1</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>0121H000001NDOrQAO</stringValue>
+            </value>
+        </filters>
+        <object>Account</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

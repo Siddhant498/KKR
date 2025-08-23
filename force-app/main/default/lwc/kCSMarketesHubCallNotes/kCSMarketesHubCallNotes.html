@@ -1,0 +1,25 @@
+<template>
+    <lightning-card title="Markets Hub Call Notes" icon-name="custom:custom63">
+        <template if:true={recordsToDisplay.length}>
+            <div style="height:300px">
+            <lightning-datatable
+                key-field="Id"
+                data={recordsToDisplay}
+                columns={columns}
+                hide-checkbox-column="true"
+                onloadmore={handleLoadMore}
+                enable-infinite-loading
+                is-loading={isLoading}
+                show-row-number-column="true"
+                load-more-offset="10">
+            </lightning-datatable>
+            </div>
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading"></lightning-spinner>
+            </template>
+        </template>
+        <template if:true={error}>
+            <p style="color: black; font-size: 16px; text-align: center; padding: 20px;">{error}</p>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,100 @@
+trigger CampaignPermissionType_Trigger on Campaign_Permission_Type__c (before insert, before update, before delete, after insert, after update, after delete) {
+    //=========================================================================
+    // FEATURE SUPPORT
+    //=========================================================================
+    private static final String FEATURE_ALL = 'CampaignPT.Trigger';
+    private static final String FEATURE_SCHEDULING = 'CampaignPT.Scheduling';
+    private static final String FEATURE_UPDATE_CAMPAIGN_GENERATE_CONTACT_STATUS = 'CampaignPT.GenConStatus';
+    private static final String FEATURE_ROLLUP_RULE = 'CampaignPT.Trigger.RollupRule';
+    private static final String FEATURE_ROLLUP_RULE_PARENT = 'CampaignPT.Trigger.RollupRuleParent';
+    private static final String FEATURE_SHADOW_RULE = 'CampaignPT.Trigger.ShadowRule';
+    private static final String FEATURE_SHADOW_OBJECT_RULE = 'CampaignPT.Trigger.ShadowObjectRule';
+    private static final String FEATURE_LIMIT_ROLLUP_REPROCESSING = 'CampaignPT.Trigger.AdvRollup';
+
+    private static final String FEATURE_TRIGGER_BI = 'CampaignPT.Trigger.BI';
+    private static final String FEATURE_TRIGGER_AI = 'CampaignPT.Trigger.AI';
+    private static final String FEATURE_TRIGGER_BU = 'CampaignPT.Trigger.BU';
+    private static final String FEATURE_TRIGGER_AU = 'CampaignPT.Trigger.AU';
+    private static final String FEATURE_TRIGGER_BD = 'CampaignPT.Trigger.BD';
+    private static final String FEATURE_TRIGGER_AD = 'CampaignPT.Trigger.AD';
+
+    private static final String FEATURE_TRIGGER_BU_RECURSE = 'CampaignPT.Trigger.BU.BR';
+    private static final String FEATURE_TRIGGER_AU_RECURSE = 'CampaignPT.Trigger.AU.BR';
+
+    private String sObjName;
+    if (Trigger.new != null)
+        sObjName = CT_UI.Common_Schema.getObjectNameFromSObject(Trigger.new.get(0));
+    else
+        sObjName = CT_UI.Common_Schema.getObjectNameFromSObject(Trigger.old.get(0));
+
+    if (!CT_UI.Common_Feature.isEnabled(FEATURE_ALL)) return;
+
+    CT_PE.Trigger_Rollup_Handler rollupHandler = new CT_PE.Trigger_Rollup_Handler();
+    CT_PE.Trigger_Shadow_Handler shadowHandler = new CT_PE.Trigger_Shadow_Handler();
+    CT_PE.Trigger_Shadow_Object_Handler shadowObjHandler = new CT_PE.Trigger_Shadow_Object_Handler();
+    CampaignPermissionTypeHandler objHandler = new CampaignPermissionTypeHandler();
+
+    //=========================================================================
+    // INSERT
+    //=========================================================================
+    if (Trigger.isInsert) {
+        if (Trigger.isBefore && CT_UI.Common_Feature.isEnabled(FEATURE_TRIGGER_BI)) {
+            if (CT_UI.Common_Feature.isEnabled(FEATURE_SHADOW_RULE)){
+                shadowHandler.createShadow(Trigger.new);
+            }
+        } else if (Trigger.isAfter && CT_UI.Common_Feature.isEnabled(FEATURE_TRIGGER_AI)) {
+            if (CT_UI.Common_Feature.isEnabled(FEATURE_ROLLUP_RULE_PARENT)) {
+                rollupHandler.forceParentRollup(Trigger.newMap, sObjName);
+            }
+            if (CT_UI.Common_Feature.isEnabled(FEATURE_SHADOW_OBJECT_RULE)) {
+                shadowObjHandler.processShadowObjectRule(Trigger.old, Trigger.new);
+            }
+            if(CT_UI.Common_Feature.isEnabled(FEATURE_UPDATE_CAMPAIGN_GENERATE_CONTACT_STATUS)) {
+                objHandler.updateCampaignGenerateContactStatus(Trigger.new);
+            }
+        }
+    }
+
+    //=========================================================================
+    // UPDATE
+    //=========================================================================
+    if (Trigger.isUpdate) {
+        if (Trigger.isBefore && CT_UI.Common_Feature.isEnabled(FEATURE_TRIGGER_BU) && !CT_PE.Trigger_Recursion_Handler.hasTriggerRun(FEATURE_TRIGGER_BU_RECURSE)) {
+            if (CT_UI.Common_Feature.isEnabled(FEATURE_SHADOW_RULE)){
+                shadowHandler.createShadow(Trigger.new);
+            }
+            CT_PE.Trigger_Recursion_Handler.triggerRan(FEATURE_TRIGGER_BU_RECURSE);
+        } else if (Trigger.isAfter && CT_UI.Common_Feature.isEnabled(FEATURE_TRIGGER_AU) && !CT_PE.Trigger_Recursion_Handler.hasTriggerRun(FEATURE_TRIGGER_AU_RECURSE)) {
+            if(CT_UI.Common_Feature.isEnabled(FEATURE_LIMIT_ROLLUP_REPROCESSING, false)) {
+                rollupHandler.checkParentRollup(Trigger.newMap, Trigger.oldMap, sObjName);
+            } else {
+                rollupHandler.forceParentRollup(Trigger.newMap, sObjName);
+            }
+            if (CT_UI.Common_Feature.isEnabled(FEATURE_SHADOW_OBJECT_RULE)) {
+                shadowObjHandler.processShadowObjectRule(Trigger.old, Trigger.new);
+            }
+            if(CT_UI.Common_Feature.isEnabled(FEATURE_UPDATE_CAMPAIGN_GENERATE_CONTACT_STATUS)) {
+                objHandler.updateCampaignGenerateContactStatus(Trigger.new);
+            }
+            CT_PE.Trigger_Recursion_Handler.triggerRan(FEATURE_TRIGGER_AU_RECURSE);
+        }
+    }
+
+    //=========================================================================
+    // DELETE
+    //=========================================================================
+    if (Trigger.isDelete) {
+        if (Trigger.isBefore && CT_UI.Common_Feature.isEnabled(FEATURE_TRIGGER_BD)) {
+            if (CT_UI.Common_Feature.isEnabled(FEATURE_SHADOW_OBJECT_RULE)) {
+                shadowObjHandler.processShadowObjectRule(Trigger.old, Trigger.new);
+            }
+        } else if (Trigger.isAfter && CT_UI.Common_Feature.isEnabled(FEATURE_TRIGGER_AD)) {
+            if (CT_UI.Common_Feature.isEnabled(FEATURE_ROLLUP_RULE_PARENT)){
+                rollupHandler.forceParentRollup(Trigger.oldMap, sObjName);
+            }
+            if(CT_UI.Common_Feature.isEnabled(FEATURE_UPDATE_CAMPAIGN_GENERATE_CONTACT_STATUS)) {
+                objHandler.updateCampaignGenerateContactStatus(Trigger.old);
+            }
+        }
+    }
+}

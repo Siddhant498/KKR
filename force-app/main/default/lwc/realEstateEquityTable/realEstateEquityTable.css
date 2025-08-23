@@ -1,0 +1,23 @@
+.approver-btn {
+    margin: 5px;
+    border-radius: 50px;
+    background-color: grey;
+    color: white;
+    padding: 5px 10px;
+}
+.approver-btn.success {
+    background-color: green;
+}
+.spinner-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.6);
+            z-index: 9000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.25rem;
+        }

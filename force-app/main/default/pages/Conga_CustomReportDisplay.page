@@ -1,0 +1,47 @@
+<apex:page sidebar="false" showHeader="false">
+    <apex:includeScript value="{!URLFOR($Resource.CT_UI__UI_Resources_V2, 'jquery/jquery-1.12.4.min.js')}" />
+    <div style="background-color:transparent;text-align:center;">
+        <span style="font-size:16px;margin-bottom:5px;">
+            Please wait while your conga report is generating.
+        </span>
+        <br/>
+        <br/>
+        <image id="loadingImage" src="" style="display:none;"/>
+    </div>
+    
+    <div style="display:none;">
+        <iframe id="reportIframe" src="" width="355" height="200"/>
+    </div>
+    
+    <script>
+        if(typeof j$ == "undefined"){
+            var j$ = jQuery.noConflict();
+        }
+        
+        j$(document).ready(function(){
+            var urlParams = getUrlVars();
+            console.log(urlParams);
+            
+            loadingImage
+            var reportURL = urlParams['reportURL'];
+            reportURL = decodeURIComponent((reportURL + '').replace(/\+/g, '%20'));
+            j$('#reportIframe').prop('src',reportURL);
+            
+            var imageURL = urlParams['imageURL'];
+            imageURL = decodeURIComponent((imageURL + '').replace(/\+/g, '%20'));
+            j$('#loadingImage').prop('src',imageURL).width('355px').height('200px').show();
+        });
+           
+        //from: https://html-online.com/articles/get-url-parameters-javascript/
+        function getUrlVars() {
+            var vars = {};
+            var parts = window.location.href.replace(/[?&]+([^=&]+)=([^&]*)/gi, function(m,key,value) {
+                vars[key] = value;
+            });
+            return vars;
+        }
+    </script>
+    <style>
+        html,body{background-color: #eee}
+    </style>
+</apex:page>

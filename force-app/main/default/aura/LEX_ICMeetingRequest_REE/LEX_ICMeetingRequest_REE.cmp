@@ -1,0 +1,324 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId,force:lightningQuickActionWithoutHeader,lightning:actionOverride"
+                access="global" controller="LEX_ICMeetingRequest_REE_Ctrl">
+    <ltng:require styles="{!$Resource.commonStyling}"/>
+    
+    <aura:attribute name="meetingRequest" type="IC_Meeting_Request__c"/>
+    <aura:attribute name="meetingGroups" type="LEX_ICMeetingRequest_REE_Ctrl.MeetingGroupWrapper[]"/>
+    <aura:attribute name="meetingDays" type="LEX_ICMeetingRequest_REE_Ctrl.MeetingDayWrapper[]"/>
+    <aura:attribute name="selectedMeetingGroups" type="String[]" default="[]" />
+    <aura:attribute name="timeRequestedOptions" type="LEX_ICMeetingRequest_REE_Ctrl.PicklistEntryWrapper[]"/>
+    <aura:attribute name="countrySubCommitteeOptions" type="LEX_ICMeetingRequest_REE_Ctrl.PicklistEntryWrapper[]"/>
+    <aura:attribute name="requestReasonRequired" type="Boolean" default="false"/>
+    <aura:attribute name="adhoc" type="Boolean" default="false"/>
+    <aura:attribute name="gaCheckbox" type="Boolean" default="false"/>
+    <aura:attribute name="requireField" type="Boolean" default="false"/>
+ 
+    
+    <aura:attribute name="dtmIdsJSON" type="String" />
+    <aura:attribute name="dealTeamMembers" type="LEX_ICMeetingRequest_REE_Ctrl.PresenterWrapper[]"/>
+    <aura:attribute name="dealForeignId" type="String" access="global"/>
+    <aura:attribute name="sObjName" type="String" />
+    <aura:attribute name="editModeStyle" type="String" />
+    <aura:attribute name="showSpinner" type="Boolean" default="true"/>
+    <aura:attribute name="pageIsReady" type="Boolean" default="false"/>
+    <aura:attribute name="errorMessage" type="String"/>
+    <aura:attribute name="lightningOutMsg" type="String"/>
+    <aura:attribute access="public" name="Industry" type="String" />
+    <aura:attribute name="recordId" type="Id" />
+    
+   
+
+    
+    <!-- Search internal contacts -->
+    <aura:attribute name="selectedResults" type="LEX_ICMeetingRequest_REE_Ctrl.PresenterWrapper[]"/>
+    <aura:attribute name="filteredResults" type="LEX_ICMeetingRequest_REE_Ctrl.PresenterWrapper[]"/>
+    <aura:attribute name="searchResults" type="LEX_ICMeetingRequest_REE_Ctrl.PresenterWrapper[]"/>
+    <aura:attribute name="searchResultMsg" type="String"/>
+    <aura:attribute name="searchResultCssClass" type="String"/>
+
+    
+    <aura:attribute name="gaContacts" type="Contact[]" />
+
+    <!-- Search internal contacts for Other-->
+    <aura:attribute name="selectedResultsOther" type="LEX_ICMeetingRequest_REE_Ctrl.PresenterWrapper[]"/>
+    <aura:attribute name="filteredResultsOther" type="LEX_ICMeetingRequest_REE_Ctrl.PresenterWrapper[]"/>
+    <aura:attribute name="searchResultsOther" type="LEX_ICMeetingRequest_REE_Ctrl.PresenterWrapper[]"/>
+    <aura:attribute name="searchResultMsgOther" type="String"/>
+    <aura:attribute name="searchResultCssClassOther" type="String"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="change" value="{!v.meetingRequest.Time_Requested__c}" action="{!c.onchangeTimeRequested}"/>
+    <aura:handler name="change" value="{!v.meetingRequest.IC_Meeting_Group__c}" action="{!c.onchangeMeetingGroup}"/>
+    <aura:handler name="xnOptionsEvent" event="c:GICS_Event" action="{!c.processXNEvent}"/>
+    
+    <aura:attribute access="private" name="currentTags" type="String[]" />
+    <aura:attribute access="private" name="currentFilterValue" type="String" />
+    <aura:attribute name="GICSRendered" type="Boolean" default="false"/>
+
+    
+    <aura:if isTrue="{! v.showSpinner }">
+        <lightning:spinner class="slds-align_absolute-center" alternativeText="Loading" size="medium"/>
+    </aura:if>
+    
+    <aura:if isTrue="{! v.pageIsReady }">
+        <div style="{! v.editModeStyle }">
+            <aura:if isTrue="{! empty(v.dealForeignId) }">
+                <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate slds-align_absolute-center">
+                    <aura:if isTrue="{! v.sObjName == 'CT_PE__Project__c'}">
+                        IC Meeting Request
+                    </aura:if>
+                    <aura:if isTrue="{! v.sObjName == 'IC_Meeting_Request__c'}">
+                        {! v.meetingRequest.Name }
+                    </aura:if>
+                </h2>
+                <div id="top-divider" class="slds-has-divider_top slds-m-vertical_large slds-grid_pull-padded-medium"/>
+            </aura:if>
+            
+            <!-- Error -->
+            <aura:if isTrue="{! not(empty(v.errorMessage)) }">
+                <div class="slds-size_1-of-1 slds-p-bottom_medium">
+                    <div class="slds-notify slds-notify_toast slds-theme_error slds-align_absolute-center">
+                        <span class="slds-assistive-text">error</span>
+                        <h5 class="slds-align_absolute-center">ERROR: {! v.errorMessage }</h5>
+                    </div>
+                </div>
+            </aura:if>
+            <div class="slds-box slds-theme_success slds-theme_alert-texture">
+                <div class="slds-align_absolute-center slds-text-heading_medium">Deadline for IC Requests</div>
+                    <p class="slds-align_absolute-center slds-m-top_x-small">Thursdays at 2pm CA / 5pm NY / 10pm UK / Fridays at 5am HK</p>
+                    <p class="slds-text-align_center slds-m-top_x-small"><i>Please note that Friday ICs will be taking place on Thursdays from Memorial Day through Labor Day</i></p>
+            </div>
+            <br/>
+            <div class="slds-button section-header-button slds-section__title-action" style="cursor:default;">
+                <span class="slds-m-left_x-small section-header-title meeting-header">Information</span>
+            </div>
+            <div class="slds-grid slds-wrap slds-p-around_x-small slds-p-bottom_medium">
+                <div class="slds-size_1-of-1 slds-m-bottom_small">
+                    <label class="slds-form-element__label" style="margin:0;padding:0;">
+                        <abbr class="slds-required" title="required">*</abbr>ICs
+                    </label>
+                    <div class="slds-grid slds-wrap">
+                        <aura:iteration items="{! v.meetingGroups }" var="mg" indexVar="index">
+                            <lightning:button variant="neutral" value="{! index }"
+                                              class="{! 'slds-m-right_xx-small slds-m-bottom_xx-small meeting-group-btn'
+                                                     + (mg.selected ? ' selected' : '')
+                                                     + (equals(mg.icmg.Id, v.meetingRequest.IC_Meeting_Group__c) ? ' primary-meeting-group' : '') }"
+                                              onclick="{! c.toggleMeetingGroup }">
+                                {! mg.icmg.Name }
+                                <aura:if isTrue="{! mg.selected }">
+                                    <lightning:icon iconName="utility:close" size="xx-small" class="slds-m-left_x-small"/>
+                                </aura:if>
+                            </lightning:button>
+                        </aura:iteration>
+                    </div>
+                </div>
+                
+                <div class="slds-size_1-of-1 slds-max-small-size_1-of-1 slds-m-bottom_small slds-p-right_x-small">
+                    <lightning:input aura:id="gaContactCheckbox" type="checkbox" label="Include GA Colleagues?" checked="{!v.gaCheckbox}" onchange="{!c.callGAHelper}"/>
+                </div>
+               
+                
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-bottom_small slds-p-right_x-small">
+                    <lightning:select value="{! v.meetingRequest.IC_Meeting_Group__c }"
+                                      label="Primary IC Group" required="true" >
+                        <option value="" text="Select one..." />
+                        <aura:iteration items="{! v.meetingGroups }" var="mg">
+                            <aura:if isTrue="{! mg.selected }">
+                                <option value="{! mg.icmg.Id }" text="{! mg.icmg.Name }"
+                                        selected="{! equals(mg.icmg.Id, v.meetingRequest.IC_Meeting_Group__c) }"/>
+                            </aura:if>
+                        </aura:iteration>
+                    </lightning:select>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-bottom_small slds-p-right_x-small">
+                    <lightning:select value="{! v.meetingRequest.IC_Meeting_Day__c }"
+                                      label="Available Meeting Days (US ET)" required="true">
+                        <option value="" text="Select one..." />
+                        <aura:iteration items="{! v.meetingDays }" var="md">
+                            <aura:if isTrue="{! md.display }">
+                                <option value="{! md.icmd.Id }" text="{! md.label }"
+                                        selected="{! equals(md.icmd.Id, v.meetingRequest.IC_Meeting_Day__c) }"/>
+                            </aura:if>
+                        </aura:iteration>
+                    </lightning:select>
+                </div>
+
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-bottom_small slds-p-right_x-small">
+                    <lightning:input label="Equity Check Size"
+                                     value="{! v.meetingRequest.Equity_Check_Size__c }"
+                                     type="number" min="0"
+                                     required = "true"/>
+                </div>
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-bottom_small slds-p-right_x-small">
+                    <lightning:input label="Requested DD Budget"
+                                     value="{! v.meetingRequest.Requested_DD_Budget__c }"
+                                     type="number" min="0"
+                                     required = "true"/>
+                </div>
+            
+                <aura:if isTrue="{! v.requireField }">
+                    <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-bottom_small slds-p-right_x-small">
+                        <lightning:select value="{! v.meetingRequest.Country_Sub_Committee__c }" label="Country Sub-Committee" required="{! v.requireField }"> 
+                            <aura:iteration items="{! v.countrySubCommitteeOptions }" var="c">
+                                <option value="{! c.value }" text="{! c.label }"/>
+                            </aura:iteration>
+                        </lightning:select>
+                    </div>
+                </aura:if>            
+                
+                <div class="slds-size_1-of-2 slds-max-small-size_1-of-1 slds-m-bottom_small slds-p-right_x-small">
+                    <lightning:select value="{! v.meetingRequest.Time_Requested__c }" label="Time Requested">
+                        <aura:iteration items="{! v.timeRequestedOptions }" var="o">
+                            <option value="{! o.value }" text="{! o.label }"/>
+                        </aura:iteration>
+                    </lightning:select>
+                </div>
+                
+                <div class="slds-size_1-of-1 slds-m-bottom_small">
+                    <lightning:textarea value="{! v.meetingRequest.Time_Requested_Reason__c }"
+                                        label="Time Requested - Reason" type="text"
+                                        required="{! v.requestReasonRequired }"/>
+                </div>
+                
+                <div class="slds-size_1-of-1 slds-m-bottom_small">
+                    <lightning:textarea value="{! v.meetingRequest.Comments__c }" label="Other Comments"/>
+                </div>
+            </div>
+            
+            <!-- Presenters -->
+            <div class="slds-button section-header-button slds-section__title-action" style="cursor:default;">
+                <span class="slds-m-left_x-small section-header-title meeting-header">Presenters</span>
+            </div>
+            <div class="slds-grid slds-wrap slds-p-around_x-small">
+                <aura:iteration items="{! v.selectedResults }" var="result" indexVar="index">
+                    <div class="slds-p-bottom_xx-small slds-p-right_xx-small">
+                        <div class="presenter_success" data-index="{! index }"
+                             onclick="{! c.unselectResult }">
+                            <lightning:card>
+                                <span class="slds-m-left_medium">{! result.presenterName }</span>
+                                <lightning:icon iconName="utility:close" size="xx-small" class="slds-m-horizontal_small"/>
+                            </lightning:card>
+                        </div>
+                    </div>
+                </aura:iteration>
+            </div>
+            
+            <span class="slds-m-left_medium" style="color:rgba(112, 66, 112, 1);">
+                Click to add presenters from deal team members or search below
+            </span>
+            <!-- Deal Team Members -->
+            <div class="slds-grid slds-wrap slds-p-around_x-small">
+                <aura:iteration items="{! v.dealTeamMembers }" var="dtm" indexVar="index">
+                    <div class="slds-p-bottom_xx-small slds-p-right_xx-small">
+                        <div class="presenter_neutral" data-index="{! index }" data-origin="dealTeamMembers"
+                             onclick="{! c.selectResult }">
+                            <lightning:card>
+                                <span class="slds-m-horizontal_medium">{! dtm.presenterName }</span>
+                            </lightning:card>
+                        </div>
+                    </div>
+                </aura:iteration>
+            </div>
+            
+            <!-- Search Internal Contact -->
+            <div class="slds-size_1-of-1 slds-p-horizontal_x-small">
+                <input type="search" id="search-internal-contact" class="slds-input" value=""
+                       placeholder="Enter text and press 'Enter' to search..."
+                       onkeyup="{! c.onkeyupSearchInternalContact }" />
+                <!-- error message -->
+                <aura:if isTrue="{! not(empty(v.searchResultMsg)) }">
+                    <ui:outputText class="{! v.searchResultCssClass }" value="{! v.searchResultMsg }"/>
+                </aura:if>
+            </div>
+            <div class="slds-grid slds-wrap slds-p-around_x-small slds-m-bottom_medium">
+                <aura:iteration items="{! v.filteredResults }" var="fr" indexVar="index">
+                    <div class="slds-p-bottom_xx-small slds-p-right_xx-small">
+                        <div class="presenter_neutral" data-index="{! index }" data-origin="filteredResults"
+                             onclick="{! c.selectResult }">
+                            <lightning:card>
+                                <span class="slds-m-horizontal_medium">{! fr.presenterName }</span>
+                            </lightning:card>
+                        </div>
+                    </div>
+                </aura:iteration>
+            </div>
+            
+            <!-- Other Invitees -->
+            <div class="slds-button section-header-button slds-section__title-action" style="cursor:default;">
+                <span class="slds-m-left_x-small section-header-title meeting-header">Other Invitees (Excl. Presenters)</span>
+            </div>
+            <div class="slds-grid slds-wrap slds-p-around_x-small">
+                <aura:iteration items="{! v.selectedResultsOther }" var="result" indexVar="index">
+                    <div class="slds-p-bottom_xx-small slds-p-right_xx-small">
+                        <div class="presenter_success" data-index="{! index }"
+                             onclick="{! c.unselectResultOther }">
+                            <lightning:card>
+                                <span class="slds-m-left_medium">{! result.presenterName }</span>
+                                <lightning:icon iconName="utility:close" size="xx-small" class="slds-m-horizontal_small"/>
+                            </lightning:card>
+                        </div>
+                    </div>
+                </aura:iteration>
+            </div>
+            
+            <!-- Search Internal Contact -->
+            <div class="slds-size_1-of-1 slds-p-horizontal_x-small">
+                <input type="search" id="search-internal-contact-other" class="slds-input" value=""
+                       placeholder="Enter text and press 'Enter' to search..."
+                       onkeyup="{! c.onkeyupSearchInternalContactOther }" />
+                <!-- error message -->
+                <aura:if isTrue="{! not(empty(v.searchResultMsgOther)) }">
+                    <ui:outputText class="{! v.searchResultCssClassOther }" value="{! v.searchResultMsgOther }"/>
+                </aura:if>
+            </div>
+            <div class="slds-grid slds-wrap slds-p-around_x-small slds-m-bottom_medium">
+                <aura:iteration items="{! v.filteredResultsOther }" var="fr" indexVar="index">
+                    <div class="slds-p-bottom_xx-small slds-p-right_xx-small">
+                        <div class="presenter_neutral" data-index="{! index }" data-origin="filteredResultsOther"
+                             onclick="{! c.selectResultOther }">
+                            <lightning:card>
+                                <span class="slds-m-horizontal_medium">{! fr.presenterName }</span>
+                            </lightning:card>
+                        </div>
+                    </div>
+                </aura:iteration>
+            </div>
+            <div class="slds-button section-header-button slds-section__title-action" style="cursor:default;">
+                <lightning:helptext
+                                    content="GICS Code is used in multiple business workflows, including Fund and SPN portfolio construction, as well as analysis of sourcing activity distribution in the pipeline from a sector perspective."
+                                    />
+                <span class="slds-m-left_x-small section-header-title meeting-header">GICS Code [Global Industry Classification Standard]</span>
+            </div>
+            
+            <!-- <div class="slds-grid slds-wrap slds-p-around_x-small slds-m-bottom_medium"> -->
+            {!v.body}
+            <!-- </div> -->
+            
+            
+            
+            <!-- Footer -->
+            <div class="slds-has-divider_bottom slds-m-vertical_medium slds-grid_pull-padded-medium"/>
+            <div class="slds-size_1-of-1">
+                <button class="{! 'slds-button slds-button_brand slds-float_right slds-m-left_small' + (empty(v.dealForeignId) ? '' : ' slds-m-bottom_medium') }"
+                        style="{!v.showSpinner == true ? 'disabled' : ''}"
+                        onclick="{! c.saveRecord }">
+                    Save
+                </button>
+                <aura:if isTrue="{! empty(v.dealForeignId) }">
+                    <button class="slds-button slds-button_neutral slds-float_right"
+                            onclick="{! c.closeModal }">
+                        Cancel
+                    </button>
+                </aura:if>
+            </div>
+        </div>
+        
+        <aura:set attribute="else">
+            <aura:if isTrue="{! !empty(v.lightningOutMsg) }">
+                <div class="slds-align_absolute-center" style="color:#04844b;">
+                    <span>{! v.lightningOutMsg }</span>
+                </div>
+            </aura:if>
+        </aura:set>
+    </aura:if>
+</aura:component>

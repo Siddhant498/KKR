@@ -1,0 +1,81 @@
+.THIS .presenter_neutral .slds-card {
+    color: black;
+}
+
+.THIS .presenter_neutral .slds-card:hover {
+    background-color:#e8e8e8 !important;
+    cursor: pointer;
+}
+
+.THIS .presenter_success .slds-card {
+    color: black;
+    background-color:#4bca81!important;
+    /*background-color:#d9ffdf!important;*/
+}
+
+.THIS .presenter_success .slds-card:hover {
+    color: white;
+    background-color:#04844b!important;
+    cursor: pointer;
+}
+
+.THIS .slds-card {
+    border: 1px solid rgb(221, 219, 218) !important;
+    border-radius: .25rem !important;
+    box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.10) !important;
+}
+
+.THIS .meeting-header {
+    font-weight:bold;
+}
+
+.THIS .search_result_success {
+    margin-left: 1em;
+    margin-top: 2px;
+    color: #04844b;
+}
+
+.THIS .search_result_error {
+    margin-left: 1em;
+    margin-top: 2px;
+    color: #d4504c;
+}
+
+.THIS .search_result_warning {
+    margin-left: 1em;
+    margin-top: 2px;
+    color: #ff9e2c;
+}
+
+.THIS .slds-card__header {
+    margin-bottom: 0 !important;
+    padding-top: .5rem !important;
+}
+
+.THIS .slds-card__body {
+    margin-top: 0;
+    margin-bottom: .5rem !important;
+}
+
+.THIS .slds-notify_toast {
+    min-width: 0 !important;
+}
+
+.THIS .meeting-group-btn {
+    margin-left: 0!important;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+    /*border-radius: 0;*/
+}
+
+.THIS .meeting-group-btn.selected {
+    background-color: #d9ffdf;
+}
+.THIS .meeting-group-btn.selected:hover {
+    background-color: #04844b!important;
+    color:white!important;
+}
+
+.THIS .primary-meeting-group.selected {
+    background-color: #4bca81;
+}

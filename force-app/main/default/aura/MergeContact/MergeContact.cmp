@@ -1,0 +1,132 @@
+<!--
+  @description       : 
+  @author            : william.hawkins@cloudtheoryinc.com
+  @group             : 
+  @last modified on  : 2020-12-15
+  @last modified by  : anand.vijayakumar@investorflow.com
+  Modifications Log 
+  Ver   Date         Author                               Modifications
+  1.0   2020-11-05   william.hawkins@cloudtheoryinc.com   Initial Version
+  1.0   2020-12-09   william.hawkins@cloudtheoryinc.com   Update Merge Contact to single merge from
+  1.1   2023-01-06   anand.vijayakumar@investorflow.com    Updates to include inline display of Contact data on selection,
+                                                          security, error messages, email messaging, app-based restrictions,
+                                                          custom winner logic, and navigation to survivor URL. See user story 222.
+  1.2   2023-03-03   anand.vijayakumar@investorflow.com    Updated validation for merges. Better Event handling of child
+                                                          events. Better error handling for child components.
+-->
+
+<aura:component implements="flexipage:availableForAllPageTypes,force:hasRecordId,force:lightningQuickActionWithoutHeader,lightning:actionOverride,force:hasRecordId" access="global" controller="MergeContactController">
+
+    <!-- lookupField FROM (subsumed) component attributes -->
+    <aura:attribute name="selectedID" type="Id" />
+    <aura:attribute name="fromRioContact" type="Boolean" default="false" />
+    <aura:attribute name="fromContactRT" type="String" />
+    <aura:attribute name="fromContactType" type="String" />
+    <aura:attribute name="fromContact_Id__c" type="String" />
+
+    <!-- lookupField TO (survivor) component attributes -->
+    <aura:attribute name="toId" type="Id" />
+    <aura:attribute name="toContactRT" type="String" />
+    <aura:attribute name="toRioContact" type="Boolean" default="false"/>
+    <aura:attribute name="toContactType" type="String" />
+    <aura:attribute name="toContact_Id__c" type="String" />
+
+    <!-- other attributes -->
+    <aura:attribute name="userContactID" type="Id" />
+    <aura:attribute name="selectedOptionPills" type="List" />
+    <aura:attribute name="submitDisabled" type="Boolean" default ="true"/>
+    <aura:attribute name="appName" type="String"/>
+    <aura:attribute name="filters" type="String"/>
+    <aura:attribute name="survivorId" type="Id"/>
+    <aura:attribute name="objectName" type="String" default="Contact"/>
+    <aura:attribute name="isLoading" type="Boolean" default="false"/>
+
+    <!-- event Handlers-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="lookupContactDetails" event="c:lookupContactDetailsEvent" action="{!c.handleContactDetailsEvent}"/>
+    <aura:handler name="lookupSelectionRemoved" event="c:lookupSelectionRemovedEvent" action="{!c.handleRemovedSelectionEvent}"/>
+
+    <!-- Implement the navigation service, pageReference type. Only object is supported. -->
+    <lightning:navigation aura:id ="navService"/>
+
+    <div class="modal-header slds-modal__header slds-size_1-of-1">
+        <h4 class="title slds-text-heading__medium">Merge Contacts</h4>
+    </div>
+
+    <!-- Survivor lookup child component-->
+    <div class="slds-modal__content slds-p-around__x-large slds-size_1-of-1" style="height: 280px; position: relative;">
+        
+        <aura:if isTrue="{!v.isLoading}">
+            <lightning:spinner alternativeText="Loading..." size="medium"/>
+        </aura:if>
+        
+        <c:lookupField    
+            aura:id="lookupTO"
+            selectedId="{!v.toId}"
+            multiLookup="false"
+            showAddNew="false"
+            required = "true"
+            objectAPIName="Contact" 
+            label="Survivor"
+            showRecent="false"
+            filter="{!v.filters}"
+            returnFields="['Name', 'Contact_String__c', 'AccountId', 'RecordType.Name', 'Contact_Type_Desc__c', 'Contact_Id__c', 'RIO_Contact__c']"     
+            queryFields="['Name', 'Contact_String__c']" 
+        />
+
+        <!-- Survivor conditionally rendered fields -->
+        <aura:if isTrue="{!v.toId}">
+            <div class="slds-grid slds-gutters">    
+                <div class="slds-col slds-var-p-top_x-small">
+                    <span>Contact Id: {!v.toContact_Id__c}</span>
+                </div>
+                <div class="slds-col slds-var-p-top_x-small">
+                    <span>Contact Type: {!v.toContactType}</span>
+                </div>
+                <div class="slds-col slds-var-p-top_x-small">
+                    <a href="#" onclick="{!c.handleNavSurvivor}">Go To Contact</a>
+                </div>
+            </div>
+        </aura:if>
+
+    <!-- Subsumed lookup child component-->
+
+        <c:lookupField
+            aura:id="lookupFROM"
+            selectedId="{!v.recordId}"
+            multiLookup="false"
+            showAddNew="false"
+            required = "true"
+            objectAPIName="Contact"
+            label="Subsumed"
+            showRecent="false"
+            filter="{!v.filters}"
+            returnFields="['Name', 'Contact_String__c', 'AccountId', 'RecordType.Name', 'Contact_Type_Desc__c', 'Contact_Id__c', 'RIO_Contact__c']"
+            queryFields="['Name', 'Contact_String__c']"
+            lookupSelectionRemoved="{!c.handleRemovedSelectionEvent}"
+        />
+
+        <!-- Subsumed conditionally rendered fields -->
+        <aura:if isTrue="{!v.recordId}">
+            <div class="slds-grid slds-gutters">
+                <div class="slds-col slds-var-p-top_x-small">
+                    <span>Contact Id: {!v.fromContact_Id__c}</span>
+                </div>
+                <div class="slds-col slds-var-p-top_x-small">
+                    <span>Contact Type: {!v.fromContactType}</span>
+                </div>
+                <div class="slds-col slds-var-p-top_x-small">
+                    <a href="#" onclick="{!c.handleNavSubsumed}">Go To Contact</a>
+                </div>
+            </div>
+        </aura:if>
+
+    </div>
+
+    <!-- footer -->
+    <div class="modal-footer slds-modal__footer slds-size_1-of-1">
+        <lightning:button variant="Brand" class="slds-button" label="Submit" onclick="{!c.saveMergeContact}" disabled="{!v.submitDisabled}"/>
+        <lightning:button variant="Neutral" class="slds-button" label="Cancel" onclick="{!c.handleClose}"/>
+    </div>
+
+</aura:component>

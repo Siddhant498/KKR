@@ -1,0 +1,279 @@
+<!--
+ - Created by duytran on 5/9/22.
+ -->
+
+<!-- Attributes Manager -->
+<template>
+    <template if:true={showSpinner}>
+        <lightning-spinner class="slds-is-fixed" alternative-text="Loading" variant="brand"></lightning-spinner>
+    </template>
+
+    <template if:true={isReady}>
+        <div class="attr-mng-container slds-size_1-of-1 slds-grid slds-box_border">
+            <div class="attr-tree slds-col slds-size_1-of-3 slds-grid slds-grid_vertical slds-p-vertical_small slds-border_right">
+                <div class="slds-p-horizontal_small slds-p-bottom_x-small">
+                    <lightning-input class="slds-size_1-of-1" label=""
+                                     type="search" variant="label-hidden"
+                                     placeholder="Filter Attributes"
+                                     onchange={handlerFilterAttributes}></lightning-input>
+                </div>
+
+                <!-- Child component Attributes Manager Items -->
+                <c-attributes-manager-items items={attributesTree}
+                                            oncreate_user_defined={openUserDefinedCreationModal}
+                                            onitem_interaction={handleItemInteraction}></c-attributes-manager-items>
+                <div if:true={noFilterResultLabel} class="slds-grid slds-grid_align-center">
+                    <i>{noFilterResultLabel}</i>
+                </div>
+            </div>
+            <div class="attr-content slds-col slds-size_2-of-3 slds-grid slds-grid_vertical slds-p-around_small">
+                <div class="slds-grid slds-grid_align-end slds-p-bottom_xx-small">
+                    <!-- BUTTONS -->
+                    <!-- START : KS1-4343 Changes -->
+                    <lightning-button class="slds-m-left_x-small" label="Request Prospect Invite" variant="brand"
+                                      onclick={openAttrTypes_RPI} disabled={disableRPI}></lightning-button>
+                    <!-- END : KS1-4343 Changes -->
+                     
+                    <lightning-button class="slds-m-left_x-small" label="Request Override" variant="brand"
+                                      onclick={openAttrTypes} disabled={cannotDeactivate}></lightning-button>
+                    <lightning-button class="slds-m-left_x-small" label="Review and Save" variant="brand"
+                                      onclick={openSaveConfirmationModal}></lightning-button>
+
+                    <!-- PREVIEW CHANGES -->
+                    <template if:true={showCheckout}>
+                        <div class="preview-container slds-dropdown slds-grid slds-wrap slds-p-horizontal_small">
+                            <template for:each={checkoutList} for:item="attr" for:index="aIndex">
+                                <div key={attr.recordId} class="slds-grid slds-size_1-of-1">
+                                    <div style="width:2rem">
+                                        <lightning-input class="slds-m-top_xxx-small"
+                                                         type="checkbox" label="" variant="label-hidden"
+                                                         value={aIndex} checked={attr.selected} disabled={attr.disabled}
+                                                         onchange={handleCheckoutItemChange}></lightning-input>
+                                    </div>
+                                    <span class="slds-form-element__label">
+                                        {attr.title}
+                                    </span>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:true={showPopup}>
+                        <c-Kcs-inelligible-attribute-type records={recordsAttrTypeOverride}  onclose = {openAttrTypesClose} onsenddata={handleReceiveData}></c-Kcs-inelligible-attribute-type>
+                    </template>
+                </div>
+                <template if:true={attributesContent} for:each={attributesContent} for:item="attrGroup" for:index="groupIndex">
+                    <div class="slds-section slds-is-open slds-p-bottom_xx-small" key={attrGroup.recordId}>
+                        <h3 class="slds-section__title slds-theme_shade slds-grid slds-wrap">
+                            <span class="slds-truncate slds-p-horizontal_small slds-size_1-of-1" title={attrGroup.title}>
+                                <span>{attrGroup.leftLabel}<mark>{attrGroup.searchLabel}</mark>{attrGroup.rightLabel}</span>
+                                <!--{attrGroup.title}-->
+                            </span>
+                            <span if:true={attrGroup.description} class="slds-p-left_small slds-p-bottom_xx-small slds-size_1-of-1"
+                                  style="font-size:12px;line-height:16px;">
+                                {attrGroup.description}
+                            </span>
+                        </h3>
+                        <div class="slds-section__content slds-p-horizontal_small slds-p-top_xxx-small slds-size_1-of-1 slds-grid slds-grid_vertical">
+                            <div class="slds-grid slds-p-bottom_xx-small">
+                                <div class="select-all-button"
+                                     data-index={groupIndex} onclick={selectAllContents}>
+                                    Select All
+                                </div>
+                                <span class="slds-p-horizontal_xx-small">•</span>
+                                <div class="select-all-button"
+                                     data-index={groupIndex} onclick={unselectAllContents}>
+                                    Unselect All
+                                </div>
+                            </div>
+                            <template for:each={attrGroup.attrItems} for:item="attrItem" for:index="itemIndex">
+                                <div if:true={attrItem.show} class="slds-grid slds-grid_vertical slds-p-bottom_x-small"
+                                     key={attrItem.recordId} data-disabled={attrItem.disabled}>
+                                    <div class="attr-item-selection slds-grid slds-grid_align-spread">
+                                        <div class="slds-grid" data-group-index={groupIndex} data-item-index={itemIndex}
+                                             onclick={handleContentSelection}>
+                                            <lightning-input type="checkbox" label="checkbox-toggles" variant="label-hidden" disabled={attrItem.disabled}
+                                                             checked={attrItem.selected} onclick={ignoreEvent}></lightning-input>
+                                            <label class="slds-form-element__label">
+                                                <span>{attrItem.leftLabel}<mark>{attrItem.searchLabel}</mark>{attrItem.rightLabel}</span>
+                                            </label>
+                                        </div>
+                                        <template if:true={overrideEnabled}>
+                                            <template if:true={attrItem.override}>
+                                                <lightning-button-icon if:false={attrItem.disabled}
+                                                                       icon-name="utility:unlock" size="small" variant="brand"
+                                                                       name={groupIndex} value={itemIndex}
+                                                                       onclick={lockAttributeItem}></lightning-button-icon>
+                                                <lightning-button-icon if:true={attrItem.disabled}
+                                                                       icon-name="utility:lock" size="small"
+                                                                       name={groupIndex} value={itemIndex}
+                                                                       onclick={unlockAttributeItem}></lightning-button-icon>
+                                            </template>
+                                        </template>
+                                        <template if:true={attrItem.isUserDefined}>
+                                            <lightning-button-icon icon-name="utility:ban" size="small" variant="border"
+                                                                   name={groupIndex} value={itemIndex}
+                                                                   onclick={openLockConfirmationModal}></lightning-button-icon>
+                                        </template>
+                                    </div>
+                                    <div class="attr-item-description" style="color:#818181;">
+                                        {attrItem.description}
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </template>
+
+    <template if:true={showConfirmationModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="confirmation-modal-heading"
+                 class="slds-modal slds-fade-in-open slds-modal_small">
+            <div class="slds-modal__container">
+                <lightning-button-icon icon-name="utility:close" variant="bare-inverse" size="large" alternative-text="Close Confirmation Modal"
+                                       class="slds-modal__close" onclick={closeSaveConfirmationModal}></lightning-button-icon>
+                <div class="slds-modal__header">
+                    <h1 id="confirmation-modal-heading" class="slds-modal__title slds-hyphenate">Confirmation</h1>
+                </div>
+                <div class="slds-modal__content slds-p-around_medium slds-grid slds-wrap" id="confirmation-modal-content">
+                    <lightning-datatable data={checkoutList} columns={checkoutTableColumns}
+                                         class="slds-table_striped slds-p-bottom_small slds-size_1-of-1"
+                                         hide-checkbox-column
+                                         show-row-number-column
+                                         suppress-bottom-bar
+                                         oncellchange={handleCheckoutItemChange}
+                                         key-field="recordId"></lightning-datatable>
+                    <div class="slds-size_1-of-1 slds-grid">
+                        <label class="slds-size_1-of-2 slds-text-align_right">Contact:</label>
+                        <div class="slds-size_1-of-2 slds-p-left_x-small">{contactRecord.Name}</div>
+                    </div>
+                    <template if:true={hideEmailField}>
+                        <div class="slds-size_1-of-1 slds-grid">
+                            <label class="slds-size_1-of-2 slds-text-align_right">Email Address:</label>
+                            <div class="slds-size_1-of-2 slds-p-left_x-small">{contactRecord.Email}</div>
+                        </div>
+                    </template>
+                    <template if:false={hideEmailField}>
+                        <div class="slds-size_1-of-1 slds-grid">
+                            <label class="slds-size_1-of-2 slds-text-align_right">Portal Email:</label>
+                            <div class="slds-size_1-of-2 slds-p-left_x-small">{contactRecord.Portal_Email__c}</div>
+                        </div>
+                    </template>
+                    <!-- <div class="slds-size_1-of-1 slds-grid">
+                        <label class="slds-size_1-of-2 slds-text-align_right">Email Address:</label>
+                        <div class="slds-size_1-of-2 slds-p-left_x-small">{contactRecord.Email}</div>
+                    </div> -->
+                    <template if:false={hideCountryFields}>
+                        <div class="slds-align_absolute-center slds-text-title_bold slds-grid">
+                            {countryValidationMessage}
+                        </div>
+                        <div class="slds-size_1-of-1 slds-grid">
+                            <label class="slds-size_1-of-2 slds-text-align_right">Country:</label>
+                            <div class="slds-size_1-of-2 slds-p-left_x-small">
+                                <lightning-combobox name="country" value={contactRecord.Country__c} options={countryOptions} onchange={handleCountryChange}></lightning-combobox>
+                            </div>
+                        </div>
+                    </template>
+                    <div class="slds-size_1-of-1 slds-grid">
+                        <label class="slds-size_1-of-2 slds-text-align_right">Company:</label>
+                        <div class="slds-size_1-of-2 slds-p-left_x-small">{contactRecord.Account.Name}</div>
+                    </div>
+                </div>
+                <div class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="Cancel" onclick={closeSaveConfirmationModal}></lightning-button>
+                    <lightning-button class="slds-m-left_x-small" variant="brand" label="Save Changes"
+                                      disabled={disableSaveButton} onclick={saveChanges}></lightning-button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+    <template if:true={showUserDefinedModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="user-defined-modal-heading"
+                 class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <lightning-button-icon icon-name="utility:close" variant="bare-inverse" size="large" alternative-text="Close User Defined Modal"
+                                       class="slds-modal__close" onclick={closeUserDefinedCreationModal}></lightning-button-icon>
+                <div class="slds-modal__header">
+                    <h1 id="user-defined-modal-heading" class="slds-modal__title slds-hyphenate">New User Defined Attribute</h1>
+                </div>
+                <div class="slds-modal__content slds-p-horizontal_large slds-p-vertical_small slds-grid slds-grid_vertical" id="user-defined-modal-content">
+                    <lightning-input class="ud-attr-name" type="text" label="Name" max-length="80" required></lightning-input>
+                    <lightning-textarea class="ud-attr-description" label="Description" max-length="255"></lightning-textarea>
+                </div>
+                <div class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="Cancel" onclick={closeUserDefinedCreationModal}></lightning-button>
+                    <lightning-button class="slds-m-left_x-small" variant="brand" label="Save Attribute"
+                                      disabled={disableUserDefinedSave} onclick={saveNewUserDefinedAttribute}></lightning-button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+
+    <template if:true={showLockConfirmationModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="lock-modal-heading"
+                 class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                    <h1 id="lock-modal-heading" class="slds-modal__title slds-hyphenate">Are you sure you want to make this attribute inactive?</h1>
+                </div>
+                <!--div class="slds-modal__content slds-p-vertical_small slds-grid slds-grid_align-center" id="lock-modal-content">
+                    Are you sure you want to make this attribute inactive?
+                </div-->
+                <div class="slds-modal__footer">
+                    <lightning-button variant="neutral" label="Cancel" onclick={closeLockConfirmationModal}></lightning-button>
+                    <lightning-button class="slds-m-left_x-small" variant="brand" label="Yes"
+                                      onclick={lockUserDefinedAttribute}></lightning-button>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!-- START: KS1-4343 Changes -->
+    <template if:true={showAnnualMeetingAttributes}>
+        <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+            aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={handleCloseModal}>
+                        <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+                        <span class="slds-assistive-text">Close</span>
+                    </button>
+                    <h2 id="modal-heading-01" class="slds-modal__title">Prospect Invite Request </h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                    <ul>
+                        <div class="slds-m-around_medium">
+                            <template if:true={annualMeetingAttributeTypes}>
+                                <template for:each={annualMeetingAttributeTypes} for:item="record">
+                                    <div key={record.Id} class="record-container">
+                                        <lightning-input type="checkbox" data-id={record.Id} onchange={handleRecordSelect}></lightning-input>
+                                        <label class="bold-label">{record.Name}</label>
+                                    </div>
+                                </template>
+                            </template>
+                            <template if:false={annualMeetingAttributeTypes}>
+                                <p>No records to display.</p>
+                            </template>
+                        </div>
+                    </ul>
+                    <div class="slds-m-around_medium">
+                        <lightning-formatted-text value="Please include any context for prospect request, including whether the company is diligencing an active fundraise, if the company is one of the RM’s top 5 prospects, etc.">
+                        </lightning-formatted-text>
+                        <lightning-input type="text" label="Reason" value={reason}  onchange={handleReasonChange} required></lightning-input>
+                    </div>
+                    
+                    <div class="modal-footer">
+                        <lightning-button variant="brand" label="Submit" onclick={handleSave} class="save-button"></lightning-button>
+                    </div>
+                 </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!-- END: KS1-4343 Changes -->
+</template>

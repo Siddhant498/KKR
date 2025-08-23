@@ -1,0 +1,16 @@
+.isDisabled{
+    pointer-events: none;
+}
+.colorClass{
+    background-color: #f6f6f6;
+}
+
+/* .container{
+    height: 200px;
+    overflow-y: scroll;
+} */
+.container {
+    overflow-y: auto;
+    overflow-x:auto;
+    height:200px;
+}

@@ -1,0 +1,95 @@
+<apex:page standardController="Campaign" extensions="CampaignAddFundController" showHeader="false" sidebar="false" applyHtmlTag="false" docType="html-5.0" html-style="height: 100%" >
+
+    <!-- Values to Edit -->
+    <apex:variable var="smartAdderName" value="AddCampaignFunds"/>
+    <apex:variable var="defaultValues" value="campaignId={!Campaign.Id}"/>
+
+
+    <apex:form >
+        <CT_UI:S1SmartAdder smartAdder="{!smartAdderName}" addModal="false" showLabel="false" callbackOnSave="onSave();" attributeId="smartAdder" showButtons="false" defaults="{!defaultValues}"/>
+    </apex:form>
+
+    <script type='text/javascript' src='/canvas/sdk/js/publisher.js'></script>
+    <apex:includeScript value="{!URLFOR($Resource.CT_UI__UI_Resources_V2, 'jquery/jquery-1.12.4.min.js')}" />
+    <apex:includeScript value="{!URLFOR($Resource.CT_UI__UI_Resources_V2, 'jquery/jquery-ui-1.11.4.min.js')}" />
+
+    <style type="text/css">
+        /* Hide Save and New checkbox (Save and New causes issue with promptFund function) */
+        #smartAddersaveAndNew ~ span {
+            display: none;
+        }
+    </style>
+    <script>
+        var j$ = jQuery.noConflict();
+        var canSave = false;
+        Sfdc.canvas.publisher.subscribe({
+            name: "publisher.showPanel",
+            onData: function(e) {
+                //Sfdc.canvas.publisher.resize( { height : "500px" } );
+            }
+        });
+        Sfdc.canvas.publisher.subscribe({
+            name: "publisher.post",
+            onData: function(e) {
+                if (canSave) {
+                    smartAdderCallSave();
+                }
+            }
+        });
+
+        j$(document).ready(function(){
+            setTimeout(function(){
+                canSave = true;
+                Sfdc.canvas.publisher.publish({name:"publisher.setValidForSubmit", payload:"true"});
+            }, 5000);
+        });
+
+        function onSave() {
+            console.log('called save');
+            if (!j$('[id$="errorMessages"]').html()) {
+                let fundIds = [];
+                j$('#smartAdder_modal-content').find('label:contains("Fund")').closest('.slds-form-element').find('.slds-button:contains("Remove")').each((i,e)=>{
+                    let re = /removeSelected\(\'([^\']+)\'\)/;
+                    let match = re.exec(e.onclick.toString());
+                    if(match) {
+                        fundIds.push(match[1]);
+                    }
+                });
+                Sfdc.canvas.publisher.publish({ name: "publisher.close", payload:{ refresh:"true" }});
+                promptFund(fundIds);
+            }
+        }
+
+        function promptFund(fundIds) {
+            if(!fundIds || fundIds.length<=0) return;
+            Visualforce.remoting.Manager.invokeAction(
+                '{!$RemoteAction.CampaignAddFundController.getPromptFunds}',
+                fundIds || [],
+                (result, event) => {
+                    if(event.status) {
+                        let fundNames = [];
+                        for(let fund of result) {
+                            fundNames.push(fund.Name);
+                        }
+                        if(fundNames.length>0) {
+                            sforce.one.showToast({
+                                title: 'Note',
+                                type: 'warning',
+                                mode: 'sticky',
+                                message: `Include ${fundNames.join(', ')} if applicable`
+                            });
+                        }
+                    } else {
+                        console.error(event.message);
+                    }
+                },
+                {escapse: true}
+            );
+        }
+    </script>
+    <style>
+        .slds-modal>div, .slds-modal__content{
+            height:100%;
+        }
+    </style>
+</apex:page>

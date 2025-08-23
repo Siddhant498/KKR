@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Lending_Entity_1_Forethought</name>
+        <label>Lending Entity 1 Forethought</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Lending_Entity_1__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Forethought</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Lending_Entity_2_Forethought</name>
+        <label>Lending Entity 2 Forethought</label>
+        <locationX>314</locationX>
+        <locationY>551</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Lending_Entity_2__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Forethought</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Lending_Entity_3_Forethought</name>
+        <label>Lending Entity 3 Forethought</label>
+        <locationX>578</locationX>
+        <locationY>671</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Lending_Entity_3__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Forethought</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Allocation_Account_1_is_GA</name>
+        <label>Allocation Account 1 is GA</label>
+        <locationX>281</locationX>
+        <locationY>311</locationY>
+        <defaultConnector>
+            <targetReference>Allocation_Account_2_is_GA</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Allocation_Account_1_GA</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Allocation_Account_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>GA</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Lending_Entity_1__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Lending_Entity_1_Forethought</targetReference>
+            </connector>
+            <label>Allocation Account 1 GA</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Allocation_Account_2_is_GA</name>
+        <label>Allocation Account 2 is GA</label>
+        <locationX>512</locationX>
+        <locationY>431</locationY>
+        <defaultConnector>
+            <targetReference>Allocation_Account_3_is_GA</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Allocation_Account_2_GA</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Allocation_Account_2__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>GA</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Lending_Entity_2__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Lending_Entity_2_Forethought</targetReference>
+            </connector>
+            <label>Allocation Account 2 GA</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Allocation_Account_3_is_GA</name>
+        <label>Allocation Account 3 is GA</label>
+        <locationX>710</locationX>
+        <locationY>551</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Allocation_Account_3_GA</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Allocation_Account_3__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>GA</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Lending_Entity_3__c</leftValueReference>
+                <operator>EqualTo</operator>
+            </conditions>
+            <connector>
+                <targetReference>Lending_Entity_3_Forethought</targetReference>
+            </connector>
+            <label>Allocation Account 3 GA</label>
+        </rules>
+    </decisions>
+    <description>Flow to be active for a finite time period</description>
+    <interviewLabel>Deal Flow - Before Update - Allocation Account is GA {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Deal Flow - Before Update - Allocation Account is GA</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>155</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Allocation_Account_1_is_GA</targetReference>
+        </connector>
+        <filterLogic>(1 OR 2 OR 3) AND 4</filterLogic>
+        <filters>
+            <field>Allocation_Account_1__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>GA</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Allocation_Account_2__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>GA</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Allocation_Account_3__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>GA</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>REC_Status__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue>6. Dead / Passed / Not Active</stringValue>
+            </value>
+        </filters>
+        <object>CT_PE__Project__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

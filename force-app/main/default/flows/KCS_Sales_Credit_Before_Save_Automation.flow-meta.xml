@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>61.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Visibility_as_Blank</name>
+        <label>Assign Visibility as Blank</label>
+        <locationX>314</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.KCS_Visibility__c</assignToReference>
+            <operator>Assign</operator>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Assign_Visibility_as_per_Product</name>
+        <label>Assign Visibility as per Product</label>
+        <locationX>50</locationX>
+        <locationY>395</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.KCS_Visibility__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Sales__r.KCS_Product__r.KCS_Visibility__c</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Check_Sales_Credit_is_Linked_to_Product</name>
+        <label>Check Sales Credit is Linked to Product</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <defaultConnector>
+            <targetReference>Assign_Visibility_as_Blank</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Product_is_linked</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Sales__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Visibility_as_per_Product</targetReference>
+            </connector>
+            <label>Product is linked</label>
+        </rules>
+    </decisions>
+    <description>The flow is triggered when a Sales Credit record is created or updated.
+
+Step 1: Check if the triggering Sales Credit has any related Sales records.
+
+If yes:
+
+Update the visibility field of the Sales Credit record to match the product visibility in the related Sales record.
+
+If no:
+
+Set the visibility field of the Sales Credit record to blank.</description>
+    <environments>Default</environments>
+    <interviewLabel>Sales Credit Before Save Automation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Sales Credit Before Save Automation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Check_Sales_Credit_is_Linked_to_Product</targetReference>
+        </connector>
+        <object>Sales_Credit__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

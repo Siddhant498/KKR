@@ -1,0 +1,44 @@
+<apex:page showHeader="false" sidebar="false" lightningStylesheets="true">
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004t751&QueryId=[AE]a1F1H000005aSxH,[M3]a1F1H000005aSxM,[OG]a1F1H000005aSxR,[MH]a1F1H000007o13L&TemplateId=a1N1H000002SK8P&DS7=3" 
+               id="AMPE_CRG_Tracker_Excel" 
+               target="_blank">
+           AMPE CRG Tracker (Excel)
+       </apex:outputLink>
+   </div>
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004t751&QueryId=[AE]a1F1H000005aSxH,[M3]a1F1H000005aSxM,[OG]a1F1H000005aSxR,[MH]a1F1H000007o13L&TemplateId=a1N1H000002SK8P&defaultpdf=1&DS7=3" 
+               id="AMPE_CRG_Tracker_PDF" 
+               target="_blank">
+           AMPE CRG Tracker (PDF)
+       </apex:outputLink>
+   </div>
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L1H000004C1naUAC&QueryId=[CDCA]a1F1H000006xtna,[CDCT]a1F1H000006xtnf,[CNSO]a1F1H000006xtnk,[CNEO]a1F1H000006xtnp,[CNET]a1F1H000006xtnu,[CNST]a1F1H000006xtnz,[CDCM]a1F5a000008Nmhi,[CNDA]a1F5a000008Nmhn,[CT1]a1F5a000008Nmho,[CT2]a1F5a000008Nmhj,[CDC3]a1F5a000008NnmP,[CMC3]a1F5a000008NnmU,[CM1]a1F5a000008Npde,[CM2]a1F5a000008Npdj,[CMC4]a1F5a000008NqXI,[CCI]a1F5a00000Lws1SEAR%3Fpv0%3DConsumer+Internet,[CCP]a1F5a00000Lws1SEAR%3Fpv0%3DConsumer+Products,[CCS]a1F5a00000Lws1SEAR%3Fpv0%3DConsumer+Services,[CEN]a1F5a00000Lws1SEAR%3Fpv0%3DEnablers,[CHL]a1F5a00000Lws1SEAR%3Fpv0%3DHospitality+/+Leisure,[CCIM]a1F5a00000Lws2aEAB%3Fpv0%3DConsumer+Internet,[CCPM]a1F5a00000Lws2aEAB%3Fpv0%3DConsumer+Products,[CCSM]a1F5a00000Lws2aEAB%3Fpv0%3DConsumer+Services,[CHLM]a1F5a00000Lws2aEAB%3Fpv0%3DHospitality+/+Leisure,[CENM]a1F5a00000Lws2aEAB%3Fpv0%3DEnablers&TemplateId=a1N1H0000049VO7UAM" 
+               id="AMPE_CRG_Pipeline_Deployment" 
+               target="_blank">
+           AMPE CRG Pipeline Deployment (Excel)
+       </apex:outputLink>
+   </div>
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L5a000008preU&QueryId=[A2C]a1F5a000008Nnax,[AOC]a1F5a000008Nnb2,[ANC]a1F5a000008Nnb7,[AOF]a1F5a000008NnbC,[ANF]a1F5a000008NnbH,[A2H]a1F5a000008NnbM,[AOH]a1F5a000008NnbR,[ANH]a1F5a000008NnbI,[A2I]a1F5a000008NnbW,[AOI]a1F5a000008NnbX,[ANI]a1F5a000008Nnbb,[A2T]a1F5a000008Nnbc,[AOT]a1F5a000008NnbY,[ANT]a1F5a000008Nnbg,[A2S]a1F5a000008NnqW,[A2M]a1F5a000008Nnqb,[A2E]a1F5a000008Nnqg,[AOS]a1F5a000008Nnql,[AOM]a1F5a000008NnqX,[AOE]a1F5a000008Nnqc,[ANS]a1F5a000008NnsN,[ANM]a1F5a000008NnsS,[ANSV]a1F5a000008NnsX,[A2F]a1F5a000008Nnsc&TemplateId=a1N5a00000FOmjj&DS7=3" 
+               id="AMPE_MM_Tracker_Report_Excel" 
+               target="_blank">
+           AMPE MM Tracker Report (Excel)
+       </apex:outputLink>
+   </div>
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L5a000008preU&QueryId=[A2C]a1F5a000008Nnax,[AOC]a1F5a000008Nnb2,[ANC]a1F5a000008Nnb7,[AOF]a1F5a000008NnbC,[ANF]a1F5a000008NnbH,[A2H]a1F5a000008NnbM,[AOH]a1F5a000008NnbR,[ANH]a1F5a000008NnbI,[A2I]a1F5a000008NnbW,[AOI]a1F5a000008NnbX,[ANI]a1F5a000008Nnbb,[A2T]a1F5a000008Nnbc,[AOT]a1F5a000008NnbY,[ANT]a1F5a000008Nnbg,[A2S]a1F5a000008NnqW,[A2M]a1F5a000008Nnqb,[A2E]a1F5a000008Nnqg,[AOS]a1F5a000008Nnql,[AOM]a1F5a000008NnqX,[AOE]a1F5a000008Nnqc,[ANS]a1F5a000008NnsN,[ANM]a1F5a000008NnsS,[ANSV]a1F5a000008NnsX,[A2F]a1F5a000008Nnsc&TemplateId=a1N5a00000FOmjj&DefaultPDF=1&DS7=3" 
+               id="AMPE_MM_Tracker_Report_PDF" 
+               target="_blank">
+           AMPE MM Tracker Report (PDF)
+       </apex:outputLink>
+   </div>
+   <div>
+       <apex:outputLink value="/apex/APXTConga4__Conga_Composer?SolMgr=1&serverUrl={!$Api.Partner_Server_URL_370}&Id=a1L5a000009qDQZEA2&QueryId=[ALL]a1F5a000008z7IB,[SPN]a1F5a000008z7IG,[SPF]a1F5a000008z7Iu&TemplateId=a1N5a00000Ip6ssEAB&ExcelAutoFitRows=1&DS7=3" 
+               id="AMPE_CRG_Interaction_Report" 
+               target="_blank">
+           AMPE CRG Interaction Report
+       </apex:outputLink>
+   </div>
+</apex:page>

@@ -1,0 +1,10 @@
+<aura:event type="COMPONENT">
+	<aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="name" type="String"/>
+    <aura:attribute name="recordLabel" type="String"/>
+    <aura:attribute name="recordTypeName" type="String"/>
+    <aura:attribute name="rioContact" type="Boolean"/>
+    <aura:attribute name="isDefaultContact" type="Boolean"/>
+    <aura:attribute name="contactType" type="String"/>
+    <aura:attribute name="contactId__c" type="String"/>
+</aura:event>

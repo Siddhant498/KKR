@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Coverage_Alert</name>
+        <label>Coverage Alert</label>
+        <locationX>264</locationX>
+        <locationY>695</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <connector>
+            <targetReference>Send_Email_for_Each_Coverage_Person</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>Body</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>Send_Email_for_Each_Coverage_Person.CT_PE__Employee__r.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderAddress</name>
+            <value>
+                <stringValue>polaris@kkr.com</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>OrgWideEmailAddress</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>Company Interaction Notification - {!$Record.CT_PE__Account__r.Name}</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Coverage_Person_is_AMPE_TMT_and_Not_Interaction_Creator</name>
+        <label>Coverage Person is AMPE TMT and Not Interaction Creator</label>
+        <locationX>396</locationX>
+        <locationY>575</locationY>
+        <defaultConnector>
+            <targetReference>Send_Email_for_Each_Coverage_Person</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Send_Alert</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Send_Email_for_Each_Coverage_Person.CT_PE__Contact__r.CT_PE__Employee_User__r.Id</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record.CT_PE__Activity__r.Owner:User.Id</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Send_Email_for_Each_Coverage_Person.CT_PE__Employee__r.CT_PE__Employee_User__r.Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Investment Professional - TMT</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Coverage_Alert</targetReference>
+            </connector>
+            <label>Send Alert</label>
+        </rules>
+    </decisions>
+    <formulas>
+        <name>EmailBody</name>
+        <dataType>String</dataType>
+        <expression>&quot;This is a notification that a meeting or email was just logged against [Company Name] in Polaris.  You are receiving this notification because you are listed on the company coverage. &quot;</expression>
+    </formulas>
+    <formulas>
+        <name>PolarisEmail</name>
+        <dataType>String</dataType>
+        <expression>&apos;polaris@kkr.com&apos;</expression>
+    </formulas>
+    <interviewLabel>Interaction Link Flow - After Update - Coverage Alert {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Interaction Link Flow - After Update - Coverage Alert</label>
+    <loops>
+        <name>Send_Email_for_Each_Coverage_Person</name>
+        <label>Send Email for Each Coverage Person</label>
+        <locationX>176</locationX>
+        <locationY>455</locationY>
+        <collectionReference>Get_Coverage_Records</collectionReference>
+        <iterationOrder>Asc</iterationOrder>
+        <nextValueConnector>
+            <targetReference>Coverage_Person_is_AMPE_TMT_and_Not_Interaction_Creator</targetReference>
+        </nextValueConnector>
+    </loops>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Coverage_Records</name>
+        <label>Get Coverage Records</label>
+        <locationX>176</locationX>
+        <locationY>335</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Send_Email_for_Each_Coverage_Person</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CT_PE__Account__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.CT_PE__Account__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>false</getFirstRecordOnly>
+        <object>CT_PE__Coverage__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Coverage_Records</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>CT_PE__Account__c</field>
+            <operator>NotEqualTo</operator>
+            <value>
+                <stringValue></stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>CT_PE__Account__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>CT_PE__Activity_Link__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Draft</status>
+    <textTemplates>
+        <name>Body</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>This is a notification that a meeting or email was just logged against {!$Record.CT_PE__Account__r.Name} in Polaris. You are receiving this notification because you are listed on the company coverage.
+
+Company Name: {!$Record.CT_PE__Account__r.Name}
+HQ Country: {!$Record.CT_PE__Account__r.HQ_Country__c}
+Company Description: {!$Record.CT_PE__Account__r.Description}
+Industry: {!$Record.CT_PE__Account__r.Industry_Team__c}
+Interaction created by: {!$Record.CT_PE__Owner_Text__c}
+Interaction Type: {!$Record.CT_PE__Activity_Type__c}
+Company Coverage: {!$Record.CT_PE__Account__r.Coverage_Initials__c}
+Link to Interaction: {!$Record.Link_to_Interaction__c}
+Link to Company: {!$Record.Link_to_Company__c}
+
+Thanks,
+Polaris Team
+
+This is an automated email from Polaris.</text>
+    </textTemplates>
+</Flow>

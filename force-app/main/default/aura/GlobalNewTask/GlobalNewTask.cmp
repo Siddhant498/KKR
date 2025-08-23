@@ -1,0 +1,9 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,force:hasRecordId">
+    <aura:html tag="style">
+        .slds-p-around--medium { padding: 0rem !important; } .slds-modal__content{ overflow-y: hidden !important; height:unset !important;
+        max-height:unset !important; } .cuf-content { padding: 0 0rem !important; } .slds-modal__container{ max-width: 70rem !important; width:90%
+        !important; } .DOCKED .scrollerSize{ height: 375px; } .DOCKED .modal-header { display: none; } .bottomBar {display: none;}
+    </aura:html>
+
+    <c:lwcGlobalNewInteraction recordTypeName="Task" ondismiss="{!c.closeModal}"></c:lwcGlobalNewInteraction>
+</aura:component>

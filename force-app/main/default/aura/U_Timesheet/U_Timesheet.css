@@ -1,0 +1,74 @@
+.THIS {
+}
+
+.THIS .slds-table th:nth-child(1) {
+    width:50px;
+}
+
+.THIS .label-hidden > label {
+    display: none;
+}
+
+.THIS .header-label {
+    display: inline-block;
+    margin-right:10px;
+}
+
+.THIS .header-input {
+    display: inline-block;
+}
+
+.THIS .picklist-small {
+    display:inline-block;
+    width:100px;
+}
+
+.THIS .input-small {
+    width:75px;
+}
+
+.THIS .inline-block {
+    display: inline-block;
+}
+
+.THIS .margin-left-small {
+    margin-left: 5px;
+}
+
+.THIS .staffing-bar .slds-select {
+    border-radius: 0;
+    text-align: center;
+    text-align-last: center;
+}
+
+.THIS .confirmation-picklist .slds-select {
+    margin-left: 10px;
+}
+
+.THIS .color-red .slds-select {
+    background-color:red;
+}
+
+.THIS .color-green .slds-select {
+    background-color:#92d050;
+}
+
+.THIS .periodPicker {
+    float: right;
+    right: 20px;
+}
+
+.THIS input::-webkit-outer-spin-button,
+.THIS input::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+.THIS input[type=number] {
+    -moz-appearance:textfield; /* Firefox */
+}
+
+.THIS .bottomCopyFrom {
+    top: 2px;
+}

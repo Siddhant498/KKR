@@ -1,0 +1,88 @@
+<aura:component access="global" implements="lightning:isUrlAddressable,force:appHostable,flexipage:availableForAllPageTypes">
+    <aura:attribute name="recordId" type="String" access="global"></aura:attribute>
+    <aura:attribute name="recordName" type="String" access="global"></aura:attribute>
+    <aura:attribute name="permissionConfigNames" type="String" access="global" default="{!v.pageReference.state.c__permissionConfigNames}"/>
+    <!--   Contact_ManagePermissions_ByDocument;Contact_ManagePermissions_ByRole;Contact_ManagePermissions_ByRoleNoFund-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="permissionConfigList" type="String[]" access="global" default="[]"/>
+    <aura:attribute name="isReady" type="Boolean" access="global" default="false"/>
+    <aura:attribute name="selectedTab" default="pTab1" type="String" access="global"/>
+    <aura:attribute name="confirmationCancelled" default="false" required="true" description="Has a tab change been cancelled?" access="global" type="Boolean"/>
+    <aura:handler name="change" value="{!v.selectedTab}" action="{!c.handleChange}"/>
+    <aura:handler name="change" value="{!v.pageReference}" action="{!c.resetPageState}" />
+
+    <aura:if isTrue="{!v.isReady}">
+        <!--<lightning:tabset aura:id="permissionTabs" selectedTabId="{!v.selectedTab}">-->
+            <!--<lightning:tab label="Document" id="pTab1" aura:id="pTab1">-->
+                                <!--&lt;!&ndash;THIS IS ALL BODY CONTENT - IT WILL BE REPLACED BY TAB CHANGE. (For performance)&ndash;&gt;-->
+                <!--<CT_PE:ManagePermission-->
+                                         <!--recordId="{!v.pageReference.state.c__recordId}"-->
+                                         <!--recordName="{!v.pageReference.state.c__recordName}"-->
+                                         <!--permissionConfigName="{!v.permissionConfigList[0]}"-->
+                                         <!--componentName="permissionTab1" aura:id="permissionTab1"-->
+                                        <!--pageHeaderOffset="-56"-->
+                                         <!--/>-->
+            <!--</lightning:tab>-->
+            <!--<lightning:tab label="Role" id="pTab2" aura:id="pTab2">-->
+                <!--&lt;!&ndash;THIS IS ALL BODY CONTENT - IT WILL BE REPLACED BY TAB CHANGE.&ndash;&gt;-->
+                <!--<CT_PE:ManagePermission-->
+                                        <!--recordId="{!v.pageReference.state.c__recordId}"-->
+                                        <!--recordName="{!v.pageReference.state.c__recordName}"-->
+                                        <!--permissionConfigName="{!v.permissionConfigList[1]}"-->
+                                        <!--componentName="permissionTab2" aura:id="permissionTab2"-->
+                                        <!--pageHeaderOffset="-56"-->
+                                        <!--/>-->
+            <!--</lightning:tab>-->
+            <!--<lightning:tab label="Role(No Fund)" id="pTab3" aura:id="pTab3">-->
+                <!--&lt;!&ndash;THIS IS ALL BODY CONTENT - IT WILL BE REPLACED BY TAB CHANGE.&ndash;&gt;-->
+                <!--<CT_PE:ManagePermission-->
+                                        <!--recordId="{!v.pageReference.state.c__recordId}"-->
+                                        <!--recordName="{!v.pageReference.state.c__recordName}"-->
+                                        <!--permissionConfigName="{!v.permissionConfigList[2]}"-->
+                                        <!--componentName="permissionTab3" aura:id="permissionTab3"-->
+                                        <!--pageHeaderOffset="-56"-->
+                                        <!--/>-->
+            <!--</lightning:tab>-->
+        <!--</lightning:tabset>-->
+        <div class="slds-tabs_default" aura:id="permissionTabs">
+            <ul class="slds-tabs_default__nav" role="tablist">
+                <li class="slds-tabs_default__item slds-is-active" id="pTab1LI" aura:id="pTab1LI" title="Item One" role="presentation">
+                    <a class="slds-tabs_default__link" href="javascript:void(0);" role="tab" tabindex="0" aria-selected="true" aria-controls="pTab1Default" aura:id="pTab1" id="pTab1" onclick="{!c.selectTab}">Document</a>
+                </li>
+                <li class="slds-tabs_default__item" id="pTab2LI" aura:id="pTab2LI" title="Item Two" role="presentation">
+                    <a class="slds-tabs_default__link" href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false" aria-controls="pTab2Default" aura:id="pTab2" id="pTab2" onclick="{!c.selectTab}">Role</a>
+                </li>
+                <li class="slds-tabs_default__item" id="pTab3LI" aura:id="pTab3LI" title="Item Three" role="presentation">
+                    <a class="slds-tabs_default__link" href="javascript:void(0);" role="tab" tabindex="-1" aria-selected="false" aria-controls="pTab3Default" aura:id="pTab3" id="pTab3" onclick="{!c.selectTab}">Role(No Fund)</a>
+                </li>
+            </ul>
+            <div aura:id="pTab1Default" class="slds-tabs_default__content slds-show" role="tabpanel" aria-labelledby="pTab1">
+                <CT_PE:ManagePermission
+                        recordId="{!v.pageReference.state.c__recordId}"
+                        recordName="{!v.pageReference.state.c__recordName}"
+                        permissionConfigName="{!v.permissionConfigList[0]}"
+                        componentName="permissionTab1" aura:id="permissionTab1"
+                        pageHeaderOffset="-56"
+                />
+            </div>
+            <div aura:id="pTab2Default" class="slds-tabs_default__content slds-hide" role="tabpanel" aria-labelledby="pTab2">
+                <CT_PE:ManagePermission
+                        recordId="{!v.pageReference.state.c__recordId}"
+                        recordName="{!v.pageReference.state.c__recordName}"
+                        permissionConfigName="{!v.permissionConfigList[1]}"
+                        componentName="permissionTab2" aura:id="permissionTab2"
+                        pageHeaderOffset="-56"
+                />
+            </div>
+            <div aura:id="pTab3Default" class="slds-tabs_default__content slds-hide" role="tabpanel" aria-labelledby="pTab3">
+                <CT_PE:ManagePermission
+                        recordId="{!v.pageReference.state.c__recordId}"
+                        recordName="{!v.pageReference.state.c__recordName}"
+                        permissionConfigName="{!v.permissionConfigList[2]}"
+                        componentName="permissionTab3" aura:id="permissionTab3"
+                        pageHeaderOffset="-56"
+                />
+            </div>
+        </div>
+    </aura:if>
+</aura:component>

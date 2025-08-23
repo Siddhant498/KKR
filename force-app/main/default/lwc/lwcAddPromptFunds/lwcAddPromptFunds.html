@@ -1,0 +1,20 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner size="large" alternative-text="Loading"></lightning-spinner>
+    </template>
+    <template if:true={isSuccess}>
+        Successfully added following funds to the campaign:
+        <ul class="slds-list_dotted">
+            <template for:each={fundsAdded} for:item="fund">
+                <li key={fund.Id}>
+                    <lightning-button
+                        label={fund.Name}
+                        variant="base"
+                        onclick={handleFundClick}
+                        data-id={fund.Id}
+                    ></lightning-button>
+                </li>
+            </template>
+        </ul>
+    </template>
+</template>

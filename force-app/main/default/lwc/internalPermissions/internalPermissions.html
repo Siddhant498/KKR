@@ -1,0 +1,857 @@
+<!--
+  @description       : 
+  @author            : Hymavathi Pogili,Priya Madhuri
+  @last modified on  : 03-25-2024
+  @last modified by  : Hymavathi Pogili
+-->
+<template>
+    <lightning-tabset active-tab-value={defTabName} class="slds-tabs_medium">
+        <template for:each={mainTbNames} for:item="tbName"><!--  12/21/2023 Hyma -->
+            <lightning-tab label={tbName.label} value={tbName.value} key={tbName.value} onactive={getMainTabName}>
+                    <div class="slds-page-header">
+                        <div class="slds-page-header__row">
+                            <div class="slds-page--title">
+                                <div class="slds-media">
+                                    <div class="slds-media__figure">
+                                        <span class="slds-icon_container slds-icon-standard-contact" title="contact">
+                                            <lightning-icon icon-name={iconName} alternative-text="Contact"
+                                                title="Contact" size="medium">
+                                            </lightning-icon>
+                                            <span class="slds-assistive-text">{contxtHeaderValue} </span>
+                                        </span>
+                                    </div>
+                                    <div class="slds-media__body">
+                                        <div class="slds-page-header__name">
+                                            <div class="slds-page-header__name-title">
+                                                <h1>
+                                                    <a onclick={navigateToContact}>
+                                                        <span class="slds-page-header__title slds-truncate"
+                                                            title="contact">{contxtHeaderValue}</span>
+                                                    </a>
+                                                </h1>
+                                            </div>
+                                        </div>
+                                        <template for:each={subHdrFields} for:item="fldItem">
+                                            <p key={fldItem} class="slds-page-header__name-meta slds-line-clamp" style='max-width: 80%; !important'><b>{fldItem.fldName}:</b> {fldItem.fldVal}
+                                            </p>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slds-page-header__col-actions">
+                            <div class="slds-page-header__controls">
+                                <div class="slds-page-header__control slds-float_right">
+                                    <template if:true={deleteTab}>
+                                        <lightning-button label="Review and Save" variant="brand" class="slds-m-left_x-small" disabled = {bindIsScreenReadOnly}
+                                            onclick={handleReviewAndSave}></lightning-button>
+                                    </template>
+                                    <template if:false={deleteTab}>
+                                        <lightning-button label="Save Permission" variant="brand" class="slds-m-left_x-small"
+                                            onclick={saveRolePermissionDynamic} disabled={hasDataChanged}></lightning-button>
+                                    </template>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <template if:true={deleteTab}>
+                        <div class="slds-p-top_small">
+                            <h2 class="slds-text-heading_small warning-message" >The requested action will be processed and reflected in portal</h2>
+                        </div>
+                        <div class="slds-p-top_large">
+                            <lightning-button-group>
+                                <lightning-button disabled = {bindIsScreenReadOnly} label="Delete All" onclick={handleDeleteAll} variant={deleteAll}></lightning-button>
+                                <lightning-button disabled = {bindIsScreenReadOnly} label="Delete Selective" onclick={handleSelective} variant ={deleteSelective}></lightning-button>
+                            </lightning-button-group>
+                        </div>
+                </template>
+        <div if:true={showModal}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01"
+                class="slds-modal slds-fade-in-open" >
+            <div class="slds-modal__container" style="min-width: 70%;">
+
+                <div class="slds-modal__header">
+                    <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate">Delete Permissions Summary</h1>
+                </div>
+                <div class="slds-modal__content" id="modal-content-id-1" style="overflow: scroll;">
+                    <div class="itemsTable">
+                <div class="table-container">
+                <template for:each={tableData} for:item="table" for:index="index"> 
+                    <div key={table} class="table-wrapper">     
+                    <table key={table} aria-multiselectable="true"
+                        class="slds-table slds-table_bordered slds-table_fixed-layout" style="width:auto;"
+                            role="grid" aria-label="Example advanced table of Opportunities in actionable mode">
+                            <thead>
+                                <tr class="slds-line-height_reset" style="height:20px;">
+                                    <th width="70" style="padding-left: 5px;">
+                                        <div class="slds-truncate" title="Select">{table.Name}</div>
+                                    </th>
+                                    <th class="" scope="col" width="100">
+                                        <div class="slds-truncate" title="Items"></div>
+                                    </th>
+                                    <th class="" scope="col" width="100">
+                                        <div class="slds-truncate" title="Items"></div>
+                                    </th>
+                                    <th class="" scope="col" width="100">
+                                        <div class="slds-truncate" title="Record Type">
+                                            <template if:true={table.permissionDoc}>
+                                            <lightning-button-icon icon-name="utility:page" size="small" variant="brand"></lightning-button-icon>
+                                            </template>
+                                        </div>
+                                    </th>
+                                    <th class="" scope="col" width="200">
+                                        <div class="slds-truncate" title="Issuer Entity Name">
+                                            <template if:true={table.permissionMail}>
+                                            <lightning-button-icon icon-name="utility:email" size="small" variant="brand"></lightning-button-icon>
+                                            </template>
+                                        </div>
+                                    </th>
+                                </tr>    
+                            </thead>
+                            <tbody>
+                            <template for:each={table.permHeaders} for:item="perm" for:index="index">
+                                <tr class="slds-hint-parent" key={perm.permName}>
+                                    <td data-label="Account Name">
+                                        <div class="slds-truncate" title="Cloudhub"></div>
+                                    </td>
+                                    <td data-label="Account Name">
+                                        <div class="slds-truncate" title="Cloudhub"></div>
+                                    </td>
+                                    <td data-label="Close Date">
+                                        <div class="slds-truncate" title="4/14/2015">{perm.permName}</div>
+                                    </td>
+                                    <td data-label="Prospecting">
+                                        <template if:true={table.permissionDoc}>
+                                        <div class="slds-truncate" title="Prospecting">{perm.docCount}</div>
+                                        </template>
+                                    </td>
+                                    <td data-label="Prospecting">
+                                        <template if:true={table.permissionMail}>
+                                        <div class="slds-truncate" title="Prospecting">{perm.mailCount}</div>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>      
+                            </tbody>       
+                    </table> 
+                  </div>  
+                </template>
+                </div>     
+                </div>
+                  <div class="slds-p-top_small">
+                      <h class="slds-p-left_x-small"> Number of Permissions to Delete : {totalPermCount} </h>
+                  </div>
+                  <div class="slds-p-top_small">
+                </div>
+                </div>
+                <div class="slds-modal__footer">
+                    <span class="warning-message">
+                        <b>Warning</b>: Permissions will be deleted upon Save
+                    </span>
+                    <lightning-button label="Cancel" onclick={handleCancel} class="slds-var-m-right_x-small"></lightning-button>
+                    <lightning-button label="Save Permissions" variant="brand" disabled = {isSaveBulkActionButtonDisable} onclick={handleSaveBulkActions}></lightning-button>
+                </div>
+                <lightning-spinner variant="brand" if:true={showSpinner}></lightning-spinner>
+
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+
+    </div>
+    <!-- Added by Hyma 12/29/2023 -->
+    <div if:true={ShowSaveModal}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-05"
+            class="slds-modal slds-fade-in-open" >
+        <div class="slds-modal__container" style="min-width: 70%;">
+
+            <div class="slds-modal__header">
+                <h1 id="modal-heading-05" class="slds-modal__title slds-hyphenate">Saving Permissions</h1>
+            </div>
+            <div class="slds-modal__content" id="modal-content-id-5" style="">
+                <div style="display:inline-flex;width:100%;padding: 13px;background: #f97b00;margin-top: 5px;margin-bottom: 10px;">
+                    <div style="width:8%">
+                        <lightning-icon icon-name="utility:warning" alternative-text="Warning!" title="Warning"></lightning-icon> 
+                    </div>
+                    <div style="width:92%">
+                        <div style="font-size: 16px;">Limit Exception Encountered!</div>
+                        <div>A limit exception occured due to high amount of permissions being created. System will try to save again with  new limit: 100</div>
+                    </div>
+                </div>
+                <!--<div style="display:inline-flex;width:100%;padding: 13px;">
+                    <div style="width:50%;text-align:center">
+                        Active permissions processed : {totalSaveRecords}
+                    </div>
+                    <div style="width:50%;text-align:center">
+                        Permissions saved : {savedPermissions}
+                    </div>
+                </div>-->
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</div>
+<!-- End Added by Hyma 12/29/2023 -->
+            <template if:true={showData}>
+                <lightning-tabset active-tab-value="" class="slds-tabs_medium">
+                    <template for:each={headerVal} for:item="mdtItem" for:index="index">
+                        <div key={mdtItem.Id}>                    
+                            <lightning-tab label={mdtItem.tabNm} value={mdtItem.Id} onactive={getTabName}>
+                                <div class="slds-var-m-around_small">
+                                            <lightning-layout>
+                                                <template for:each={mdtItem.subHdr} for:item="hdrItem" for:index="childindex">
+                                                    <lightning-layout-item size={mdtItem.size} padding="horizontal-small" key={hdrItem.Id}>                                 
+                                                        <div class="slds-form-element">
+                                                    <div style="display:flex; flex-direction: row; justify-content:space-between"
+										            class="slds-var-m-top_medium">
+                                                            <label class="slds-form-element__label" for={hdrItem.Id}
+                                                                id={hdrItem.headerName}>
+                                                        <template if:true={hdrItem.invTogg}>
+                                                            <div style="margin-top:-15px !important">
+                                                            <lightning-button-group>
+                                                                <!--<template for:each={hdrItem.toggLabels} for:item="toggItem">-->
+                                                                    <lightning-button label="Investors" onclick={handleInvClick} variant={invVariantVal}></lightning-button>
+                                                                    <lightning-button label="Investments" onclick={handleInvstmntClick} variant ={invstVariantVal}></lightning-button>
+                                                           
+                                                           <!-- </template>-->
+                                                            </lightning-button-group>
+                                                            </div>
+                                                            <!--<lightning-button label="Investors" slot="actions" onclick={handleInvClick} variant={invVariantVal}>
+                                                                </lightning-button>
+                                                            <lightning-button label="Investments" slot="actions" onclick={handleInvstmntClick} variant ={invstVariantVal}>
+                                                                </lightning-button>-->
+                                                        </template>
+                                                        <template if:false={hdrItem.invTogg}>
+                                                            <b>{hdrItem.headerName}</b>
+                                                        </template>
+                                                        <!--:: Dynamic Search Button  Priya Start Here:: -->
+                                                        <template if:true= {hdrItem.isSearchVisible}>
+                                                           <lightning-button disabled = {isSearchInvestor} id= {hdrItem.Id} data-id={hdrItem.buttonIdentifier} name = {hdrItem.Id} data-name={hdrItem.headerName}
+                                                             label= {hdrItem.searchVisibleText} style="margin: 0 0 0 0" onclick= {handleSearchPopup}
+                                                            variant="Neutral" class="slds-float_right">                                                                        
+                                                            </lightning-button>                                                            
+                                                        </template>
+
+                                                                <!-- <lightning-button label= "Search" onclick={handleSearchclick} variant="Neutral" class="slds-float_right">                                                                        
+                                                                </lightning-button> -->
+                                                             
+
+                                                        <!--:: Dynamic Search Button  Priya End Here:: -->
+
+                                                        <div style="margin-top:15px !important">
+                                                        </div>
+                                                            </label>
+                                                    </div>
+
+<!--::: Search Popup Hyma Starts Here :::-->
+<div if:true={showPopup}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_large slds-model_large-custom">
+            <div class="slds-modal__container slds-model_large-custom">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse">
+                    <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+                      <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#close"></use>
+                    </svg>
+                    <span class="slds-assistive-text">Cancel and close</span>
+                  </button>
+                  <div class="slds-modal__header">
+                    <h1 id="modal-heading-07" class="slds-modal__title slds-hyphenate">{popupHeading}</h1>
+                </div>
+                <div class="slds-modal__content" id="modal-content-id-8">
+                    <lightning-spinner variant="brand" if:true={showSpinner}></lightning-spinner>
+                    <div class="slds-form-element" style="margin:10px">
+                        <label class="slds-form-element__label" for="combobox-id-39">Search By</label>
+                        <div class="slds-form-element__control">
+                            <div class="slds-combobox-group">
+                                <div class="slds-combobox_object-switcher slds-combobox-addon_start">
+                                    <lightning-combobox
+                                        name=""
+                                        label=""
+                                        variant = "label-hidden"
+                                        value={value}
+                                        placeholder="Search All"
+                                        options={options}
+                                        onchange={handleInvestorChange} ></lightning-combobox>
+                                </div>
+                                <div class="custom-space"></div>
+                                <div class="slds-combobox_container slds-combobox-addon_end">
+                                    <template if:false={isBoolean}>
+                                    <lightning-input variant="label-hidden"
+                                                        class='abc'
+                                                        type="search" 
+                                                        onchange={handleInvSearch}   
+                                                        value={search}></lightning-input>
+                                    </template>
+                                    <template if:true={isBoolean}>
+                                    <lightning-combobox 
+                                                    name=""
+                                                    label=""
+                                                    variant = "label-hidden"
+                                                    placeholder="Select one"
+                                                    options={booelanOptions}
+                                                    value={search}
+                                                    onchange={handleInvSearch} >
+                                    </lightning-combobox>
+                                   </template>
+                                    
+                                </div>
+                            </div>
+                           <!--<div class="slds-combobox-group">
+                                <template  if:true={isBoolean}>
+                                        <lightning-radio-group name="radioGroup"
+                                        label=""
+                                        options={booelanOptions}
+                                        value={search}
+                                        onchange={handleInvSearch}   
+                                        type="radio"></lightning-radio-group>
+                                    </template>
+                            </div>-->
+                        </div>
+                    </div>
+                   
+                    <div class="slds-form-element" style="margin:10px">
+                         <div style="height: 300px;">
+                              <template if:true={isRecords}>
+                            <lightning-datatable
+                                key-field="Id"
+                                data={data}
+                                columns={columns}
+                                onrowselection={handleSelected}
+                                selected-rows={setSelectedRows}>
+                            </lightning-datatable>
+                             </template>
+                        </div>
+                    </div>
+                   
+                </div>
+                <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" aria-label="Cancel and close" onclick={handlePopupCancel}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick = {handleOnSearchSave} disabled = {isDisableSearchSave}>Save</button>
+                  </div>
+
+            </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+</div>          
+
+<!--::: Search Popup Hyma Ends Here :::-->           
+
+                                                            <div class="slds-form-element__control">
+                                                                <div class="slds-combobox_container" style="z-index:1">
+                                                                    <div
+                                                                        class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                                                                        <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                                                            role="none">
+                                                                            <lightning-input id={hdrItem.Id} variant="label-hidden"
+                                                                                data-filtervar={hdrItem.filterVar} data-subobj={hdrItem.subVar}
+                                                                                type="search" placeholder={hdrItem.filterName}
+                                                                                data-parent={index} data-child={childindex}
+                                                                                onchange={handleSearch} data-var={hdrItem.dtVar} value={hdrItem.search} disabled = {isSearchDisabled}>
+                                                                            </lightning-input>
+                                                                
+                                                                                <lightning-spinner if:true={isLoading} size="small" variant="brand"></lightning-spinner>
+                                                     
+                                                                        </div>
+                                                                        <div id={hdrItem.Id}
+                                                                            class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid"
+                                                                            role="listbox">
+                                                                            <ul class="slds-listbox slds-listbox_vertical slds-scrollable_y"
+                                                                                role="presentation" style="min-height: 200px; height:10rem;">
+                                                                                <li role="presentation" class="slds-listbox__item">
+                                                                                    <div aria-selected="true"
+                                                                                        class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                                                                        role="option" tabindex="0">
+                                                                                        <template if:false={hdrItem.showSearchResults}>
+                                                                                        <span class="slds-media__body">
+                                                                                        <a onclick={selectAll}
+                                                                                            data-var={hdrItem.dtVar}>Select All</a> | <a
+                                                                                            data-var={hdrItem.dtVar}
+                                                                                            onclick={unselectAll}>Unselect All</a>
+                                                                                        </span>
+                                                                                        </template>
+                                                                                        <template if:true={hdrItem.showSearchResults}>
+                                                                                            <div><i style="color: rgb(21, 137, 238);" data-aura-rendered-by="2:1931;a">Search results...</i></div>
+                                                                                        </template>
+                                                                                    </div>
+                                                                                </li>
+                                                                                <template for:each={hdrItem.headerData} for:item="co">
+                                                                                    <li role="presentation" class="slds-listbox__item"  data-filtervar={hdrItem.filterVar}
+                                                                                        key={co.id} onclick={toggle} data-id={co.id} data-subobj={hdrItem.subVar}
+                                                                                        data-var={hdrItem.dtVar}>
+                                                                                        <div aria-selected="true" class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                                                                            role="option" tabindex="0">
+                                                                                            <lightning-icon icon-name="utility:check" if:true={co.selected} size="xx-small" class="purple-non-utility-icon"></lightning-icon>
+                                                                                            <lightning-icon icon-name="utility" if:false={co.selected} size="xx-small"></lightning-icon>
+                                                                                            <span class="slds-media__body slds-var-m-left_xx-small">
+                                                                                                {co.nameStr}
+                                                                                            </span>
+                                                                                        </div>
+                                                                                    </li>
+                                                                                </template>
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>                                    
+                                                    </lightning-layout-item>
+                                                </template>
+                                            </lightning-layout>
+                                </div>
+                               <div style="height:200px;"></div>
+                                <template if:false={deleteTab}>
+                                <lightning-card>
+                                    <div class="slds-border_top slds-border_bottom slds-m-top_xx-large">
+                                        <div
+                                            class="slds-m-top_medium slds-m-bottom_medium slds-text-align_right slds-p-right_medium">
+                                            <lightning-button label="Load Permission" disabled = {bindIsScreenReadOnly} slot="actions" onclick={buildPermissionData}>
+                                            </lightning-button>
+                                        </div>
+                                        <table class="slds-table slds-table_cell-buffer slds-table_bordered"
+                                                    aria-label="Example default base table of Opportunities">
+                                                    <!---:::Adding Permission Type as a header starts here-->
+                                                    <template if:true={permTypeSet}>
+                                                        <thead>
+                                                            <tr class="slds-hint-parent">
+                                                                <th colspan="2"></th>
+                                                                <template for:each={permTypes} for:item="PermType" for:index="index">
+                                                                    <th colspan={PermType.size} key={PermType.name} scope="col">
+                                                                        <div class="slds-truncate" style="font-size: 18px;" title={PermType.name}>
+                                                                            {PermType.name}
+                                                                        </div>
+                                                                    </th>
+                                                                </template>
+                                                                <th colspan="1"></th>
+                                                            </tr>
+                                                        </thead>
+                                                    </template>
+                                                    <!---:::Adding Permission Type as a header End here-->
+                                                    <thead>
+                                                        <tr class="slds-line-height_reset">
+                                                            <th colspan="2"></th>
+                                                            <template for:each={permissionMainHeader} for:item="Per" for:index="index">
+                                                                <th class="" scope="col" key={Per} style={width}>
+                                                                    <div class="slds-truncate" style="white-space: normal;" title={Per}>{Per}</div>
+                                                                </th>
+                                                            </template>
+                                                            <th class="" scope="col">
+                                                                <div class="slds-truncate"></div>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <thead>
+                                                        <tr class="slds-hint-parent">
+                                                            <th class="" scope="col">
+                                                                <div class="slds-truncate lgc-bg">
+                                                                </div>
+                                                            </th>
+                                                            <template for:each={permissionSubHeader} for:item="Per"
+                                                                for:index="index">
+                                                                <th class="" scope="col" key={Per} style="width: 30%;">
+                                                                    <div class="slds-truncate" title={Per}>{Per}
+                                                                    </div>
+                                                                </th>
+                                                            </template>
+                                                            <template for:each={permissionSubHeaders} for:item="Per"
+                                                                for:index="index">
+                                                                <th data-label="authorized" key={Per.Name}>
+                                                                    <div class="slds-truncate lgc-bg">
+                                                                        <template if:true={permissionAuthDoc}>
+                                                                            <lightning-button-icon-stateful
+                                                                                icon-name="utility:page" size="small"
+                                                                                class="slds-m-right_xx-small"
+                                                                                onclick={toggleAelectAllPermission}
+                                                                                data-name="docValue" data-type="doc"
+                                                                                data-id={index} disabled = {bindIsScreenReadOnly}
+                                                                                selected={Per.docValue}></lightning-button-icon-stateful>
+                                                                        </template>
+                                                                        <template if:true={permissionAuthEmail}>
+                                                                            <lightning-button-icon-stateful
+                                                                                icon-name="utility:email" size="small"
+                                                                                onclick={toggleAelectAllPermission}
+                                                                                data-name="mailValue" data-type="email"
+                                                                                data-id={index} disabled = {bindIsScreenReadOnly}
+                                                                                selected={Per.mailValue}>
+                                                                            </lightning-button-icon-stateful>
+                                                                        </template>
+                                                                    </div>
+                                                                </th>
+                                                            </template>
+
+
+                                                            <th data-label="clearAll">
+                                                                <div class="slds-truncate lgc-bg">
+                                                                    <lightning-button-icon-stateful
+                                                                        icon-name="utility:clear" size="small" disabled = {bindIsScreenReadOnly}
+                                                                        onclick={handleClearAll}></lightning-button-icon-stateful>
+                                                                </div>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                      <!--  <tr class="slds-hint-parent">
+                                                            <td class="">
+                                                                <div class="slds-truncate lgc-bg">
+                                                                    <template if:true={permissionAuthDoc}>
+                                                                        <lightning-button-icon-stateful
+                                                                            icon-name="utility:page" size="small"
+                                                                            class="slds-m-right_xx-small"
+                                                                            data-fld="docValue"
+                                                                            onclick={toggleRowContactPermission} disabled = {bindIsScreenReadOnly}
+                                                                            data-flds="rowDocState"
+                                                                            selected={contactrowDocState}>
+                                                                        </lightning-button-icon-stateful>
+                                                                    </template>
+                                                                    <template if:true={permissionAuthEmail}>
+                                                                        <lightning-button-icon-stateful
+                                                                            icon-name="utility:email" size="small"
+                                                                            data-fld="mailValue"
+                                                                            data-flds="rowMailState" disabled = {bindIsScreenReadOnly}
+                                                                            onclick={toggleRowContactPermission}
+                                                                            selected={contactrowMailState}>
+                                                                        </lightning-button-icon-stateful>
+                                                                    </template>
+                                                                </div>
+                                                            </td>
+                                                            <td data-label="contact string">
+                                                                <div class="slds-truncate"><b>{contactString}</b></div>
+                                                            </td>
+                                                            <template if:true={isFund}>
+                                                                <td data-label="">
+                                                                    <div class="slds-truncate"></div>
+                                                                </td>
+                                                            </template>
+                                                            <template for:each={permissionSubHeaders} for:item="Per"
+                                                                for:index="index">
+                                                                <td data-label="auth" key={Per.Name}>
+                                                                    <div class="slds-truncate lgc-bg">
+                                                                        <template if:true={permissionAuthDoc}>
+                                                                            <lightning-button-icon-stateful disabled = {bindIsScreenReadOnly}
+                                                                                icon-name="utility:page" size="small"
+                                                                                class="slds-m-right_xx-small"
+                                                                                onclick={toggleAelectAllPermission}
+                                                                                data-name="docValue" data-type="doc"
+                                                                                data-id={index}
+                                                                                selected={Per.docValue}></lightning-button-icon-stateful>
+                                                                        </template>
+                                                                        <template if:true={permissionAuthEmail}>
+                                                                            <lightning-button-icon-stateful disabled = {bindIsScreenReadOnly}
+                                                                                icon-name="utility:email" size="small"
+                                                                                onclick={toggleAelectAllPermission}
+                                                                                data-name="mailValue" data-type="email"
+                                                                                data-id={index}
+                                                                                selected={Per.mailValue}>
+                                                                            </lightning-button-icon-stateful>
+                                                                        </template>
+                                                                    </div>
+                                                                </td>
+                                                            </template>
+
+                                                            <td data-label="clearAll">
+                                                                <div class="slds-truncate">
+                                                                    <lightning-button-icon-stateful
+                                                                        icon-name="utility:clear" size="small"
+                                                                        onclick={handleClearAll} disabled = {bindIsScreenReadOnly} 
+                                                                        class="icon-bg"></lightning-button-icon-stateful>
+                                                                </div>
+                                                            </td>
+                                                        </tr> -->
+                                                         <template for:each={permissionData} for:item="pd" for:index="parentIndex">
+                                                            <tr class="slds-hint-parent" key={pd.condocId}>
+                                                                <td class="">
+                                                                    <div class="slds-truncate lgc-bg">
+                                                                        <template if:true={permissionAuthDoc}>
+                                                                            <lightning-button-icon-stateful
+                                                                                icon-name="utility:page" size="small"
+                                                                                class="slds-m-right_xx-small"
+                                                                                data-id={parentIndex}
+                                                                                data-fld="docValue"
+                                                                                data-samefld="docval"
+                                                                                onclick={toggleContactRowPermission} disabled = {bindIsScreenReadOnly}
+                                                                                data-flds="rowDocState"
+                                                                                selected={pd.contact.contactrowDocState}></lightning-button-icon-stateful>
+                                                                                <!--<lightning-button-icon-stateful
+                                                                                icon-name="utility:page" size="small"
+                                                                                class="slds-m-right_xx-small"
+                                                                                data-id={parentIndex}
+                                                                                data-fld="docValue"
+                                                                                data-samefld="docval"
+                                                                                onclick={toggleContactRowPermission} disabled = {bindIsScreenReadOnly}
+                                                                                data-flds="rowDocState"
+                                                                                selected={pd.rowDocState}></lightning-button-icon-stateful>-->
+                                                                        </template>
+                                                                        <template if:true={permissionAuthEmail}>
+                                                                            <lightning-button-icon-stateful
+                                                                                icon-name="utility:email" size="small"
+                                                                                data-id={parentIndex}
+                                                                                data-fld="mailValue"
+                                                                                data-samefld="mailval"
+                                                                                data-flds="rowMailState"
+                                                                                onclick={toggleContactRowPermission} disabled = {bindIsScreenReadOnly}
+                                                                                selected={pd.contact.contactrowMailState}>
+                                                                            </lightning-button-icon-stateful>
+                                                                            <!--<lightning-button-icon-stateful
+                                                                                icon-name="utility:email" size="small"
+                                                                                data-id={parentIndex}
+                                                                                data-fld="mailValue"
+                                                                                data-samefld="mailval"
+                                                                                data-flds="rowMailState"
+                                                                                onclick={toggleContactRowPermission} disabled = {bindIsScreenReadOnly}
+                                                                                selected={pd.rowMailState}>
+                                                                            </lightning-button-icon-stateful>-->
+                                                                        </template>
+                                                                    </div>
+                                                                </td>
+                                                                <template if:true={isFund}>
+                                                                    <td data-label="Fund Name">
+                                                                        <div class="slds-truncate">{pd.fund}</div>
+                                                                    </td>
+                                                                </template>
+                                                                <td data-label="Investor Name">
+                                                                    <div class="slds-truncate"><b>{pd.contact.Name}</b></div>
+                                                                    <!--<div class="slds-truncate"><b>{pd.investor}</b></div>-->
+                                                                </td>
+                                                                <template for:each={pd.permissionSubHeaders} for:item="per"
+                                                                    for:index="index">
+                                                                    <td data-label="auth" key={per.contacId}>
+                                                                        <div class="slds-truncate lgc-bg">
+                                                                            <template if:true={permissionAuthDoc}>
+                                                                                <lightning-button-icon-stateful
+                                                                                    icon-name="utility:page"
+                                                                                    size="small" selected={per.docval}
+                                                                                    class="slds-m-right_xx-small"
+                                                                                    data-id={index}
+                                                                                    data-index={parentIndex} disabled = {bindIsScreenReadOnly}
+                                                                                    data-fld="docValue"
+                                                                                    data-samefld="docval"
+                                                                                    onclick={toggleConIndPermission}>
+                                                                                </lightning-button-icon-stateful>
+                                                                            </template>
+                                                                            <template if:true={permissionAuthEmail}>
+                                                                                <lightning-button-icon-stateful
+                                                                                    icon-name="utility:email"
+                                                                                    size="small"
+                                                                                    selected={per.mailval}
+                                                                                    data-id={index}
+                                                                                    data-index={parentIndex} disabled = {bindIsScreenReadOnly}
+                                                                                    data-fld="mailValue"
+                                                                                    data-samefld="mailval"
+                                                                                    onclick={toggleConIndPermission}>
+                                                                                </lightning-button-icon-stateful>
+                                                                            </template>
+                                                                        </div>
+                                                                    </td>
+                                                                </template>
+                                                                <td data-label="clearRow">
+                                                                    <div class="slds-truncate">
+                                                                        <lightning-button-icon-stateful
+                                                                            icon-name="utility:clear"
+                                                                            onclick={clearConRowPermissions} disabled = {bindIsScreenReadOnly}
+                                                                            data-id={index} data-index={parentIndex}
+                                                                            size="small"
+                                                                            class="icon-bg"></lightning-button-icon-stateful>
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                             <template for:each={pd.permissionData} for:item="perm" for:index="childIndex">
+                                                             <tr class="slds-hint-parent" key={perm.docId}>
+                                                                <td class="">
+                                                                    <div class="slds-truncate lgc-bg">
+                                                                        <template if:true={permissionAuthDoc}>
+                                                                            <lightning-button-icon-stateful
+                                                                                icon-name="utility:page" size="small"
+                                                                                class="slds-m-right_xx-small"
+                                                                                data-fld="docValue" data-id={parentIndex} data-child={childIndex}
+                                                                                onclick={toggleRowPermission} disabled = {bindIsScreenReadOnly}
+                                                                                data-flds="rowDocState"
+                                                                                data-conflds="contactrowDocState"
+                                                                                
+                                                                                selected={perm.rowDocState}>
+                                                                            </lightning-button-icon-stateful>  
+                                                                        </template>
+                                                                        <template if:true={permissionAuthEmail}>
+                                                                            <lightning-button-icon-stateful
+                                                                                icon-name="utility:email" size="small"
+                                                                                data-fld="mailValue" data-id={parentIndex} data-child={childIndex}
+                                                                                data-flds="rowMailState" disabled = {bindIsScreenReadOnly}
+                                                                                data-conflds="contactrowMailState"
+                                                                                onclick={toggleRowPermission}
+                                                                                selected={perm.rowMailState}>
+                                                                            </lightning-button-icon-stateful>
+                                                                        </template>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="slds-truncate">{perm.investor}</div>
+                                                                </td>
+                                                                <template for:each={perm.childPermissions} for:item="chppd" for:index="chilpermindex">
+                                                                    <td data-label="auth" key={chppd.docId}>
+                                                                        <div class="slds-truncate lgc-bg">
+                                                                            <template if:true={permissionAuthDoc}>
+                                                                                <lightning-button-icon-stateful
+                                                                                    icon-name="utility:page"
+                                                                                    size="small" selected={chppd.docValue}
+                                                                                    class="slds-m-right_xx-small"
+                                                                                    data-id={index} data-child={chilpermindex} data-childperm={childIndex}
+                                                                                    data-index={parentIndex} disabled = {bindIsScreenReadOnly}
+                                                                                    data-fld="docValue"
+                                                                                    onclick={toggleIndividualPermission}>
+                                                                                </lightning-button-icon-stateful>
+                                                                            </template>
+                                                                            <template if:true={permissionAuthEmail}>
+                                                                                <lightning-button-icon-stateful
+                                                                                    icon-name="utility:email"
+                                                                                    size="small"
+                                                                                    selected={chppd.mailValue}
+                                                                                    data-id={index} data-child={chilpermindex} data-childperm={childIndex}
+                                                                                    data-index={parentIndex} disabled = {bindIsScreenReadOnly}
+                                                                                    data-fld="mailValue"
+                                                                                    onclick={toggleIndividualPermission}>
+                                                                                </lightning-button-icon-stateful>
+                                                                            </template>
+                                                                        </div>
+                                                                    </td>
+                                                                </template>
+                                                                <td data-label="clearRow">
+                                                                    <div class="slds-truncate">
+                                                                        <lightning-button-icon-stateful
+                                                                            icon-name="utility:clear"
+                                                                            onclick={clearRowPermissions} disabled = {bindIsScreenReadOnly}
+                                                                            data-id={index} data-index={parentIndex} data-child={childIndex}
+                                                                            size="small"
+                                                                            class="icon-bg"></lightning-button-icon-stateful>
+                                                                    </div>
+                                                                </td>
+
+                                                                
+                                                             </tr>
+                                                            </template>
+                                                         </template>
+                                                    </tbody>
+                                        </table>
+                                    </div>
+                                </lightning-card>
+                                <lightning-card>
+                                  <!-- <div class="slds-m-top_medium slds-m-bottom_medium slds-align_absolute-center">
+                                        <lightning-button label="Previous" class="slds-p-right_medium" disabled={isPrev}
+                                            onclick={handlePrevAction} icon-name="utility:back" name="prev"></lightning-button>
+                                        <span class="slds-badge slds-badge_lightest">
+                                            Page {pageNumber} of {totalPages}
+                                        </span>
+                                        <span class="slds-badge slds-badge_lightest">
+                                        </span>        
+                                        <lightning-button label="Next" class="slds-p-right_medium" disabled={isNext}
+                                            onclick={handleNextAction} icon-name="utility:forward" name="next"></lightning-button>
+                                    </div>-->
+                                    <!--PAGE NAVIGATION-->
+                                  <div class="slds-align_absolute-center" style="height:5rem">
+                                        <lightning-button disabled={isPrev} icon-name="utility:jump_to_left" label="First" class="slds-p-horizontal_x-small" 
+                                          alternative-text="first page" onclick={firstPage}></lightning-button>
+                                        <lightning-button disabled={isPrev} icon-name="utility:chevronleft" label="Previous" 
+                                            alternative-text="Previous" onclick={handlePrevAction}></lightning-button>
+                                        &nbsp;
+                                        <span class="slds-badge">Showing {pageNumber} &nbsp;of&nbsp; {totalPages} &nbsp;&nbsp;Page(s)</span>
+                                        &nbsp;  
+                                        <lightning-button disabled={isNext} icon-name="utility:chevronright" label="Next" 
+                                                alternative-text="Next" onclick={handleNextAction} class="slds-p-horizontal_x-small" icon-position="right"></lightning-button>
+                                        <lightning-button disabled={isNext} icon-name="utility:jump_to_right" label="Last"
+                                                 alternative-text="last page" onclick={lastPage} icon-position="right"></lightning-button>    
+                                    </div>
+                            </lightning-card>
+                        </template>
+                        </lightning-tab>
+                    </div>
+                </template>
+                </lightning-tabset>
+            </template>
+            <template if:true={showDeleteData}>
+                    <template for:each={headerVal} for:item="mdtItem">
+                        <div key={mdtItem.Id}>
+                                <div class="slds-var-m-around_small">
+                                    <lightning-layout>
+                                        <template for:each={mdtItem.subHdr} for:item="hdrItem">
+                                            <lightning-layout-item size={mdtItem.size} padding="horizontal-small" key={hdrItem.Id}>                                   
+                                                <div class="slds-form-element">
+                                                    <div style="display:flex; flex-direction: row; justify-content:space-between"
+										            class="slds-var-m-top_medium">
+                                                        <label class="slds-form-element__label" for={hdrItem.Id}
+                                                            id={hdrItem.headerName}>
+                                                            <template if:true={hdrItem.invTogg}>
+                                                                <div style="margin-top:-15px !important">
+                                                                <lightning-button-group>
+                                                                        <lightning-button label="Investors" onclick={handleInvClick} variant={invVariantVal}></lightning-button>
+                                                                        <lightning-button label="Investments" onclick={handleInvstmntClick} variant ={invstVariantVal}></lightning-button>
+                                                                </lightning-button-group>
+                                                                </div>
+                                                            </template>
+                                                        <template if:false={hdrItem.invTogg}>
+                                                            <b>{hdrItem.headerName}</b>
+                                                        </template>
+                                                        </label>
+                                                    </div>
+                                                    <div class="slds-form-element__control">
+                                                        <div class="slds-combobox_container" style="z-index:1">
+                                                            <div
+                                                                class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                                                                <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                                                    role="none">
+                                                                    <lightning-input id={hdrItem.Id} variant="label-hidden"
+                                                                        data-filtervar={hdrItem.filterVar} data-subobj={hdrItem.subVar}
+                                                                        type="search" placeholder={hdrItem.filterName}
+                                                                        onchange={handleSearch} data-var={hdrItem.dtVar} value={hdrItem.search}>
+                                                                    </lightning-input>
+                                                                    <lightning-spinner if:true={isLoading} size="small" variant="brand"></lightning-spinner>
+                                                                </div>
+                                                                <div id={hdrItem.Id}
+                                                                    class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid"
+                                                                    role="listbox">
+                                                                    <ul class="slds-listbox slds-listbox_vertical slds-scrollable_y"
+                                                                        role="presentation" style="min-height: 200px; height:10rem;">
+                                                                        <li role="presentation" class="slds-listbox__item">
+                                                                            <div aria-selected="true"
+                                                                                class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                                                                role="option" tabindex="0">
+                                                                                <template if:false={hdrItem.showSearchResults}>
+                                                                                <span class="slds-media__body">
+                                                                                <a onclick={selectAll}
+                                                                                    data-var={hdrItem.dtVar}>Select All</a> | <a
+                                                                                    data-var={hdrItem.dtVar}
+                                                                                    onclick={unselectAll}>Unselect All</a>
+                                                                                </span>
+                                                                                </template>
+                                                                                <template if:true={hdrItem.showSearchResults}>
+                                                                                    <div><i style="color: rgb(21, 137, 238);" data-aura-rendered-by="2:1931;a">Search results...</i></div>
+                                                                                </template>
+                                                                            </div>
+                                                                        </li>
+                                                                        <template for:each={hdrItem.headerData} for:item="co">
+                                                                            <li role="presentation" class="slds-listbox__item"  data-filtervar={hdrItem.filterVar}
+                                                                                key={co.id} onclick={toggle} data-id={co.id} data-subobj={hdrItem.subVar}
+                                                                                data-var={hdrItem.dtVar}>
+                                                                                <div aria-selected="true" class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                                                                    role="option" tabindex="0">
+                                                                                    <lightning-icon icon-name="utility:check" if:true={co.selected} size="xx-small" class="purple-non-utility-icon"></lightning-icon>
+                                                                                    <lightning-icon icon-name="utility" if:false={co.selected} size="xx-small"></lightning-icon>
+                                                                                    <span class="slds-media__body slds-var-m-left_xx-small">
+                                                                                        {co.nameStr}
+                                                                                    </span>
+                                                                                </div>
+                                                                            </li>
+                                                                        </template>
+                                                                    </ul>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </lightning-layout-item>
+                                        </template>
+                                    </lightning-layout> 
+                                </div>
+                               <div style="height:200px;"></div>
+                    </div>
+                </template>
+            </template>
+            </lightning-tab>
+        </template>
+    </lightning-tabset>
+    <lightning-spinner if:true={showSpinner} variant="brand"></lightning-spinner>
+</template>

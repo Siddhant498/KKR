@@ -1,0 +1,77 @@
+<template>
+    <div class="lookupBlock" id="lookup">
+        <template if:false={editable}>
+            <!-- Render clickable value-->
+            <div class="display-container" style={computedStyle}>
+                <a href={recordLink} target="_blank" class="record-link">
+                    </br> {value}
+                </a>
+            </div>
+        </template>
+
+        <template if:true={editable}>
+            <!-- Render lookup input field in edit mode -->
+            <template if:true={showLink}>
+                <div class="display-container" style={computedStyle}>
+                    <a href={recordLink} target="_blank" class="record-link">
+                        {value}
+                    </a>
+                </div>
+            </template>
+
+            <template if:true={showLookup}>
+                <lightning-input id="myInput" 
+                class="lookup-input" type="search" 
+                placeholder={placeholder} 
+                value={value}
+                data-id={context} 
+                data-api-name={fieldName} 
+                data-object-api-name={object} 
+                onblur={handleBlur}
+                onchange={handleLookupChange} 
+                onkeyup={handleSearch}
+                data-row-index={rowIndex}
+                data-column-name={columnName}>
+                </lightning-input>
+            </template>
+
+            <!-- Display Search Results -->
+            <template if:true={searchResults}>
+                <div class="search-results-overlay ">
+                    <ul class="slds-listbox slds-listbox_vertical" role="listbox">
+                        <template for:each={searchResults} for:item="rec">
+                            <li key={rec.id} class="slds-listbox__item" role="presentation">
+                                <div onclick={handleSelect} data-id={rec.id} data-mainfield={rec.mainField}
+                                    data-api-name={fieldName}
+                                    class="slds-media slds-listbox__option slds-listbox__option_entity" role="option">
+                                    <span class="slds-media__body">
+                                        <span class="slds-listbox__option-text">
+                                            <mark>{rec.mainField}</mark>
+                                        </span>
+                                    </span>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+        </template>
+
+        <!-- Render dynamic edit button next to the link only if editable is true -->
+        <template if:true={editable}>
+            <span class="slds-grid slds-grid_align-spread slds-cell-edit">
+                <button 
+                    data-id={context} 
+                    class="slds-button slds-button_icon slds-cell-edit__button slds-m-left_x-small" 
+                    tabindex="-1" 
+                    title="Edit"
+                    onclick={handleEditClick}>
+                    <svg class="slds-button__icon slds-button__icon_hint slds-button__icon_lock slds-button__icon_small slds-button__icon_edit slds-icon slds-icon-text-default slds-icon_xx-small" aria-hidden="true">
+                    <use xlink:href="/_slds/icons/utility-sprite/svg/symbols.svg?cache=9.37.1#edit"></use>
+                    </svg>
+                    <span class="slds-assistive-text">Edit</span>
+                </button>
+            </span>
+        </template>
+</div>
+</template>

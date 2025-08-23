@@ -1,0 +1,17 @@
+.total-amount-green-bold {
+    color: #2e7d32 !important; /* Salesforce green */
+    font-weight: bold !important;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.pagination-info {
+    font-size: 0.95rem;
+    color: #333;
+}

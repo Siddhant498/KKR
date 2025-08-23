@@ -1,0 +1,10 @@
+.background{
+    --slds-c-alert-color-background: red;
+    --slds-c-alert-text-color: white;
+    --slds-c-alert-sizing-border: 2px;
+    --slds-c-alert-spacing-block-end: 0.00005rem ;
+    --slds-c-alert-spacing-block-start: 0.00005rem;
+}
+h2{
+    font-size: 13px;
+}

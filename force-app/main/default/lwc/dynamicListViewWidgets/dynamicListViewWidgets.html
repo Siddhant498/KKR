@@ -1,0 +1,107 @@
+<template>
+    <lightning-card >
+        <div class="slds-p-around_xxx-small slds-p-around_none" style={checkIfOnlyCheckFilter}>
+            <div class="slds-grid slds-wrap ">
+                <template if:true={metadataRecords}>
+                    <template for:each={metadataRecords} for:item="field">
+                        <!-- Make field box compact -->
+                        <div key={field.apiName} class="sleek-container slds-m-bottom_x-small">
+                            <!-- Picklist Field -->
+                            <template if:true={field.isPicklist}>
+                                <lightning-combobox 
+                                    class="sleek-field slds-input slds-input_xx-small slds-m-bottom_xx-small"                                    
+                                    key={field.apiName}
+                                    data-api-name={field.apiName}
+                                    data-object-api-name={field.objectApiName} 
+                                    placeholder={field.label} 
+                                    options={field.picklistValues} 
+                                    value={field.value}
+                                    data-type={field.type}
+                                    onchange={handleChange}>
+                                </lightning-combobox>
+                            </template>
+
+                            <!-- Reference Field -->
+                            <template if:true={field.isReference}>
+                                <div class="sleek-field slds-input slds-input_xx-small slds-m-bottom_xx-small">
+                                    <lightning-input type="search" 
+                                        key={field.apiName}
+                                        data-api-name={field.apiName}
+                                        data-object-api-name={field.objectApiName} 
+                                        placeholder={field.label}
+                                        value={field.value} 
+                                        onchange={handleSelect}
+                                        onkeyup={handleSearch}
+                                        required={required}
+                                        onblur={handleInputBlur}>
+                                    </lightning-input>
+                                </div>
+
+                                <!-- Display Search Results -->
+                                <template if:true={field.searchResults}>
+                                    <div class="search-results-overlay">
+                                        <ul class="slds-listbox slds-listbox_vertical" role="listbox">
+                                            <template for:each={field.searchResults} for:item="rec">
+                                                <li key={rec.id} class="slds-listbox__item" role="presentation">
+                                                    <div onclick={handleSelect} data-id={rec.id}
+                                                         data-mainfield={rec.mainField} data-api-name={field.apiName}
+                                                         class="slds-media slds-listbox__option slds-listbox__option_entity"
+                                                         role="option">
+                                                        <span class="slds-media__body">
+                                                            <span class="slds-listbox__option-text">
+                                                                <mark>{rec.mainField}</mark>
+                                                            </span>
+                                                        </span>
+                                                    </div>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </template>
+                            </template>
+
+                            <!-- Text Field -->
+                            <template if:true={field.isText}>
+                                <lightning-input 
+                                    class="sleek-field slds-input slds-input_xx-small slds-m-bottom_xx-small"
+                                    type="text"
+                                    key={field.apiName}
+                                    data-api-name={field.apiName}
+                                    data-object-api-name={field.objectApiName} 
+                                    placeholder={field.label}
+                                    value={field.value}
+                                    data-type={field.type}
+                                    onchange={handleChange} >
+                                </lightning-input>
+                            </template>
+
+                            <!-- Checkbox Field -->
+                            <template if:true={field.isCheckbox}>
+                                <lightning-input type="checkbox" id="myCheckbox"
+                                    class="sleek-checkbox slds-checkbox slds-m-bottom_xx-small"
+                                    key={field.apiName}
+                                    data-api-name={field.apiName}
+                                    data-object-api-name={field.objectApiName} 
+                                    label={field.label}
+                                    checked={field.value}
+                                    onchange={handleChangeCheckbox}>
+                                </lightning-input>
+                            </template>
+
+                            <!-- Refresh Icon next to the last filter -->
+                            <template if:true={field.isLastFilter}>
+                                <lightning-button-icon 
+                                    class={lastFilterClass}
+                                    icon-name="utility:refresh" 
+                                    alternative-text="Refresh"
+                                    onclick={handleResetFilters}
+                                    size="small" >
+                                </lightning-button-icon>
+                            </template>
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

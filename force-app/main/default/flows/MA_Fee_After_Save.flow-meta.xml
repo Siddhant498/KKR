@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>53.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>If_Ex_Portfolio_Update_Deal</name>
+        <label>If Ex-Portfolio, Update Deal</label>
+        <locationX>182</locationX>
+        <locationY>575</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Is_Stamp_Ex_Portfolio</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Status_Stamp__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Ex-Portfolio</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Deal_MA_Fee_Status</targetReference>
+            </connector>
+            <label>Is Stamp Ex-Portfolio?</label>
+        </rules>
+    </decisions>
+    <description>After MA Fee record is created</description>
+    <interviewLabel>MA Fee - After Save {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>MA Fee - After Save</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Current_Pipeline_Status</name>
+        <label>Get Current Pipeline Status</label>
+        <locationX>182</locationX>
+        <locationY>335</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Set_Stamp</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Deal__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>CT_PE__Project__c</object>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>CT_PE__Status__c</queriedFields>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Set_Stamp</name>
+        <label>Set Stamp</label>
+        <locationX>182</locationX>
+        <locationY>455</locationY>
+        <connector>
+            <targetReference>If_Ex_Portfolio_Update_Deal</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Status_Stamp__c</field>
+            <value>
+                <elementReference>Get_Current_Pipeline_Status.CT_PE__Status__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Deal_MA_Fee_Status</name>
+        <label>Update Deal MA Fee Status</label>
+        <locationX>50</locationX>
+        <locationY>695</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Deal__c</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>MA_Fee_Status__c</field>
+        </inputAssignments>
+        <object>CT_PE__Project__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Current_Pipeline_Status</targetReference>
+        </connector>
+        <object>M_A_Fee__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

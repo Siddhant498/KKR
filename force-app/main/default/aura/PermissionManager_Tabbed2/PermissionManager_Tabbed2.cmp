@@ -1,0 +1,74 @@
+<aura:component access="global" implements="lightning:isUrlAddressable,force:appHostable,flexipage:availableForAllPageTypes">
+    <aura:attribute name="recordId" type="String" access="global"/>
+    <aura:attribute name="recordName" type="String" access="global"/>
+    <aura:attribute name="packageNamespace" type="String" access="global" default="CT_PE__"/>
+    <aura:attribute name="tabs" type="List" access="global"/>
+    <aura:attribute name="configNames" type="List" access="global"/>
+    <aura:attribute name="tabNames" type="List" access="global"/>
+    <aura:attribute name="activeConfigName" type="String" access="global" default=""/>
+    <aura:attribute name="selectedTabId" type="String" access="private"/>
+    <aura:attribute name="enabledMode" type="String" access="global" default=""/>
+    <aura:attribute name="isReady" type="Boolean" access="global" default="false"/>
+    <aura:attribute name="isAddMode" type="Boolean" access="global" default="false"/>
+
+    <!-- Offset -->
+    <aura:attribute name="pageOffset_add" type="Integer" access="global" default="58"/>
+    <aura:attribute name="tableOffset_add" type="Integer" access="global" default="58"/>
+    <aura:attribute name="pageOffset_edit" type="Integer" access="global" default="-58"/>
+    <aura:attribute name="tableOffset_edit" type="Integer" access="global" default="-58"/>
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="change" value="{!v.pageReference}" action="{!c.resetPageState}" />
+
+    <div class="slds-box_border">
+        <aura:if isTrue="{!v.isReady}">
+            <div class="slds-float_right slds-p-top_small slds-p-horizontal_small">
+                <div class="slds-page-header__title">
+                <span class="slds-m-right_small">
+                    {! v.isAddMode ? 'ADD PERMISSIONS' : 'EDIT PERMISSIONS' }
+                </span>
+
+                    <aura:if isTrue="{! empty(v.enabledMode) }">
+                        <lightning:buttonIcon class="slds-m-bottom_xx-small"
+                                              iconName="{! 'utility:' + (v.isAddMode ? 'edit' : 'add') }"
+                                              variant="border"
+                                              onclick="{! c.toggleAddMode }"/>
+                    </aura:if>
+
+                </div>
+            </div>
+
+            <lightning:tabset aura:id="tab-container" onselect="{! c.onselectTabset }">
+                <aura:iteration items="{! v.tabs }" var="tabInfo">
+                    <lightning:tab label="{! tabInfo.label }" id="{! tabInfo.id }">
+
+                    </lightning:tab>
+                </aura:iteration>
+            </lightning:tabset>
+
+            <aura:if isTrue="{! !empty(v.activeConfigName) }">
+                <aura:if isTrue="{! v.isAddMode }">
+                    <CT_PE:PermissionAdd packageNamespace="{! v.packageNamespace }"
+                                            recordId="{! v.recordId }"
+                                            recordName="{! v.recordName }"
+                                            permissionConfigName="{! v.activeConfigName }"
+                                            aura:id="permission-table"
+                                            pageHeaderOffset="{! v.pageOffset_add }"
+                                            tableHeaderOffset="{! v.tableOffset_add }"
+                                            cellLimit="50" insertLimit="200"/>
+
+                    <aura:set attribute="else">
+                        <CT_PE:PermissionEdit packageNamespace="{! v.packageNamespace }"
+                                                recordId="{! v.recordId }"
+                                                recordName="{! v.recordName }"
+                                                permissionConfigName="{! v.activeConfigName }"
+                                                aura:id="permission-table"
+                                                pageHeaderOffset="{! v.pageOffset_edit }"
+                                                tableHeaderOffset="{! v.tableOffset_edit }"/>
+                    </aura:set>
+                </aura:if>
+            </aura:if>
+
+        </aura:if>
+    </div>
+</aura:component>

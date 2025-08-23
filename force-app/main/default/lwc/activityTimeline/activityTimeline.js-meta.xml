@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>48.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Activity_Timeline</masterLabel>
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__HomePage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage,lightning__RecordPage,lightning__HomePage">
+            <property label = "Load More Count" name="loadMoreCount" type="Integer" default="2" description="Number of Activities to be loaded on click of Load More" />
+            <property label = "Number of Past Activities" name="pastActivitiesCount" type="Integer" default="3" description="Number of Activities to be shown in Past Activities" />
+            <property label = "Number of Upcoming Activities" name="upcomingActivitiesCount" type="Integer" default="2" description="Number of Activities to be shown in Upcoming Activities"/>
+            <property label = "Order of Past Activities" name="pastActivitiesOrder" type="String" default="DESC" description="Order of Activities to be shown in Past Activities" placeholder="Past Activities Order" datasource="ASC, DESC"/>
+            <property label = "Order of Upcoming Activities" name="upcomingActivitiesOrder" type="String" default="ASC" description="Order of Activities to be shown in Upcoming Activities" placeholder="Upcoming Activities Order"  datasource="ASC, DESC"/>
+            <property label = "Configuration Record Page" name="recordConfigurationPage" type="String" description="Metadata Set to be linked with this Flexi Page" placeholder="Metadat Record Set to be linked"/>
+            <property label = "Record Id" name="recordId" type="String" description="Do Not Fill" />
+            <property label = "Object Api Name" name="objectApiName" type="String" description="Do Not Fill" />
+            <supportedFormFactors>
+                <supportedFormFactor type="Large"/>
+                <supportedFormFactor type="Small"/>
+            </supportedFormFactors>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

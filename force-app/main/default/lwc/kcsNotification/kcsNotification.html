@@ -1,0 +1,23 @@
+<template>
+    <div class="slds-m-around_medium">
+    <lightning-record-edit-form object-api-name="KCS_Notification_List__c"  density="comfy">
+        <lightning-input-field  field-name="KCS_Search_for_Notification_Recipient__c"  onchange={handleContactChange}>
+        </lightning-input-field>
+    </lightning-record-edit-form>
+    </div>
+
+   
+    <template if:true={selectedFinalRow}>    
+        <lightning-card >
+        <div class="datatable-container">
+                <lightning-datatable
+                    data={selectedFinalRow}
+                    columns={employeeColumns}
+                    key-field="Id"
+                    selected-rows={selectedRows} 
+                    onrowselection={handleRowAction}>
+                </lightning-datatable>
+            </div>
+        </lightning-card>
+    </template>   
+</template>

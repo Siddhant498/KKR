@@ -1,0 +1,161 @@
+<template>
+
+ <!-- <template if:true={isMobileflag}>
+     <lightning-card title="HI Mobile"></lightning-card>
+   <lightning-card title={LWCtitle}> -->
+    <!-- <template if:true={processedData}>
+        <ul class="slds-list_vertical slds-has-dividers_around-space">
+            <template for:each={processedData} for:item="row">
+
+                <li key={row.id} class="slds-list__item">
+                    <lightning-layout vertical-align="start">
+                        <lightning-layout-item size="12">
+                            <template for:each={row.rowData} for:item="cell">
+                                <div key={cell.label} class="slds-grid slds-wrap">
+                                    <span class="slds-col slds-size_1-of-2 slds-text-title_bold">
+                                        {cell.label}:
+                                    </span>
+                                    <span class="slds-col slds-size_1-of-2">
+                                        {cell.value}
+                                    </span>
+                                </div>
+                            </template>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                </li>
+            </template>
+        </ul>
+         </template> -->
+    <!-- </lightning-card> 
+</template>  -->
+
+<template if:false={isMobileflag}> 
+    <lightning-card title={LWCtitle} >
+         <!-- <lightning-card title="Trades Under Account"> -->
+         <div class="slds-m-top_xx-small slds-text-align_right">
+            <lightning-button-icon
+                icon-name="utility:filter"
+                alternative-text="Filter"
+                onclick={toggleFilterVisibility}
+                class="slds-m-right_small"
+            ></lightning-button-icon>
+            <!-- <lightning-button
+                label="Show Filters"
+                onclick={toggleFilterVisibility}
+            ></lightning-button> -->
+        </div>
+        <template if:true={filtersVisible}>
+           <!-- Add a dummy state variable to force rerender by toggling filtersVisible -->
+           <div class="slds-m-around_medium slds-grid slds-gutters ">
+                <template for:each={filterConfig} for:item="filter">
+                    <div key={filter.fieldName} class="slds-col slds-size_1-of-6">
+                        <template if:true={filter.typeIsDate}>
+                            <lightning-input
+                                type="date"
+                                label={filter.label}
+                                value={filter.value}
+                                onchange={handleDynamicFilterChange}
+                                data-id={filter.fieldName}
+                            ></lightning-input>
+                        </template>
+                        <template if:true={filter.typeIsNumber}>
+                            <lightning-input
+                                type="number"
+                                label={filter.label}
+                                value={filter.value}
+                                onchange={handleDynamicFilterChange}
+                                data-id={filter.fieldName}
+                            ></lightning-input>
+                        </template>
+                        <template if:true={filter.typeIsPicklist}>
+                            <lightning-combobox
+                                label={filter.label}
+                                value={filter.value}
+                                options={filter.options}
+                                onchange={handleDynamicFilterChange}
+                                data-id={filter.fieldName}
+                            ></lightning-combobox>
+                        </template>
+                    </div>
+                </template>
+            </div>
+            <div class="slds-m-around_medium slds-text-align_right">
+                <lightning-button
+                    label="Apply Filters"
+                    onclick={applyFilters}
+                ></lightning-button>
+                <lightning-button
+                    label="Clear Filters"
+                    onclick={clearFilters}
+                ></lightning-button>
+            </div>
+        </template>
+      
+     
+            <lightning-datatable
+            key-field="id"
+            data={tradesdatatable}
+            columns={columns}
+            hide-checkbox-column="true"
+            onsort={handleSort}
+            sorted-by={sortedBy}
+            sorted-direction={sortedDirection}
+            ></lightning-datatable>
+     <!--        <div class="slds-m-top_medium slds-align_absolute-center">
+   <lightning-combobox
+        label="Records per page"
+        value={pageSize}
+        options={pageSizeOptions}
+        onchange={handlePageSizeChange}
+        class="slds-m-right_small"
+        style="width: 150px;"
+    ></lightning-combobox>
+      <lightning-button label="First" data-action="first" onclick={handlePageChange} disabled={isFirstDisabled}></lightning-button>
+<lightning-button label="Prev" data-action="prev" onclick={handlePageChange} disabled={isPrevDisabled}></lightning-button>
+<span class="slds-m-horizontal_medium">{paginationInfo}</span>
+<lightning-button label="Next" data-action="next" onclick={handlePageChange} disabled={isNextDisabled}></lightning-button>
+<lightning-button label="Last" data-action="last" onclick={handlePageChange} disabled={isLastDisabled}></lightning-button> 
+</div> -->
+<div class="pagination-controls">
+    <span>Show</span>
+    <lightning-combobox
+        value={pageSize}
+        options={pageSizeOptions}
+        onchange={handlePageSizeChange}
+        variant="label-hidden"
+        style="width: 70px;"
+    ></lightning-combobox>
+    <span>entries</span>
+    <span class="pagination-info">{paginationInfo}</span>
+    <lightning-button-icon icon-name="utility:chevronleft" onclick={handlePageChange} data-action="prev" disabled={isPrevDisabled} alternative-text="Previous"></lightning-button-icon>
+    <lightning-button-icon icon-name="utility:chevronright" onclick={handlePageChange} data-action="next" disabled={isNextDisabled} alternative-text="Next"></lightning-button-icon>
+</div>
+     
+        <!-- <template if:false={filtersVisible}>
+          <lightning-datatable
+            key-field="id"
+            data={trades}
+            columns={columns}
+            hide-checkbox-column="true"
+            ></lightning-datatable>
+        </template>
+         -->
+           <div class="slds-m-top_medium">
+            <span class="slds-text-title_bold">Total Amount (USD): </span>
+            <lightning-formatted-number 
+                value={totalAmount} 
+                format-style="currency" 
+                currency-code="USD" 
+                minimum-fraction-digits="2"
+                maximum-fraction-digits="2"
+                class="total-amount-green-bold"
+            >
+            </lightning-formatted-number>
+        </div>
+    </lightning-card>
+
+ </template> 
+
+ <template if:true={isLoading}>
+    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+</template>

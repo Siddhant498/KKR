@@ -1,0 +1,26 @@
+<apex:page standardController="Contact" showHeader="false" sidebar="false" docType="html-5.0" html-style="height: 100%">
+    <apex:form >
+        <CT_UI:S1SmartTransfer smartTransfer="Permission_Clone" showLabel="false" showButtons="false" attributeId="permissionclone" addModal="false" callbackOnSave="onSave();" callbackOnCancel="onCancel();" parentRecordID="{!Contact.Id}"/>
+    </apex:form>
+
+    <script type='text/javascript' src='/canvas/sdk/js/publisher.js'></script>
+    <apex:includeScript value="{!URLFOR($Resource.CT_UI__UI_Resources_V2, 'jquery/jquery-1.12.4.min.js')}" />
+    <apex:includeScript value="{!URLFOR($Resource.CT_UI__UI_Resources_V2, 'jquery/jquery-ui-1.11.4.min.js')}" />
+    <script>
+        var j$ = jQuery.noConflict();
+        function onSave() {
+            if (!j$('[id$="errorMessages"]').html()) {
+                Sfdc.canvas.publisher.publish({ name: "publisher.close",
+                        payload:{ refresh:"true" }});
+            }
+        }
+        Sfdc.canvas.publisher.subscribe({name: "publisher.showPanel",
+            onData:function(e) {
+                Sfdc.canvas.publisher.publish({name:"publisher.setValidForSubmit", payload:"true"});
+        }});
+        Sfdc.canvas.publisher.subscribe({ name: "publisher.post",
+            onData: function(e) {
+                permissioncloneCallSave();
+        }}); 
+    </script>
+</apex:page>

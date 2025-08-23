@@ -1,0 +1,28 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,lightning:isUrlAddressable" access="global" >
+    <aura:attribute type="Integer" name="loadMoreCount"/>
+    <aura:attribute type="Integer" name="upcomingLimitViewAll"/>
+    <aura:attribute type="Integer" name="pastLimitViewAll"/>
+    <aura:attribute type="String" name="upcomingOrderViewAll"/>
+    <aura:attribute type="String" name="pastOrderViewAll"/>
+    <aura:attribute type="String" name="fieldSet"/>
+    <aura:attribute type="String" name="objectname"/>
+    <aura:attribute type="String" name="recordId"/>
+    <aura:attribute type="String" name="recordNameViewAll"/>
+    <aura:attribute type="Boolean" name="showHeader" default = 'false'/>
+    <aura:attribute type="Boolean" name="isUpcomingViewAll"/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}"/>
+    <c:viewAllLightningPage 
+                            loadMoreCount="{!v.loadMoreCount}"
+                            pastActivitiesCount = "{!v.upcomingLimitViewAll}"
+                            pastActivitiesOrder="{!v.pastOrderViewAll}"
+                            upcomingActivitiesOrder="{!v.upcomingOrderViewAll}"
+                            upcomingActivitiesCount="{!v.pastLimitViewAll}"
+                            recordConfigurationPage="{!v.fieldSet}"
+                            objectApiName="{!v.objectname}"
+                            recordId="{!v.recordId}"
+                            showHeader="{!v.showHeader}"
+                            isPast="{!v.isPast}"
+                            activityRecName="{!v.recordNameViewAll}"
+                            isUpcomingViewAll="{!v.isUpcomingViewAll}"/>
+    
+</aura:component>

@@ -1,0 +1,12 @@
+<aura:component implements="force:lightningQuickAction,flexipage:availableForRecordHome,force:hasRecordId" controller="PermissionLoadingAction_Controller">
+	<aura:attribute name="uploadText" type="String"/>
+	<aura:attribute name="uploadLinks" type="String[]"/>
+	<aura:attribute name="filetype" type="List" default="['.csv']" />
+	<lightning:fileUpload label="Upload File"
+						  onuploadfinished="{!c.handleUploadFinished}"
+						  accept="{!v.filetype}"/>
+	{!v.uploadText}
+	<aura:iteration items="{!v.uploadLinks}" var="l">
+		<a href="{!'/one/one.app?#/sObject/'+ l + '/view'}" target="_blank">Click Here</a>
+	</aura:iteration>
+</aura:component>

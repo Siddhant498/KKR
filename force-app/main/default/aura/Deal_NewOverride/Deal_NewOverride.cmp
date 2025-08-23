@@ -1,0 +1,11 @@
+<aura:component implements="force:appHostable,force:lightningQuickAction,lightning:actionOverride" controller="Deal_Override_Controller">
+    <aura:attribute name="allowNewDealsFromTab" type="boolean" default="true"/>
+    <aura:attribute name="messageOverride" type="String" default=""/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <lightning:navigation aura:id="navService"/>
+
+        <div class="slds-text-align_center slds-text-heading_medium" style="font-weight:normal;">
+            <br><br></br></br>
+            <ui:outputText value="{!v.messageOverride}"/>
+        </div>
+</aura:component>

@@ -1,0 +1,3 @@
+<apex:page standardController="Account">
+    <apex:outputPanel style="text-align:center;font-size:15px;color:white;background-color:red;display:blocked;" rendered="{!Account.Sponsor_Checkbox__c = true}">Sponsor</apex:outputPanel>
+</apex:page>

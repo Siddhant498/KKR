@@ -1,0 +1,6 @@
+<template>
+    <div class="container">
+        <c-activity-timeline-activities objectname={objectApiName} record-id={recordId} upcomingpast-limit={upcomingActivitiesCount} upcoming="true" load-more-count={loadMoreCount} order={upcomingActivitiesOrder} field-set={recordConfigurationPage} oncustomevent={handleCount} upcoming-limit-view-all={upcomingActivitiesCount} past-limit-view-all={pastActivitiesCount}  upcoming-order-view-all={upcomingActivitiesOrder} past-order-view-all={pastActivitiesOrder} ></c-activity-timeline-activities>
+        <c-activity-timeline-activities objectname={objectApiName} record-id={recordId} upcomingpast-limit={pastActivitiesCount} upcoming="false" load-more-count={loadMoreCount} order={pastActivitiesOrder} field-set={recordConfigurationPage} oncustomevent={handleCount} upcoming-limit-view-all={upcomingActivitiesCount} past-limit-view-all={pastActivitiesCount}  upcoming-order-view-all={upcomingActivitiesOrder} past-order-view-all={pastActivitiesOrder} ></c-activity-timeline-activities>
+    </div>
+</template>

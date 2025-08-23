@@ -1,0 +1,3 @@
+<aura:component implements="force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId" > 
+    <CT_UI:SmartAdder smartAdderName="AddAssociatedCompanies" recordId="{! v.recordId }" defaultValues="{!'contactId='+v.recordId}"/>
+</aura:component>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Found_RM_Contacts</name>
+        <label>Found RM Contacts?</label>
+        <locationX>182</locationX>
+        <locationY>395</locationY>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_RIA_Contacts.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_PWP_RM_with_RIA_Contact_Coverage</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>RIA_Coverage</name>
+        <dataType>String</dataType>
+        <expression>IF( AND(NOT(ISBLANK({!$Record.CT_PE__Office__c})),ISPICKVAL({!$Record.Account.RIA_Coverage_Model__c},&quot;Branch&quot;)), {!$Record.CT_PE__Office__r.RIA_Branch_Coverage__r.FirstName} + &quot; &quot; + {!$Record.CT_PE__Office__r.RIA_Branch_Coverage__r.LastName},IF(ISPICKVAL({!$Record.Account.RIA_Coverage_Model__c},&quot;Company&quot;), {!$Record.Account.RIA_Company_Coverage__r.FirstName} + &quot; &quot; +{!$Record.Account.RIA_Company_Coverage__r.LastName}, &quot;&quot;))</expression>
+    </formulas>
+    <interviewLabel>Contact - Before Save - Update PWP RM with RIA Coverage {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Contact - Before Save - Update PWP RM with RIA Coverage</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_RIA_Contacts</name>
+        <label>Get RIA RM Contacts</label>
+        <locationX>182</locationX>
+        <locationY>287</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Found_RM_Contacts</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>RIA_Coverage</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>RecordTypeId</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>0121H000001NDOzQAO</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Update_PWP_RM_with_RIA_Contact_Coverage</name>
+        <label>Update PWP RM with RIA Contact Coverage</label>
+        <locationX>50</locationX>
+        <locationY>503</locationY>
+        <inputAssignments>
+            <field>Generalist_RM__c</field>
+            <value>
+                <elementReference>Get_RIA_Contacts.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_RIA_Contacts</targetReference>
+        </connector>
+        <filterFormula>AND(ISPICKVAL({!$Record.Account.RIA_Coverage_Model__c}, &apos;Company&apos;), {!$Record.Generalist_RM__r.FirstName} + &quot; &quot; + {!$Record.Generalist_RM__r.LastName} &lt;&gt; {!$Record.Account.RIA_Company_Coverage__r.FirstName} + &quot; &quot; +{!$Record.Account.RIA_Company_Coverage__r.LastName}, NOT(ISBLANK({!$Record.Account.RIA_Company_Coverage__c}))) || AND(ISPICKVAL({!$Record.Account.RIA_Coverage_Model__c}, &apos;Branch&apos;),{!$Record.Generalist_RM__r.FirstName} + &quot; &quot; + {!$Record.Generalist_RM__r.LastName} &lt;&gt; {!$Record.CT_PE__Office__r.RIA_Branch_Coverage__r.FirstName} + &quot; &quot; + {!$Record.CT_PE__Office__r.RIA_Branch_Coverage__r.LastName}, NOT(ISBLANK({!$Record.CT_PE__Office__r.RIA_Branch_Coverage__c})))
+|| ISCHANGED({!$Record.Account.RIA_Company_Coverage__c}) || ISCHANGED({!$Record.CT_PE__Office__r.RIA_Branch_Coverage__c})</filterFormula>
+        <object>Contact</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Obsolete</status>
+</Flow>

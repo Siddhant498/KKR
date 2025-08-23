@@ -1,0 +1,15 @@
+.modal-footer {
+    text-align: right; /* Align content to the right */
+}
+
+.save-button {
+    margin-top: 10px; /* Adjust margin as needed */
+}
+
+.record-container {
+    display: flex;
+    align-items: center;
+}
+.bold-label {
+    font-weight: bold;
+}

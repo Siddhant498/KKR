@@ -1,0 +1,6 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" access="global">
+        <header class="slds-modal__header slds-card slds-theme_success slds-theme_alert-texture">
+            <h1 class="slds-text-heading_medium" id="prompt-heading-id">Please note that the deal expenses has exceeded (or about to exceed) against the deal budget</h1>
+            <h2 class="slds-text-heading_small" id="prompt-sub-id">Please kindly seek approval and update the deal budget in Polaris below.</h2>
+        </header>    
+</aura:component>

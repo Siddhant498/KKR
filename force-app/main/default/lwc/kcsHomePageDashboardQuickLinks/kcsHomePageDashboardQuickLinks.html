@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title= "Dashboard Links" >
+        <template if:true={customMetadata}>
+            <lightning-datatable 
+                key-field="Id"
+                data={customMetadata}
+                columns={columns}
+                onrowaction={handleRowAction}
+                hide-checkbox-column =true
+                hide-table-header>
+            </lightning-datatable>
+        </template>
+        <template if:true={error}>
+            <div class="slds-text-color_error">{error}</div>
+        </template>
+    </lightning-card>
+</template>

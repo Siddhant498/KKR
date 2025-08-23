@@ -1,0 +1,246 @@
+<template>
+    <lightning-card title="Real Estate Equity IC Approvals" icon-name="custom:custom63">
+        <!-- Loading spinner when processing approvals/rejections -->
+        <template if:true={isLoading}>
+            <div class="spinner-container">
+                <lightning-spinner alternative-text="Loading" size="medium" variant="brand"></lightning-spinner>
+            </div>
+        </template>
+        
+        <!-- Initial loading state -->
+        <template if:true={initialLoad}>
+            <div class="slds-p-around_medium slds-text-align_center">
+                <lightning-spinner alternative-text="Loading records" size="small" variant="brand"></lightning-spinner>
+                <p class="slds-p-top_small">Loading real estate equity records...</p>
+            </div>
+        </template>
+        
+        <!-- Debug info with debug-panel class
+        <div if:true={debugMode} class="debug-panel">
+            <p>Currently selected tab: {selectedICType}</p>
+            <p>Records loaded: {filteredRecords.length}</p>
+            <p>Approvers loaded: {approvers_US_Regional_Real_Estate_IC.length} (US) / {approvers_Global_Real_Estate_IC.length} (Global)</p>
+        </div> -->
+        
+        <template if:false={initialLoad}>
+            
+            <lightning-tabset>
+                <!-- Explicitly set id attributes which can help with event targeting -->
+                <lightning-tab 
+                    id="us-regional-tab" 
+                    label="US Regional Real Estate IC" 
+                    value="US Regional Real Estate IC"
+                    onactive={handleActiveTabChange}>
+                    <template if:true={records}>
+                        <div class="slds-scrollable_x">
+                            <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                                <thead>
+                                    <tr>
+                                        <th class="slds-is-sortable" scope="col" onclick={handleSort} data-field="Deal__r.Name">
+                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                <span class="slds-truncate" title="Deal Name">Deal Name</span>
+                                                <span class="slds-icon_container slds-icon-utility-arrowup">
+                                                    <lightning-icon icon-name={dealNameSortInfo.icon} size="xx-small" class="slds-p-left_x-small"></lightning-icon>
+                                                    <template if:true={dealNameSortInfo.sortOrder}>
+                                                        <span class={dealNameSortInfo.sortOrderClass}>{dealNameSortInfo.sortOrder}</span>
+                                                    </template>
+                                                </span>
+                                            </div>
+                                        </th>                               
+                                        <th>City and State</th>
+                                        <th class="slds-is-sortable" scope="col" onclick={handleSort} data-field="Created_Date__c">
+                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                <span class="slds-truncate" title="IC Created Date">IC Created Date</span>
+                                                <span class="slds-icon_container slds-icon-utility-arrowup">
+                                                    <lightning-icon icon-name={createdDateSortInfo.icon} size="xx-small" class="slds-p-left_x-small"></lightning-icon>
+                                                    <template if:true={createdDateSortInfo.sortOrder}>
+                                                        <span class={createdDateSortInfo.sortOrderClass}>{createdDateSortInfo.sortOrder}</span>
+                                                    </template>
+                                                </span>
+                                            </div>
+                                        </th>
+                                        <th>Deal Team Initials</th>
+                                        <th>Approver Information</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template if:true={records.length}>
+                                        <template for:each={records} for:item="record">
+                                            <tr key={record.Id}>
+                                                <td>
+                                                    <a href="javascript:void(0);" 
+                                                    onclick={navigateToDeal}
+                                                    data-deal-id={record.Deal__c}
+                                                    class="slds-text-link">
+                                                        {record.Deal__r.Name}
+                                                    </a>
+                                                </td>
+                                                <td>{record.Deal__r.CitySta__c}</td>
+                                                <td>{record.Created_Date__c}</td>
+                                                <td>{record.Deal__r.Deal_Team_Initials__c}</td>
+                                                <td>
+                                                    <div class="slds-button-group">
+                                                        <template for:each={record.approverList} for:item="approver">
+                                                            <lightning-button 
+                                                                key={approver.value} 
+                                                                label={approver.label}
+                                                                class="slds-m-right_x-small"
+                                                                data-record-id={record.Id}
+                                                                data-approver-id={approver.value}
+                                                                variant={approver.variant}
+                                                                onclick={handleApproverSelection}>
+                                                            </lightning-button>
+                                                        </template>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </template>
+                                    <template if:false={records.length}>
+                                        <tr>
+                                            <td colspan="5" class="slds-text-align_center">
+                                                No records found for this Investment Committee
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination Controls with pagination-controls class -->
+                        <div class="pagination-controls">
+                            <lightning-button label="Previous" onclick={prevPage} disabled={disablePrevious}></lightning-button>
+                            <span class="pagination-text">Page {currentPage} of {totalPages}</span>
+                            <lightning-button label="Next" onclick={nextPage} disabled={disableNext}></lightning-button>
+                        </div>
+                    </template>
+                </lightning-tab>
+                
+                <lightning-tab 
+                    id="global-tab" 
+                    label="Global Real Estate IC" 
+                    value="Global Real Estate IC"
+                    onactive={handleActiveTabChange}>
+                    <template if:true={records}>
+                        <div class="slds-scrollable_x">
+                            <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                                <thead>
+                                    <tr>
+                                        <th class="slds-is-sortable" scope="col" onclick={handleSort} data-field="Deal__r.Name">
+                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                <span class="slds-truncate" title="Deal Name">Deal Name</span>
+                                                <span class="slds-icon_container slds-icon-utility-arrowup">
+                                                    <lightning-icon icon-name={dealNameSortInfo.icon} size="xx-small" class="slds-p-left_x-small"></lightning-icon>
+                                                    <template if:true={dealNameSortInfo.sortOrder}>
+                                                        <span class={dealNameSortInfo.sortOrderClass}>{dealNameSortInfo.sortOrder}</span>
+                                                    </template>
+                                                </span>
+                                            </div>
+                                        </th>                               
+                                        <th>City and State</th>
+                                        <th class="slds-is-sortable" scope="col" onclick={handleSort} data-field="Created_Date__c">
+                                            <div class="slds-grid slds-grid_vertical-align-center">
+                                                <span class="slds-truncate" title="IC Created Date">IC Created Date</span>
+                                                <span class="slds-icon_container slds-icon-utility-arrowup">
+                                                    <lightning-icon icon-name={createdDateSortInfo.icon} size="xx-small" class="slds-p-left_x-small"></lightning-icon>
+                                                    <template if:true={createdDateSortInfo.sortOrder}>
+                                                        <span class={createdDateSortInfo.sortOrderClass}>{createdDateSortInfo.sortOrder}</span>
+                                                    </template>
+                                                </span>
+                                            </div>
+                                        </th>
+                                        <th>Deal Team Initials</th>
+                                        <th>Approver Information</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template if:true={records.length}>
+                                        <template for:each={records} for:item="record">
+                                            <tr key={record.Id}>
+                                                <td>
+                                                    <a href="javascript:void(0);" 
+                                                    onclick={navigateToDeal}
+                                                    data-deal-id={record.Deal__c}
+                                                    class="slds-text-link">
+                                                        {record.Deal__r.Name}
+                                                    </a>
+                                                </td>
+                                                <td>{record.Deal__r.CitySta__c}</td>
+                                                <td>{record.Created_Date__c}</td>
+                                                <td>{record.Deal__r.Deal_Team_Initials__c}</td>
+                                                <td>
+                                                    <div class="slds-button-group">
+                                                        <template for:each={record.approverList} for:item="approver">
+                                                            <lightning-button 
+                                                                key={approver.value} 
+                                                                label={approver.label}
+                                                                class="slds-m-right_x-small"
+                                                                data-record-id={record.Id}
+                                                                data-approver-id={approver.value}
+                                                                variant={approver.variant}
+                                                                onclick={handleApproverSelection}>
+                                                            </lightning-button>
+                                                        </template>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </template>
+                                    <template if:false={records.length}>
+                                        <tr>
+                                            <td colspan="5" class="slds-text-align_center">
+                                                No records found for this Investment Committee
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination Controls with pagination-controls class -->
+                        <div class="pagination-controls">
+                            <lightning-button label="Previous" onclick={prevPage} disabled={disablePrevious}></lightning-button>
+                            <span class="pagination-text">Page {currentPage} of {totalPages}</span>
+                            <lightning-button label="Next" onclick={nextPage} disabled={disableNext}></lightning-button>
+                        </div>
+                    </template>
+                </lightning-tab>
+            </lightning-tabset>
+        </template>
+
+        <!-- Approval Modal -->
+        <template if:true={showModal}>
+            <section role="dialog" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">Approval Decision</h2>
+                        <button class="slds-button slds-button_icon slds-modal__close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="Close"></lightning-icon>
+                        </button>
+                    </header>
+                    <div class="slds-modal__content">
+                        <div class="modal-content-container">
+                            <p>Would you like to approve or reject this approver?</p>
+                        </div>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button 
+                            label="Approve" 
+                            variant="success" 
+                            data-decision="approve"
+                            onclick={handleApprovalDecision}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+                        <lightning-button 
+                            label="Reject" 
+                            variant="destructive" 
+                            data-decision="reject"
+                            onclick={handleApprovalDecision}>
+                        </lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </lightning-card>
+</template>

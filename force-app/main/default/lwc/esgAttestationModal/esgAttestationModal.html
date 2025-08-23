@@ -1,0 +1,19 @@
+<template>
+    <template if:true={showFlow}>
+        <!-- Modal Overlay -->
+        <div class="modal-backdrop"></div>
+
+        <!-- Modal Container -->
+        <section class="modal">
+            <div class="modal-content">
+                <lightning-card>
+                    <lightning-flow
+                        flow-api-name="Screen_Flow_Deal_ESG_Gating_Issue_Attestation"
+                        flow-input-variables={inputVariables}
+                        onstatuschange={handleFlowStatusChange}>
+                    </lightning-flow>
+                </lightning-card>
+            </div>
+        </section>
+    </template>
+</template>

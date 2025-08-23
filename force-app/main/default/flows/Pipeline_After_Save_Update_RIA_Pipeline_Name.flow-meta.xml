@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>60.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Naming convention: Office Name + AKA Name for Sales Channel = &apos;RIA&apos; Accounts</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Pipeline_Name_with_Branch</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.CT_PE__Office__r.Name} + &quot; - &quot; + {!$Record.CT_PE__Fund__r.AKA_Name_s__c}</expression>
+    </formulas>
+    <interviewLabel>Pipeline - After Save - Update RIA Pipeline Name {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Pipeline - After Save - Update RIA Pipeline Name</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <description>If Pipeline has office populated, use that instead of company name in naming convention</description>
+        <name>Update_Pipeline_Name_RIA</name>
+        <label>Update Pipeline Name with Branch</label>
+        <locationX>176</locationX>
+        <locationY>323</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>Pipeline_Name_with_Branch</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Pipeline_Name_RIA</targetReference>
+        </connector>
+        <filterFormula>TEXT({!$Record.Account.GWS_Account__c}) = &apos;RIA&apos; &amp;&amp; ({!$Record.CT_PE__Office__c} != NULL ||  ISCHANGED({!$Record.CT_PE__Office__c}) )&amp;&amp; {!$Record.RecordType.Name} = &apos;Open Ended&apos;</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

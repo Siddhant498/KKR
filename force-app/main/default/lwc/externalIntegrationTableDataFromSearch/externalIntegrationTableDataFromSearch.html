@@ -1,0 +1,66 @@
+<template>
+    <div class="container">
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-border_left slds-border_right slds-m-top_medium slds-m-bottom_xx-large" aria-labelledby="element-with-table-label other-element-with-table-label">
+            <thead>
+                <tr class="tableClass">
+                    <th scope="col"><span class="slds-truncate">NAME</span></th>
+                    <th scope="col"><span class="slds-truncate">WEBSITE</span></th>
+                    <th scope="col"><span class="slds-truncate">HQ COUNTRY</span></th>
+                    <th scope="col"><span class="slds-truncate">HQ CITY</span></th>
+                    <th scope="col"><span class="slds-truncate">INDUSTRY</span></th>
+                    <th scope="col"><span class="slds-truncate">SUB-INDUSTRY</span></th>
+                    <th scope="col"><span class="slds-truncate">PRIORITY</span></th>
+                    <th scope="col"><span class="slds-truncate">CHECK IN DATE</span></th>
+                    <th scope="col"><span class="slds-truncate">LAST INTERACTION DATE</span></th>
+                    <th scope="col"><span class="slds-truncate">OWNER</span></th>
+                    <th scope="col"></th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={accounts} for:item="account" for:index="index">
+                    <tr key={accounts.Id} class={account.rowClass} style="width:30px;"> <!-- style="width:30px;" -->
+                        <td>
+                            <a href={account.linkToDetails} type="text" name="name" class="slds-cell-wrap" data-index={index} variant="label-hidden" target="_blank" rel="noopener noreferrer">{account.Name__c}</a>
+                        </td>
+                        <td>
+                            <lightning-formatted-url name="website" data-index={index} variant="label-hidden" value={account.Website__c} label={account.Website__c}></lightning-formatted-url>
+                        </td>
+                        <td>
+                            <lightning-formatted-text type="text" name="headquarter" class="slds-cell-wrap" data-index={index} value={account.BillingCountry__c}></lightning-formatted-text>
+                        </td>
+                        <td>
+                            <lightning-formatted-text type="text" name="city" data-index={index} value={account.BillingCity__c}></lightning-formatted-text>
+                        </td>
+                        <td>
+                            <lightning-formatted-text type="text" name="industry" data-index={index} value={account.Industry__c}></lightning-formatted-text>
+                        </td>
+                        <td>
+                            <lightning-formatted-text type="text" name="sub-industry" class="slds-cell-wrap" data-index={index} value={account.Sub_Industry_c__c}></lightning-formatted-text>
+                        </td>
+                        <td>
+                            <lightning-formatted-text type="text" name="priority" data-index={index} value={account.Priority_c__c}></lightning-formatted-text>
+                        </td>
+                        <td>
+                            <lightning-formatted-date-time name="check-in-date" data-index={index} value={account.Check_In_Date_c__c} year="numeric" month="numeric" day="numeric" time-zone="UTC"></lightning-formatted-date-time>
+                        </td>
+                        <td>
+                            <lightning-formatted-date-time name="last-interaction-date" data-index={index} value={account.Last_Interaction_Date_c__c} year="numeric" month="numeric" day="numeric" time-zone="UTC"></lightning-formatted-date-time>
+                        </td>
+                        <td>
+                            <lightning-formatted-text type="text" name="owner" class="slds-cell-wrap" data-index={index} value={account.KKR_Primary_Owner_c__c}></lightning-formatted-text>
+                        </td>
+                        <td >
+                            <button 
+                                class={account.linkClass}
+                                data-externalid={account.ExternalId} data-companyname={account.Name__c}
+                                data-name={account.linkedData}
+                                onclick={linkData}
+                                >{account.linkedData}
+                            </button>
+                        </td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </div>
+</template>

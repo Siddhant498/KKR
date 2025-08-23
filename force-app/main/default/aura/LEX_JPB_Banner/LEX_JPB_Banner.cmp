@@ -1,0 +1,22 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId" access="global" controller="REC_DealTasks_Banner">
+    <aura:attribute name="JPBFlag" type="String" />
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler event="force:refreshView" action="{!c.doInit}" />
+    
+    <aura:if isTrue="{!v.JPBFlag != null}">
+        <header class="slds-modal__header slds-card slds-theme_warning slds-theme_alert-texture">
+            <h1 class="slds-text-heading_medium" id="prompt-heading-id"><b>KCORE Requirements Not Met</b></h1>
+            <h2 class="slds-text-heading_small" id="prompt-sub-id">
+                Please reach out to 
+                <lightning:formattedEmail value="Matthew.Forester@kkr.com" hideIcon="true"/> 
+                for further details
+            </h2>
+            <br></br>
+            <div class="slds-text-align_left">
+                The following requirements were not met:
+                <lightning:formattedRichText value="{!v.JPBFlag}"/>
+            </div>
+        </header>
+    </aura:if>
+    
+</aura:component>

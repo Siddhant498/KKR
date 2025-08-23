@@ -1,0 +1,11 @@
+<aura:component description="ActivityEdit_New_Profile_Override" controller="ActivityEdit_New_UserOverride" implements="lightning:hasPageReference,force:lightningQuickActionWithoutHeader,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasSObjectName,force:hasRecordId,flexipage:availableForRecordHome,lightning:actionOverride" access="global">
+    <aura:attribute access="global" type="String"  name="smartButtonGroupOverride" />
+    <aura:attribute access="global" type="Boolean"  name="isLoaded" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <aura:if isTrue="{!v.isLoaded}">
+        {!v.body}
+    </aura:if>
+</aura:component>

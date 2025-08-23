@@ -1,0 +1,3 @@
+<apex:page standardController="Campaign">
+    <apex:outputPanel style="text-align:center;font-size:15px;color:black;background-color:yellow;width:100%;display:block">Please confirm that number of Investors Selected reflects active Investors if necessary</apex:outputPanel>
+</apex:page>

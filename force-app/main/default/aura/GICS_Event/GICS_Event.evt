@@ -1,0 +1,10 @@
+<aura:event type="COMPONENT" description="ICS Triggered By User">
+    <aura:attribute  name="eventType" type="String"/>
+
+    <aura:attribute name="searchElements" type="String[]" />
+    <aura:attribute name="exactMatches" type="Boolean" />
+    <aura:attribute name="checked" type="Boolean" />
+    <aura:attribute name="searchFilters" type="String[]" />
+    <aura:attribute name="selectedElement" type="String" />
+    <aura:attribute name="selectedElements" type="String[]" />
+</aura:event>

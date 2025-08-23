@@ -1,0 +1,782 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_values_to_the_company_record</name>
+        <label>Assign values to the company record</label>
+        <locationX>50</locationX>
+        <locationY>1547</locationY>
+        <assignmentItems>
+            <assignToReference>Get_Related_Company_Record.Revenue_MM_TMT__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>RevenueFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Related_Company_Record.Growth_Rate__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>GrowthRateFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Related_Company_Record.Headcount__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>HeadcountFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Related_Company_Record.Other_Metric_TMT__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>OtherMetricFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Related_Company_Record.Ownership__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>OwnershipFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Related_Company_Record.Last_Sponsor_TMT__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>LastSponsorFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Related_Company_Record.Status_TMT__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>StatusFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Related_Company_Record.RFD_TMT__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>RFDFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>Get_Related_Company_Record.Prospective_Sales__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>ProspectiveSalesFormula</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_the_Company_Records</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Check_if_Profile_is_TMT_and_Is_New_Or_Update</name>
+        <label>Check if Profile is TMT and Is New Or Update</label>
+        <locationX>512</locationX>
+        <locationY>1223</locationY>
+        <defaultConnector>
+            <targetReference>Check_REE_and_KKR_Equity_Source_Updated</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Profile_is_TMT_and_Is_New_and_Update</name>
+            <conditionLogic>1 AND (2 OR 3) AND 4 AND 5</conditionLogic>
+            <conditions>
+                <leftValueReference>$Profile.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Investment Professional - TMT</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Related_TMT_Company__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.RecordType.Name</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Meeting</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Related_Company_Record</targetReference>
+            </connector>
+            <label>Profile is TMT and Is New and Update</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_if_Related_Company_Record_found</name>
+        <label>Check if Related Company Record found</label>
+        <locationX>182</locationX>
+        <locationY>1439</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Related_Company_Record_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Related_Company_Record</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_values_to_the_company_record</targetReference>
+            </connector>
+            <label>Related Company Record Found</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_REE_and_KKR_Equity_Source_Updated</name>
+        <label>Check REE and KKR Equity Source Updated</label>
+        <locationX>842</locationX>
+        <locationY>1331</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>REE_and_KKR_Equity_Source_Updated</name>
+            <conditionLogic>(1 or 2) and (3 or 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Deal__r.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Real_Estate_Equity_V2</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Deal__r.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Platform_Deal</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.KKR_Equity_Source_REE__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.KKR_Equity_Source_REE__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.KKR_Equity_Source_REE__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Deal</targetReference>
+            </connector>
+            <label>REE and KKR Equity Source Updated</label>
+        </rules>
+        <rules>
+            <name>REE_and_Potential_DF</name>
+            <conditionLogic>(1 or 2) and (3 or 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Deal__r.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Real_Estate_Equity_V2</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Deal__r.RecordType.DeveloperName</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Platform_Deal</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Potential_Deployment_Fund__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.Potential_Deployment_Fund__c</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Potential_Deployment_Fund__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Deal_PDF</targetReference>
+            </connector>
+            <label>REE and Potential DF</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>DD_Spend_Approved_Has_Value</name>
+        <label>DD Spend Approved Has Value</label>
+        <locationX>512</locationX>
+        <locationY>623</locationY>
+        <defaultConnector>
+            <targetReference>DD_Spend_Approved_Has_Value_0</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>DD_Spend_Approved_Has_Value_Criteria</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.DD_Spend_Approved_USD__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.DD_Spend_Approved_USD__c</leftValueReference>
+                <operator>NotEqualTo</operator>
+                <rightValue>
+                    <elementReference>$Record__Prior.DD_Spend_Approved_USD__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Deal_Budget_Approved</targetReference>
+            </connector>
+            <label>DD Spend Approved Has Value Criteria</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>DD_Spend_Approved_Has_Value_0</name>
+        <label>DD Spend Approved Has Value</label>
+        <locationX>512</locationX>
+        <locationY>923</locationY>
+        <defaultConnector>
+            <targetReference>Check_if_Profile_is_TMT_and_Is_New_Or_Update</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>DD_Spend_Approved_Has_Value_Criteria_0</name>
+            <conditionLogic>1 AND (2 OR 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Total_Deal_Budget_EUR__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <numberValue>0.0</numberValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Total_Deal_Budget_EUR__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>IsNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Total_Deal_Budget_On_Deal</targetReference>
+            </connector>
+            <label>DD Spend Approved Has Value Criteria</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Primary_Company_has_a_value</name>
+        <label>Primary Company has a value</label>
+        <locationX>512</locationX>
+        <locationY>323</locationY>
+        <defaultConnector>
+            <targetReference>DD_Spend_Approved_Has_Value</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Logic_is_True</name>
+            <conditionLogic>(1 AND 2) OR 3 OR (4 AND 5 AND 6)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Primary_Company__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Company__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Check_In_Date__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>RecordisNew</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Primary_Company__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Check_In_Date__c</leftValueReference>
+                <operator>IsBlank</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Primary_Contact</targetReference>
+            </connector>
+            <label>Logic is True</label>
+        </rules>
+    </decisions>
+    <description>Updates to the IC note for REE</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>DueDate_As_DateTime</name>
+        <dataType>DateTime</dataType>
+        <expression>DATETIMEVALUE({!$Record.CT_PE__Due_Date__c}+1)</expression>
+    </formulas>
+    <formulas>
+        <name>GrowthRateFormula</name>
+        <dataType>Number</dataType>
+        <expression>IF(
+OR(
+AND(ISNEW(),OR(NOT(ISBLANK({!$Record.Growth_Rate__c})),NOT(ISNULL({!$Record.Growth_Rate__c})))),
+AND(ISCHANGED({!$Record.Growth_Rate__c}),OR(NOT(ISBLANK({!$Record.Growth_Rate__c})),NOT(ISNULL({!$Record.Growth_Rate__c})))
+)),
+{!$Record.Growth_Rate__c}, 
+IF( 
+AND(
+OR(ISBLANK({!$Record__Prior.Growth_Rate__c}),ISNULL({!$Record__Prior.Growth_Rate__c})),
+OR(NOT(ISBLANK({!Get_Related_Company_Record.Growth_Rate__c})),NOT(ISNULL({!Get_Related_Company_Record.Growth_Rate__c})))),
+{!Get_Related_Company_Record.Growth_Rate__c} * 100,{!$Record__Prior.Growth_Rate__c})
+)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>HeadcountFormula</name>
+        <dataType>Number</dataType>
+        <expression>IF(
+OR(
+AND(ISNEW(),OR(NOT(ISBLANK({!$Record.Headcount__c})),NOT(ISNULL({!$Record.Headcount__c})))),
+AND(ISCHANGED({!$Record.Headcount__c}),OR(NOT(ISBLANK({!$Record.Headcount__c})),NOT(ISNULL({!$Record.Headcount__c})))
+)),
+{!$Record.Headcount__c}, 
+IF( 
+AND(
+OR(ISBLANK({!$Record__Prior.Headcount__c}),ISNULL({!$Record__Prior.Headcount__c})),
+OR(NOT(ISBLANK({!Get_Related_Company_Record.Headcount__c})),NOT(ISNULL({!Get_Related_Company_Record.Headcount__c})))),
+{!Get_Related_Company_Record.Headcount__c},{!$Record__Prior.Headcount__c})
+)</expression>
+        <scale>2</scale>
+    </formulas>
+    <formulas>
+        <name>IsNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>LastSponsorFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(
+OR(
+AND(ISNEW(),NOT(ISBLANK({!$Record.Last_Sponsor_TMT__c}))),
+AND(NOT(ISNEW()),{!$Record.Last_Sponsor_TMT__c}&lt;&gt; {!$Record__Prior.Last_Sponsor_TMT__c},NOT(ISBLANK({!$Record.Last_Sponsor_TMT__c})))
+),
+{!$Record.Last_Sponsor_TMT__c},
+IF( 
+AND(
+ISBLANK({!$Record__Prior.Last_Sponsor_TMT__c}),
+NOT(ISBLANK({!Get_Related_Company_Record.Last_Sponsor_TMT__c}))),
+{!Get_Related_Company_Record.Last_Sponsor_TMT__c},{!$Record__Prior.Last_Sponsor_TMT__c})
+)</expression>
+    </formulas>
+    <formulas>
+        <name>OtherMetricFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(
+OR(
+AND(ISNEW(),NOT(ISBLANK({!$Record.Other_Metric_TMT__c}))),
+AND(NOT(ISNEW()),{!$Record.Other_Metric_TMT__c}&lt;&gt; {!$Record__Prior.Other_Metric_TMT__c},NOT(ISBLANK({!$Record.Other_Metric_TMT__c})))
+),
+{!$Record.Other_Metric_TMT__c}, 
+IF( 
+AND(
+ISBLANK({!$Record__Prior.Other_Metric_TMT__c}),
+NOT(ISBLANK({!Get_Related_Company_Record.Other_Metric_TMT__c}))),
+{!Get_Related_Company_Record.Other_Metric_TMT__c},{!$Record__Prior.Other_Metric_TMT__c})
+)</expression>
+    </formulas>
+    <formulas>
+        <name>OwnershipFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(
+OR(
+AND(ISNEW(),NOT(ISBLANK(TEXT({!$Record.Ownership__c})))),
+AND(NOT(ISNEW()),TEXT({!$Record.Ownership__c})&lt;&gt; TEXT({!$Record__Prior.Ownership__c}),NOT(ISBLANK(TEXT({!$Record.Ownership__c}))))
+),
+TEXT({!$Record.Ownership__c}), 
+IF( 
+AND(
+ISBLANK(TEXT({!$Record__Prior.Ownership__c})),
+NOT(ISBLANK(TEXT({!Get_Related_Company_Record.Ownership__c})))),
+TEXT({!Get_Related_Company_Record.Ownership__c}),TEXT({!$Record__Prior.Ownership__c}))
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ProfitabilityFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(
+OR(
+AND(ISNEW(),NOT(ISBLANK({!$Record.Profitability__c}))),
+AND(NOT(ISNEW()),{!$Record.Profitability__c}&lt;&gt;{!$Record__Prior.Profitability__c},NOT(ISBLANK({!$Record.Profitability__c})))
+),
+{!$Record.Profitability__c},
+IF( 
+AND(
+ISBLANK({!$Record__Prior.Profitability__c}),
+NOT(ISBLANK({!Get_Related_Company_Record.Profitability__c}))),
+{!Get_Related_Company_Record.Profitability__c},{!$Record__Prior.Profitability__c})
+)</expression>
+    </formulas>
+    <formulas>
+        <name>ProspectiveSalesFormula</name>
+        <dataType>Date</dataType>
+        <expression>IF(
+OR(
+AND(ISNEW(),OR(NOT(ISBLANK({!$Record.Prospective_Sales__c})),NOT(ISNULL({!$Record.Prospective_Sales__c})))),
+AND(ISCHANGED({!$Record.Prospective_Sales__c}),OR(NOT(ISBLANK({!$Record.Prospective_Sales__c})),NOT(ISNULL({!$Record.Prospective_Sales__c})))
+)
+),{!$Record.Prospective_Sales__c},
+IF(
+AND(
+OR(ISBLANK({!$Record__Prior.Prospective_Sales__c}),ISNULL({!$Record__Prior.Prospective_Sales__c})),
+OR(NOT(ISBLANK({!Get_Related_Company_Record.Prospective_Sales__c})),NOT(ISNULL({!Get_Related_Company_Record.Prospective_Sales__c})))),
+{!Get_Related_Company_Record.Prospective_Sales__c},{!$Record__Prior.Prospective_Sales__c})
+)</expression>
+    </formulas>
+    <formulas>
+        <name>RecordisNew</name>
+        <dataType>Boolean</dataType>
+        <expression>ISNEW()</expression>
+    </formulas>
+    <formulas>
+        <name>RevenueFormula</name>
+        <dataType>Currency</dataType>
+        <expression>IF(
+OR(
+AND(ISNEW(),OR(NOT(ISBLANK({!$Record.Revenue_MM_TMT__c})),NOT(ISNULL({!$Record.Revenue_MM_TMT__c})))),
+AND(ISCHANGED({!$Record.Revenue_MM_TMT__c}),OR(NOT(ISBLANK({!$Record.Revenue_MM_TMT__c})),NOT(ISNULL({!$Record.Revenue_MM_TMT__c}))))
+),
+{!$Record.Revenue_MM_TMT__c},
+IF( 
+AND(
+OR(ISBLANK({!$Record__Prior.Revenue_MM_TMT__c}),ISNULL({!$Record__Prior.Revenue_MM_TMT__c})),
+OR(NOT(ISBLANK({!Get_Related_Company_Record.Revenue_MM_TMT__c})),NOT(ISNULL({!Get_Related_Company_Record.Revenue_MM_TMT__c})))),
+{!Get_Related_Company_Record.Revenue_MM_TMT__c},{!$Record__Prior.Revenue_MM_TMT__c})
+)</expression>
+        <scale>0</scale>
+    </formulas>
+    <formulas>
+        <name>RFDFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(
+OR(
+AND(ISNEW(),NOT(ISBLANK({!$Record.RFD_TMT__c}))),
+AND(NOT(ISNEW()),{!$Record.RFD_TMT__c}&lt;&gt; {!$Record__Prior.RFD_TMT__c},NOT(ISBLANK({!$Record.RFD_TMT__c})))
+),
+{!$Record.RFD_TMT__c},
+IF(
+OR(
+AND(TEXT({!$Record.Status_TMT__c}) &lt;&gt;&apos;Graveyard&apos;,NOT(ISBLANK({!$Record.RFD_TMT__c}))),
+AND(TEXT({!$Record__Prior.Status_TMT__c}) &lt;&gt;&apos;Graveyard&apos;,TEXT({!$Record.Status_TMT__c}) = &apos;Graveyard&apos;)),
+null,
+IF( 
+AND(
+ISBLANK({!$Record__Prior.RFD_TMT__c}),
+NOT(ISBLANK({!Get_Related_Company_Record.RFD_TMT__c}))),
+{!Get_Related_Company_Record.RFD_TMT__c},{!$Record__Prior.RFD_TMT__c})
+)
+)</expression>
+    </formulas>
+    <formulas>
+        <name>StatusFormula</name>
+        <dataType>String</dataType>
+        <expression>IF(
+OR(
+AND(ISNEW(),NOT(ISBLANK(TEXT({!$Record.Status_TMT__c})))),
+AND(NOT(ISNEW()),TEXT({!$Record.Status_TMT__c})&lt;&gt; TEXT({!$Record__Prior.Status_TMT__c}),NOT(ISBLANK(TEXT({!$Record.Status_TMT__c}))))
+),
+TEXT({!$Record.Status_TMT__c}),
+IF( 
+AND(
+ISBLANK(TEXT({!$Record__Prior.Status_TMT__c})),
+NOT(ISBLANK(TEXT({!Get_Related_Company_Record.Status_TMT__c})))),
+TEXT({!Get_Related_Company_Record.Status_TMT__c}),TEXT({!$Record__Prior.Status_TMT__c}))
+)</expression>
+    </formulas>
+    <interviewLabel>Interaction {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Interaction Flow - After Update (Create Only)</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Related_Company_Record</name>
+        <label>Get Related Company Record</label>
+        <locationX>182</locationX>
+        <locationY>1331</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_if_Related_Company_Record_found</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Related_TMT_Company__r.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <description>Update the Deal related to the created interaction with the KKR Equity Source set in the Interaction IC Note</description>
+        <name>Update_Deal</name>
+        <label>Update Deal</label>
+        <locationX>578</locationX>
+        <locationY>1439</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Deal__r.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>KKR_Equity_Source_REE__c</field>
+            <value>
+                <elementReference>$Record.KKR_Equity_Source_REE__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>CT_PE__Project__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Deal_Budget_Approved</name>
+        <label>Update Deal Budget Approved</label>
+        <locationX>380</locationX>
+        <locationY>731</locationY>
+        <connector>
+            <targetReference>DD_Spend_Approved_Has_Value_0</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Deal__r.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Deal_Budget_Expenditure__c</field>
+            <value>
+                <elementReference>$Record.DD_Spend_Approved_USD__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Deal_Budget_Source__c</field>
+            <value>
+                <stringValue>IC Note</stringValue>
+            </value>
+        </inputAssignments>
+        <object>CT_PE__Project__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Deal_PDF</name>
+        <label>Update Deal</label>
+        <locationX>842</locationX>
+        <locationY>1439</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Deal__r.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Potential_Deployment_Fund_REE__c</field>
+            <value>
+                <elementReference>$Record.Potential_Deployment_Fund__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>CT_PE__Project__c</object>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Primary_Contact</name>
+        <label>Update Primary Contact</label>
+        <locationX>380</locationX>
+        <locationY>431</locationY>
+        <connector>
+            <targetReference>DD_Spend_Approved_Has_Value</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Check_In_Date__c</field>
+            <value>
+                <elementReference>$Record.Check_In_Date__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record.Primary_Company__r</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_the_Company_Records</name>
+        <label>Update the Company Records</label>
+        <locationX>50</locationX>
+        <locationY>1655</locationY>
+        <inputReference>Get_Related_Company_Record</inputReference>
+    </recordUpdates>
+    <recordUpdates>
+        <name>Update_Total_Deal_Budget_On_Deal</name>
+        <label>Update Total Deal Budget On Deal</label>
+        <locationX>380</locationX>
+        <locationY>1031</locationY>
+        <connector>
+            <targetReference>Check_if_Profile_is_TMT_and_Is_New_Or_Update</targetReference>
+        </connector>
+        <filterLogic>or</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Deal__r.Id</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Deal_PMR__r.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Approved_Budget_EUR__c</field>
+            <value>
+                <elementReference>$Record.Total_Deal_Budget_EUR__c</elementReference>
+            </value>
+        </inputAssignments>
+        <object>CT_PE__Project__c</object>
+    </recordUpdates>
+    <start>
+        <locationX>386</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Primary_Company_has_a_value</targetReference>
+        </connector>
+        <object>CT_PE__Activity__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>AccountRecordsfromtheListOfCompanies</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <name>Companies</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>companyList</name>
+        <dataType>SObject</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>Account</objectType>
+    </variables>
+    <variables>
+        <name>InteractionAccountList</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>listOfCompanies</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>listOfCompaniesSize</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>relatedCompaniesSize</name>
+        <dataType>Number</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+</Flow>

@@ -1,0 +1,5 @@
+<apex:page showHeader="true" sidebar="true" docType="html-5.0">
+    <apex:form >
+        <CT_UI:S1SmartTabs smartLists="Resolve_Meetings;Resolve_Emails;Resolve_Tasks" manageFor="1"/>
+    </apex:form>
+</apex:page>

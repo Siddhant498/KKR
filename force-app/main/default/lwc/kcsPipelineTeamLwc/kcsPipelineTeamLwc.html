@@ -1,0 +1,77 @@
+<template>
+    <!-- <lightning-card> -->
+        <div class="slds-box slds-m-around_medium">
+            <header>
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                    Search For Additional RMs
+                </h2>
+            </header>
+
+            <div class="slds-grid slds-align_absolute-center slds-m-bottom_medium">
+                <lightning-record-edit-form object-api-name="OpportunityTeamMember" class="form-width">
+                    <lightning-messages></lightning-messages>
+
+                    <div class="slds-grid slds-wrap slds-m-bottom_small">
+                        <!-- User Field -->
+                        <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                            <lightning-input-field field-name="UserId" label="User" variant="label-stacked"></lightning-input-field>
+                        </div>
+
+                        <!-- Team Role Field -->
+                        <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                            <lightning-input-field field-name="TeamMemberRole" value={teamRole} label="Team Role" variant="label-stacked"></lightning-input-field>
+                        </div>
+                    </div>
+                </lightning-record-edit-form>
+
+                <!-- Add Row Icon -->
+                <div class="slds-col slds-size_1-of-12 slds-align-middle">
+                    <lightning-icon
+                        icon-name="utility:add"
+                        alternative-text="Add Row"
+                        size="small"
+                        title="Add Row"
+                        class="pulse-icon"
+                        onclick={addRow}>
+                    </lightning-icon>
+                </div>
+            </div>
+
+            <header>
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+                    Please Select Pipeline Team Members
+                    <lightning-helptext content="The selected RMs will receive 100% Sales Credit if this Pipeline is Won"></lightning-helptext>
+                </h2>
+            </header>
+
+            <!-- Account Team Members Table -->
+            <table class="slds-table slds-table_bordered slds-table_cell-buffer custom-table">
+                <thead>
+                    <tr class="custom-header">
+                        <th>Select</th>
+                        <th>Name</th>
+                        <th>Team Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={accountTeamMembers} for:item="member">
+                        <tr key={member.UserId}>
+                            <td>
+                                <input type="checkbox" class="medium-checkbox" data-id={member.UserId} checked={member.selected} onchange={handleSelection}>
+                            </td>
+                            <td>{member.User.Name}</td>
+                            <td>
+                                <lightning-combobox 
+                                    value={member.teamRole} 
+                                    options={teamRoles}
+                                    data-id={member.UserId}
+                                    onchange={handleRoleChange}>
+                                </lightning-combobox>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+    <!-- </lightning-card> -->
+</template>

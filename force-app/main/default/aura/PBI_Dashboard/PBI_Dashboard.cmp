@@ -1,0 +1,6 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes" access="global" >
+<!--<iframe width="800" height: auto style="border: 1px solid" src="
+https://app.powerbi.com/reportEmbed?reportId=7d88a485-49a5-4ab9-ae24-788c1be7234b&autoAuth=true&ctid=a95f93a6-6a75-4e3b-831a-966f1930949e"
+/>-->
+<iframe title="Company Audit Dashboard" width="100%" height="1250" src="{!$Label.c.Company_Audit_DB_Link}" frameborder="0" allowFullScreen="true"></iframe>
+</aura:component>

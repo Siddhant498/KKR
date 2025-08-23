@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>56.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Update_Composite_Id</name>
+        <label>Update Composite Id</label>
+        <locationX>314</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Composite_Id__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Composite_Id_Open</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <assignments>
+        <name>Update_Composite_Id_Closed</name>
+        <label>Update Composite Id Closed</label>
+        <locationX>50</locationX>
+        <locationY>431</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Composite_Id__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Composite_Id_Closed</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Pipeline_is_Closed</name>
+        <label>Pipeline is Closed</label>
+        <locationX>182</locationX>
+        <locationY>311</locationY>
+        <defaultConnector>
+            <targetReference>Update_Composite_Id</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>No</defaultConnectorLabel>
+        <rules>
+            <name>Yes</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.IsClosed</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_Composite_Id_Closed</targetReference>
+            </connector>
+            <label>Yes</label>
+        </rules>
+    </decisions>
+    <environments>Default</environments>
+    <formulas>
+        <name>Composite_Id_Closed</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Primary_Advisor__r.Id} + &quot;|&quot; + {!$Record.Account.Id} + &quot;|&quot; + {!$Record.CT_PE__Fund__r.Id}  + &quot;|&quot; + TEXT(IF(NOT(ISBLANK({!$Record.Books_As_of_Date__c})), {!$Record.Books_As_of_Date__c}, DATEVALUE({!$Record.CreatedDate})))</expression>
+    </formulas>
+    <formulas>
+        <name>Composite_Id_Open</name>
+        <dataType>String</dataType>
+        <expression>{!$Record.Primary_Advisor__r.Id} + &quot;|&quot; + {!$Record.Account.Id} + &quot;|&quot; + {!$Record.CT_PE__Fund__r.Id}</expression>
+    </formulas>
+    <interviewLabel>Pipeline Flow - Before Update - Composite Id for Episodic Fund {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Pipeline Flow - Before Update - Composite Id for Episodic Fund</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>56</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Pipeline_is_Closed</targetReference>
+        </connector>
+        <filterFormula>{!$Record.RecordType.Name} = &apos;Financial Advisor&apos;</filterFormula>
+        <object>Opportunity</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

@@ -1,0 +1,3 @@
+<apex:page standardController="Campaign">
+    <apex:outputPanel style="text-align:center;font-size:15px;color:white;background-color:red;width:100%;display:block">Investor mismatch identified. Please confirm selected Investors have generated Mailing recipients respectively.</apex:outputPanel>
+</apex:page>

@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>55.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Assign_Advisor_Branch</name>
+        <label>Assign Advisor Branch</label>
+        <locationX>744</locationX>
+        <locationY>851</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Branch__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Advisor__r.CT_PE__Office__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Wealth_Team</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <description>Plus: 3313 : Trade’s Credit RM = Advisor’s GWS RM.</description>
+        <name>Assign_Credit_RM_from_Advisor</name>
+        <label>Assign Credit RM from Advisor</label>
+        <locationX>880</locationX>
+        <locationY>440</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Credit_RM__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Advisor__r.Generalist_RM__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Trade_Category_Sales</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Assign_Current_Advisor_Wealth_Team</name>
+        <label>Assign Current Advisor Wealth Team</label>
+        <locationX>612</locationX>
+        <locationY>1151</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Wealth_Team__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$Record.Advisor__r.Wealth_Team__c</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Update_User_Last_Modified</targetReference>
+        </connector>
+    </assignments>
+    <assignments>
+        <name>Update_User_Last_Modified_By</name>
+        <label>Update User Last Modified By</label>
+        <locationX>744</locationX>
+        <locationY>1451</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.User_Last_Modified__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>DateTimeNow</elementReference>
+            </value>
+        </assignmentItems>
+        <assignmentItems>
+            <assignToReference>$Record.User_Last_Modified_By__c</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>$User.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Branch</name>
+        <label>Branch</label>
+        <locationX>876</locationX>
+        <locationY>743</locationY>
+        <defaultConnector>
+            <targetReference>Wealth_Team</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Advisor_Has_Branch</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Advisor__r.CT_PE__Office__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Advisor__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Advisor_Branch</targetReference>
+            </connector>
+            <label>Yes Advisor Has Branch</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Plus-3313 : Check the Credit RM is Null or Not null, if null  try to assign Advisor&apos;s GWS RM.
+Change: 
+Conditions: Trade’s Credit RM  = Null and Advisor’s GWS RM != Null 
+Assign Trade’s Credit RM = Advisor’s GWS RM.</description>
+        <name>Credit_RM_Check</name>
+        <label>Credit RM Check</label>
+        <locationX>1075</locationX>
+        <locationY>422</locationY>
+        <defaultConnector>
+            <targetReference>Trade_Category_Sales</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Credit_RM_is_Null</name>
+            <conditionLogic>(1 AND 2 AND 3) OR (4 AND 5 AND 6 AND 7 AND 2 AND 3)</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Credit_RM__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Advisor__r.Generalist_RM__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.CreatedDate</leftValueReference>
+                <operator>GreaterThanOrEqualTo</operator>
+                <rightValue>
+                    <elementReference>createdWithin90Days</elementReference>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Credit_RM__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Credit_RM.GWS_Is_House_Account__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Advisor__c</leftValueReference>
+                <operator>IsChanged</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Get_Advisors.Generalist_RM__r.GWS_Is_House_Account__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Credit_RM_from_Advisor</targetReference>
+            </connector>
+            <label>Credit RM is Null</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Trade_Category_Sales</name>
+        <label>Trade Category Sales</label>
+        <locationX>1096</locationX>
+        <locationY>635</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Sales_Trade</name>
+            <conditionLogic>(1 OR 2 OR 3 OR 4) AND 5</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Trade_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Sale</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Trade_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Pending Sale</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Trade_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Sale Cancellation</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Trade_Type__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Sale Timer Cancel</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Advisor__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Branch</targetReference>
+            </connector>
+            <label>Yes Sales Trade</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Update_User_Last_Modified</name>
+        <label>Update User Last Modified</label>
+        <locationX>876</locationX>
+        <locationY>1343</locationY>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>User_Modified</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$User.Is_System_Admin__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Update_User_Last_Modified_By</targetReference>
+            </connector>
+            <label>User Modified?</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Wealth_Team</name>
+        <label>Wealth Team</label>
+        <locationX>876</locationX>
+        <locationY>1043</locationY>
+        <defaultConnector>
+            <targetReference>Update_User_Last_Modified</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Yes_Advisor_Wealth_Team</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Advisor__r.Wealth_Team__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Wealth_Team__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Current_Advisor_Wealth_Team</targetReference>
+            </connector>
+            <label>Yes Advisor Wealth Team</label>
+        </rules>
+        <rules>
+            <name>Wealth_Team_Prior_Not_Null</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Advisor__r.Wealth_Team__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record.Wealth_Team__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>$Record__Prior.Advisor__r.Wealth_Team__c</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <label>Wealth Team Prior Not Null</label>
+        </rules>
+    </decisions>
+    <description>PLUS-4518 - Expanding conditions to populate Credit RM. Changing logic from 10 days to 90 days for Trades Credit RM
+Plus-3313 : Check the Credit RM is Null or Not null, if null  try to assign Advisor&apos;s GWS RM.</description>
+    <environments>Default</environments>
+    <formulas>
+        <description>This will check trade created within last 90 days</description>
+        <name>createdWithin90Days</name>
+        <dataType>Date</dataType>
+        <expression>Today() -90</expression>
+    </formulas>
+    <formulas>
+        <name>DateTimeNow</name>
+        <dataType>DateTime</dataType>
+        <expression>NOW()</expression>
+    </formulas>
+    <interviewLabel>Trade Flow - Before Update {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Trade Flow - Before Update</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>FREE_FORM_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Get_Advisors</name>
+        <label>Get Advisors</label>
+        <locationX>1156</locationX>
+        <locationY>293</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Get_Credit_RM</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Advisor__r.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Get_Credit_RM</name>
+        <label>Get Credit RM</label>
+        <locationX>1238</locationX>
+        <locationY>450</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Credit_RM_Check</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Credit_RM__r.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>970</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Get_Advisors</targetReference>
+        </connector>
+        <object>Trade__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

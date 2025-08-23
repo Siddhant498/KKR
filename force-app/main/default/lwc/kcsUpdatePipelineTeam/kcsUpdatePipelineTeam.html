@@ -1,0 +1,97 @@
+<!-- kcsUpdateAccountTeam.html -->
+<template>
+    <lightning-card title="Update Pipeline Team">
+        <!-- Buttons -->
+        <div class="slds-grid slds-grid_align-spread slds-p-around_small">
+            <div>
+                <lightning-button label="Add Team Member" variant="brand" onclick={handleNewButtonClick}></lightning-button>
+            </div>
+            <div>
+                <lightning-button label="Remove All Members" variant="brand" onclick={confirmRemoveAllMembers}></lightning-button>
+            </div>
+        </div>
+
+        <!-- Add Team Member form -->
+        <div>
+            <template if:true={showModal}>
+                <!-- Add Team Member Modal -->
+                <section>
+                    <div>
+                        <template if:true={showSpinner}>
+                            <lightning-spinner alternative-text="Loading" size="xx-small"></lightning-spinner>
+                        </template>
+                        
+                        <div class="slds-modal__content slds-p-around_medium">
+                            <template for:each={itemList} for:item="item" for:index="index">
+                            <lightning-record-edit-form key={item.id} object-api-name="OpportunityTeamMember" onsuccess={handleSuccess}>
+                                <lightning-messages></lightning-messages>
+                                <div style="display:flex">
+                                    <div class="slds-grid" style="width:90%">
+                                        <div class="slds-col slds-size_1-of-3">
+                                            <lightning-input-field disabled="true" field-name="OpportunityId" value={recordId}></lightning-input-field>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-3">
+                                            <lightning-input-field field-name="TeamMemberRole"></lightning-input-field>
+                                        </div>
+                                        <div class="slds-col slds-size_1-of-3">
+                                            <lightning-input-field field-name="UserId"></lightning-input-field>
+                                        </div>
+                                        
+                                       
+                                    </div>
+                                    <div class="slds-m-top_large slds-m-left_medium">                                        
+                                        <lightning-icon icon-name="utility:delete" 
+                                        alternative-text="Delete Row" size="small" title="Delete Row" onclick={removeRow}>
+                                    </lightning-icon>                                    
+                                    </div>
+                                </div>
+                                
+                            </lightning-record-edit-form>
+                        </template>
+                    <lightning-layout>
+                        <div style= "margin-top:20px; display:flex" class="slds-align_absolute-center">
+                        <div style= "margin:10px">
+                            <lightning-button label="Add Row" variant="neutral" onclick={addRow}></lightning-button>
+                            </div>
+                            <div style= "margin:10px">
+                            <lightning-button variant="brand" onclick={Save} name="submit" label="Submit">
+                            </lightning-button>
+                        </div>
+                        </div>
+                    </lightning-layout>
+                    
+                        </div>
+                    </div>
+                </section>
+            </template>
+        </div>
+
+        <!-- Display team members -->
+        <lightning-datatable
+            key-field="Id"
+            data={teamMembers}
+            columns={columns}
+            hide-checkbox-column="true"
+            onrowaction={handleRowAction}>
+        </lightning-datatable>
+
+        <!-- Confirmation Modal -->
+        <template if:true={showConfirmModal}>
+            <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">{modalHeader}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <p>{modalBody}</p>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={handleCancel}>Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick={handleConfirm}>Submit</button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,24 @@
+.spins::after{
+    position: absolute;
+    content: attr(data-text);
+    width: 100%;
+    text-align: center;
+    top: calc(50% + 3em);
+    font-weight: bold;
+	font-size: larger;
+}
+:host {
+    --slds-c-input-text-color: #444444;
+    --slds-c-input-text-color-focus: #444444;
+    --slds-c-input-color-background: #FBFBFB;
+    --slds-c-input-color-background-focus : #FBFBFB;
+    --lwc-inputStaticFontSize: 16px !important;
+    --lwc-formLabelFontSize: 16px;
+}
+.textFont{
+    font-size: 16px !important;
+}
+.textAreaBody {
+    font-size: 16px !important;
+    --sds-c-textarea-sizing-min-height:250px;
+}

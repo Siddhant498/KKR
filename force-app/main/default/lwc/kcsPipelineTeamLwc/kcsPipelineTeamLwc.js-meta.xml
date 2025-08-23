@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata" fqn="opportunityTeamMembers">
+    <apiVersion>60</apiVersion> 
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__FlowScreen</target> 
+        <target>lightning__RecordPage</target> 
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="accountId" type="String" label="Account Id" />
+            <property name="opportunityId" type="String" label="Opportunity Id" />
+            <property name="isValid" type="Boolean" role="outputOnly" />
+            <property name="isUserSelectedValid" type="Boolean" role="outputOnly" />
+            <property name="isRoleValid" type="Boolean" role="outputOnly" />
+             <property name="selectedTeamMembersJSON" type="String" role="outputOnly" label="Selected Team Members JSON" />
+            <!-- Output property to send selected team members back to the Flow -->
+             <!-- <property name="selectedTeamMembers" type="String" label="Selected Team Members" /> -->
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
