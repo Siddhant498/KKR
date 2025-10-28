@@ -65,17 +65,13 @@ public without sharing class ContactMergeHandler {
         Map<Id, Set<Id>> mapSurvivorAccountIds = new Map<Id, Set<Id>>();
         Map<Id, Id> mapSubsumedToSurvivor = new Map<Id, Id>();
 
-        Map<String, List<Id>> mapSurvivorId_ContactMergeId = new Map<String, List<Id>>();
-
         for(Contact_Merge_Request__c objMergeRequest : lstApprovedMergeRequest) {
-            String sKey = objMergeRequest.Survivor_Contact__c + '|' + objMergeRequest.Subsumed_Contact__c;
-
-            if (mapSurvivorId_ContactMergeId.get(sKey) == null) {
-                mapSurvivorId_ContactMergeId.put(sKey, new List<Id>());
-            }
-            mapSurvivorId_ContactMergeId.get(sKey).add(objMergeRequest.Id);
-
-            mapContactMergeRequestor.put(sKey, objMergeRequest.Requestor__c);
+            mapContactMergeRequestor.put(
+                    objMergeRequest.Survivor_Contact__c +
+                            '|' +
+                            objMergeRequest.Subsumed_Contact__c,
+                    objMergeRequest.Requestor__c
+            );
             mapSurvivorAccountIds.put(objMergeRequest.Survivor_Contact__c, new Set<Id>());
             mapSubsumedToSurvivor.put(objMergeRequest.Subsumed_Contact__c, objMergeRequest.Survivor_Contact__c);
             Contact mergeContact = mapContact.get(objMergeRequest.Subsumed_Contact__c);
@@ -261,7 +257,6 @@ public without sharing class ContactMergeHandler {
         ***************************************************************************************/
        	List<String> lstError = new List<String>();
         List<Record_Event__e> lstRecordEvent = new List<Record_Event__e>();
-        Map<String, List<Record_Event__e>> mapMergeRequest_RecordEvents = new Map<String, List<Record_Event__e>>(); // Done like this to preserve existing code
         for (Id survivorContactId : mapContactToMerge.keySet()) {
             for (Set<Contact> mergeSet : mapContactToMerge.get(survivorContactId)) {
                 List<Contact> subsumedContacts = new List<Contact>(mergeSet);
@@ -273,29 +268,23 @@ public without sharing class ContactMergeHandler {
                 for (Database.MergeResult mergeResult : mergeResults) {
                     if (mergeResult.isSuccess()) {
                         for (String mergedContactId : mergeResult.getMergedRecordIds()) {
-                            Record_Event__e newRecordEvent = new Record_Event__e(
-                                    Event_Type__c = 'merge',
-                                    Object_Name__c = 'Contact',
-                                    RIO_Winner_Id__c = mapContact.get(survivorContactId)?.Contact_Id__c,
-                                    RIO_Loser_Id__c = mapContact.get(mergedContactId)?.Contact_Id__c,
-                                    CPG_Winner_Id__c = mapContact.get(survivorContactId)
-                                            ?.CPGContactID__c
-                                            ?.toPlainString(),
-                                    CPG_Loser_Id__c = mapContact.get(mergedContactId)?.CPGContactID__c?.toPlainString(),
-                                    Requestor_ID__c = mapContactMergeRequestor.get(
-                                            survivorContactId +
-                                                    '|' +
-                                                    mergedContactId
+                            lstRecordEvent.add(
+                                    new Record_Event__e(
+                                            Event_Type__c = 'merge',
+                                            Object_Name__c = 'Contact',
+                                            RIO_Winner_Id__c = mapContact.get(survivorContactId)?.Contact_Id__c,
+                                            RIO_Loser_Id__c = mapContact.get(mergedContactId)?.Contact_Id__c,
+                                            CPG_Winner_Id__c = mapContact.get(survivorContactId)
+                                                    ?.CPGContactID__c
+                                                    ?.toPlainString(),
+                                            CPG_Loser_Id__c = mapContact.get(mergedContactId)?.CPGContactID__c?.toPlainString(),
+                                            Requestor_ID__c = mapContactMergeRequestor.get(
+                                                    survivorContactId +
+                                                            '|' +
+                                                            mergedContactId
+                                            )
                                     )
                             );
-                            lstRecordEvent.add(newRecordEvent);
-                            
-                            // 1/30/2025 PO - Done for logging purposes, using an additional map instead of altering existing List
-                            String sKey = survivorContactId + '|' + mergedContactId;
-                            if (mapMergeRequest_RecordEvents.get(sKey) == null) {
-                                mapMergeRequest_RecordEvents.put(sKey, new List<Record_Event__e>());
-                            }
-                            mapMergeRequest_RecordEvents.get(sKey).add(newRecordEvent);
                         }
                         
                     } else {
@@ -309,13 +298,6 @@ public without sharing class ContactMergeHandler {
         }
 
         if (!lstRecordEvent.isEmpty()) {
-            KKRLogger KKL=New KKRLogger();
-            for (String contactMergeKey : mapMergeRequest_RecordEvents.keySet()) {
-                for (Id contactMergeId : mapSurvivorId_ContactMergeId.get(contactMergeKey)) {
-                    String jsonRecordEvents = JSON.serialize(mapMergeRequest_RecordEvents.get(contactMergeKey));
-                    KKL.log('ContactMergeHandler', KKRLogger.Level.INFO, jsonRecordEvents, '', 'RIO', 'Merge Request - ' + contactMergeId,'');
-                }
-            }
             List<Database.SaveResult> saveResults = EventBus.publish(lstRecordEvent);
             // Inspect publishing result for each event//
             for (Database.SaveResult sr : saveResults) {
@@ -476,10 +458,9 @@ public without sharing class ContactMergeHandler {
                     if(survivorContact.Data_Link2__DDL_FirmID__c == null && subsumedContact.Data_Link2__DDL_FirmID__c != null) {
                         survivorContact.Data_Link2__DDL_FirmID__c = subsumedContact.Data_Link2__DDL_FirmID__c;
                     }
-                    // Removed 3/14/2025 as it conflicts with duplicate blocker
-                    //if(survivorContact.Portal_Email__c == null && subsumedContact.Portal_Email__c != null) {
-                        //survivorContact.Portal_Email__c = subsumedContact.Portal_Email__c;
-                    //}
+                    if(survivorContact.Portal_Email__c == null && subsumedContact.Portal_Email__c != null) {
+                        survivorContact.Portal_Email__c = subsumedContact.Portal_Email__c;
+                    }
                     if(survivorContact.Portal_Username__c == null && subsumedContact.Portal_Username__c != null) {
                         survivorContact.Portal_Username__c = subsumedContact.Portal_Username__c;
                     }
@@ -529,15 +510,6 @@ public without sharing class ContactMergeHandler {
                 }
             }
         }
-
-        // Added for debugging purposes.  Consider removing
-        for (Contact c : subsumedContactsToUpdate) {
-            System.debug('Update Subsumed: ' + c);
-        }
-        for (Contact c : contactsToUpdate) {
-            System.debug('Update Contact: ' + c);
-        }
-
         update subsumedContactsToUpdate;
         update contactsToUpdate;
 

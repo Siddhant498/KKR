@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>actionNames</name>
+                    <valueList>
+                        <valueListItems>
+                            <value>IC_Meeting_Request__c.Edit_ICMeeting</value>
+                            <visibilityRule>
+                                <booleanFilter>1 OR 2</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!$User.Profile_Name__c}</leftValue>
+                                    <operator>CONTAINS</operator>
+                                    <rightValue>Investment Professional - Real Estate V2</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile_Name__c}</leftValue>
+                                    <operator>EQUAL</operator>
+                                    <rightValue>System Administrator</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Edit</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!$User.Profile_Name__c}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Investment Professional - Real Estate V2</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile_Name__c}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Investment Professional - Real Estate V2 (Asia)</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile_Name__c}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Investment Professional - Real Estate V2 (EMEA)</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Investment Professional - Real Estate V2 (External)</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>IC_Meeting_Request__c.Cancel_Request_Action</value>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>IC_Meeting_Request__c.New_IC_Note_REE</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!$User.Profile_Name__c}</leftValue>
+                                    <operator>CONTAINS</operator>
+                                    <rightValue>Investment Professional - Real Estate V2</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile.Name}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Investment Professional - Real Estate V2 (External)</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>IC_Meeting_Request__c.LEX_New_IC_Note</value>
+                            <visibilityRule>
+                                <booleanFilter>1 AND 2 AND 3 AND 4</booleanFilter>
+                                <criteria>
+                                    <leftValue>{!$User.Profile_Name__c}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Investment Professional - Real Estate V2</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile_Name__c}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Investment Professional - Real Estate V2 (Asia)</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile_Name__c}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Investment Professional - Real Estate V2 (EMEA)</rightValue>
+                                </criteria>
+                                <criteria>
+                                    <leftValue>{!$User.Profile_Name__c}</leftValue>
+                                    <operator>NE</operator>
+                                    <rightValue>Investment Professional - Real Estate V2 (External)</rightValue>
+                                </criteria>
+                            </visibilityRule>
+                        </valueListItems>
+                        <valueListItems>
+                            <value>Delete</value>
+                        </valueListItems>
+                    </valueList>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>collapsed</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>enableActionsConfiguration</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>enableActionsInNative</name>
+                    <value>true</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>hideChatterActions</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>numVisibleActions</name>
+                    <value>7</value>
+                </componentInstanceProperties>
+                <componentName>force:highlightsPanel</componentName>
+                <identifier>force_highlightsPanel</identifier>
+            </componentInstance>
+        </itemInstances>
+        <mode>Replace</mode>
+        <name>header</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentName>force:detailPanel</componentName>
+                <identifier>force_detailPanel</identifier>
+            </componentInstance>
+        </itemInstances>
+        <mode>Replace</mode>
+        <name>main</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>relatedListComponentOverride</name>
+                    <value>NONE</value>
+                </componentInstanceProperties>
+                <componentName>force:relatedListContainer</componentName>
+                <identifier>force_relatedListContainer</identifier>
+            </componentInstance>
+        </itemInstances>
+        <mode>Replace</mode>
+        <name>sidebar</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <masterLabel>IC Meeting Request Record Page</masterLabel>
+    <parentFlexiPage>flexipage__default_rec_L</parentFlexiPage>
+    <sobjectType>IC_Meeting_Request__c</sobjectType>
+    <template>
+        <name>flexipage:recordHomeTemplateDesktop</name>
+    </template>
+    <type>RecordPage</type>
+</FlexiPage>

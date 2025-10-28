@@ -15,6 +15,7 @@ global with sharing class BatchApex_BulkPermissions_Job extends CT_PE.BatchApex_
         
         mapBulkAction_Errors = new Map<Id, Set<String>>();
         lstBulkActions = [select Id from Bulk_Action__c where Status__c='Submitted' and Needs_Contact_Creation__c=false and Needs_Permission_Creation__c = true];
+        System.debug('---lstBulkActions---'+lstBulkActions);
         setBulkActionIds = new Set<Id>();
         
         for (Bulk_Action__c ba : lstBulkActions) {
@@ -46,6 +47,9 @@ global with sharing class BatchApex_BulkPermissions_Job extends CT_PE.BatchApex_
         Set<String> setInvestorIds = new Set<String>();
         Map<String, Set<Id>> mapKey_BAId = new Map<String, Set<Id>>();
         List<Bulk_Action_Permission_Upload_Item__c> lstRecordsWithoutIssues = new List<Bulk_Action_Permission_Upload_Item__c>();
+        
+        // modified by Siddhant Tyagi
+        Map<Id, Permission_Approval_Request__c> mapPARsToUpdate = new Map<Id, Permission_Approval_Request__c>(); // modified by Siddhant Tyagi
         
         for (Bulk_Action_Permission_Upload_Item__c uploadItem : lstRecords) {
             // FECS-11242 - Bypass logic
@@ -94,8 +98,29 @@ global with sharing class BatchApex_BulkPermissions_Job extends CT_PE.BatchApex_
         for (CT_PE__Permission_Type__c permissionType : [select Id,Migration_Id__c, Name, Permission_Upload_Column_Header__c, Permission_Upload_Field__c from CT_PE__Permission_Type__c where Permission_Upload_Column_Header__c != null and Permission_Upload_Field__c != null]) {
             mapPermissionTypeName_Id.put(permissionType.Permission_Upload_Column_Header__c, permissionType);
         }
+        system.debug('---permissionType---');
         
         Map<Id, CT_PE__Account_Vehicle__c> mapAccountVehicles = new Map<Id, CT_PE__Account_Vehicle__c>([select Id, CT_PE__Account__c,CT_PE__Account__r.CKA_ID__c, IRIS_ID__c from CT_PE__Account_Vehicle__c where Id in :setInvestorIds]);
+        
+        // modified by Siddhant Tyagi
+        Map<String, List<Permission_Approval_Request__c>> mapPARByKey = new Map<String, List<Permission_Approval_Request__c>>();
+        if (!setContactIds.isEmpty() && !setFundIds.isEmpty() && !setInvestorIds.isEmpty()) {
+            List<Permission_Approval_Request__c> lstPARs = [
+                SELECT Id, Contact__c, Fund__c, Investor__c, Permission_Migration_ID__c, Status__c
+                FROM Permission_Approval_Request__c
+                WHERE Contact__c IN :setContactIds
+                AND Fund__c IN :setFundIds
+                AND Investor__c IN :setInvestorIds
+            ];
+            
+           
+            for (Permission_Approval_Request__c par : lstPARs) {
+                String key = String.valueOf(par.Contact__c) + '|' + String.valueOf(par.Fund__c) + '|' + String.valueOf(par.Investor__c);
+                if (!mapPARByKey.containsKey(key)) mapPARByKey.put(key, new List<Permission_Approval_Request__c>());
+                mapPARByKey.get(key).add(par);
+                system.debug('---mapPARByKey--'+mapPARByKey);
+            }
+        }
         
         //CT_PE__Permission_Type__c|CT_PE__Contact__c|CT_PE__Account__c|CT_PE_Fund_Vehicle__c|CT_PE__Account_Vehicle__c|LPAC_Membership__c
         Set<String> setDuplicatePermissions = new Set<String>();
@@ -128,12 +153,12 @@ global with sharing class BatchApex_BulkPermissions_Job extends CT_PE.BatchApex_
                 if (uploadItem.Related_BACUI__c != null) {
                     generatePermission(String.valueOf(uploadItem.get(mapPermissionTypeName_Id.get(columnName).Permission_Upload_Field__c)), columnName, mapPermissionType_Permissions, mapPermissionTypeName_Id, lstPermissionsToInsert,
                                        uploadItem.Related_BACUI__r.Actioned_Contact__c, accountId, uploadItem.Fund__c, uploadItem.Investor__c, setDuplicatePermissions,uploadItem.Related_BACUI__r.Actioned_Contact__r.Contact_Id__c, accountExtId, 
-                                       uploadItem.Fund__r.PCMS_ID__c, uploadItem.Investor__r.IRIS_ID__c);// uploadItem.Bulk_Action__c,mapBulkAction_Errors);
+                                       uploadItem.Fund__r.PCMS_ID__c, uploadItem.Investor__r.IRIS_ID__c, mapPARByKey, mapPARsToUpdate); // modified by Siddhant Tyagi
                     sKey += uploadItem.Related_BACUI__r.Actioned_Contact__c;
                 } else {
                     generatePermission(String.valueOf(uploadItem.get(mapPermissionTypeName_Id.get(columnName).Permission_Upload_Field__c)), columnName, mapPermissionType_Permissions, mapPermissionTypeName_Id, lstPermissionsToInsert, 
                                        uploadItem.Contact__c, accountId, uploadItem.Fund__c, uploadItem.Investor__c, setDuplicatePermissions,uploadItem.Contact__r.Contact_Id__c, accountExtId,
-                                       uploadItem.Fund__r.PCMS_ID__c, uploadItem.Investor__r.IRIS_ID__c);//,uploadItem.Bulk_Action__c,mapBulkAction_Errors);
+                                       uploadItem.Fund__r.PCMS_ID__c, uploadItem.Investor__r.IRIS_ID__c, mapPARByKey, mapPARsToUpdate); // modified by Siddhant Tyagi
                     sKey += uploadItem.Contact__c;
                 }
                 
@@ -190,6 +215,24 @@ global with sharing class BatchApex_BulkPermissions_Job extends CT_PE.BatchApex_
             }
         }
         
+        // modified by Siddhant Tyagi
+        if (!mapPARsToUpdate.isEmpty()) {
+            try {
+                update mapPARsToUpdate.values();
+            } catch (Exception ex) { 
+                log.addMessage('Permission Approval Request update failed: ' + ex.getMessage()); 
+                Set<Id> setBulkActionIdsWithPARUpdateErrors = new Set<Id>(); 
+                for (Bulk_Action_Permission_Upload_Item__c bapui : lstRecords) { 
+                    if (!setBulkActionIdsWithPARUpdateErrors.contains(bapui.Bulk_Action__c)) { 
+                        if (mapBulkAction_Errors.get(bapui.Bulk_Action__c) == null) 
+                            mapBulkAction_Errors.put(bapui.Bulk_Action__c, new Set<String>()); 
+                        mapBulkAction_Errors.get(bapui.Bulk_Action__c).add(ex.getMessage());
+                        setBulkActionIdsWithPARUpdateErrors.add(bapui.Bulk_Action__c); 
+                    } 
+                } 
+            } 
+        } 
+        
         // BLind update to recalculate trigger
         update lstRecords;
     }
@@ -219,7 +262,8 @@ global with sharing class BatchApex_BulkPermissions_Job extends CT_PE.BatchApex_
     }
     
     private static void generatePermission(String pmValue, String permissionTypeName, Map<String, Map<String, Id>> mapPermissionType_Permissions, Map<String, CT_PE__Permission_Type__c> mapPermissionTypeName_Id, List<CT_PE__Permission__c> lstPermissionsToInsert, Id contactId, Id accountId, Id fundId, Id avId, 
-                                           Set<String> setDuplicateValues,string contactExtId,string accountExtId,string fundExtId,string avExtId){
+                                           Set<String> setDuplicateValues,string contactExtId,string accountExtId,string fundExtId,string avExtId,
+                                           Map<String, List<Permission_Approval_Request__c>> mapPARByKey, Map<Id, Permission_Approval_Request__c> mapPARsToUpdate) { // modified by Siddhant Tyagi
                                                if (String.isNotBlank(pmValue)) {
                                                    
                                                    //CT_PE__Permission_Type__c|CT_PE__Contact__c|CT_PE__Account__c|CT_PE_Fund_Vehicle__c|CT_PE__Account_Vehicle__c|LPAC_Membership__c
@@ -251,19 +295,31 @@ global with sharing class BatchApex_BulkPermissions_Job extends CT_PE.BatchApex_
                                                            newPermission.CT_PE__Status__c = 'Active';
                                                            newPermission.CT_PE__Alert_Status__c = 'Active';
                                                            lstPermissionsToInsert.add(newPermission);
+                                                           
+                                                           // modified by Siddhant Tyagi
+                                                           handlePARRemoval(mapPARByKey, mapPARsToUpdate, mapPermissionTypeName_Id, permissionTypeName, contactId, accountId, fundId, avId); // modified by Siddhant Tyagi
                                                        } else if (pmValue.equalsIgnoreCase('P')) {
                                                            newPermission.CT_PE__Status__c = 'Active';
                                                            newPermission.CT_PE__Alert_Status__c = 'Inactive';
                                                            lstPermissionsToInsert.add(newPermission);
+                                                           
+                                                           // modified by Siddhant Tyagi
+                                                           handlePARRemoval(mapPARByKey, mapPARsToUpdate, mapPermissionTypeName_Id, permissionTypeName, contactId, accountId, fundId, avId); // modified by Siddhant Tyagi
                                                        } else if (pmValue.equalsIgnoreCase('M')) {
                                                            newPermission.CT_PE__Status__c = 'Active';
                                                            newPermission.CT_PE__Alert_Status__c = 'Active';
                                                            lstPermissionsToInsert.add(newPermission);
+                                                           
+                                                           // modified by Siddhant Tyagi
+                                                           handlePARRemoval(mapPARByKey, mapPARsToUpdate, mapPermissionTypeName_Id, permissionTypeName, contactId, accountId, fundId, avId); // modified by Siddhant Tyagi
                                                        } else if (mapPermissionType_Permissions.get(permissionTypeName) != null && mapPermissionType_Permissions.get(permissionTypeName).get(contactId + '|' + fundId + '|' + avId) != null) {
                                                            newPermission.CT_PE__Active__c = false;
                                                            newPermission.CT_PE__Status__c = 'Inactive';
                                                            newPermission.CT_PE__Alert_Status__c = 'Inactive';
                                                            lstPermissionsToInsert.add(newPermission);
+                                                           
+                                                           // modified by Siddhant Tyagi
+                                                           handlePARRemoval(mapPARByKey, mapPARsToUpdate, mapPermissionTypeName_Id, permissionTypeName, contactId, accountId, fundId, avId); // modified by Siddhant Tyagi
                                                        }
                                                        setDuplicateValues.add(key);
                                                        system.debug('newPermission: ' + newPermission);
@@ -274,6 +330,8 @@ global with sharing class BatchApex_BulkPermissions_Job extends CT_PE.BatchApex_
                                                // FECS-10492
                                                // Doesn't seem like this code can be hit.  Removed to Increase Test Coverage
                                                /*else if (mapPermissionType_Permissions.get(permissionTypeName) != null && mapPermissionType_Permissions.get(permissionTypeName).get(contactId + '|' + fundId + '|' + avId) != null) {
+
+
 CT_PE__Permission__c newPermission = new CT_PE__Permission__c(
 Id = mapPermissionType_Permissions.get(permissionTypeName).get(contactId + '|' + fundId + '|' + avId),
 CT_PE__Active__c = false
@@ -283,6 +341,36 @@ system.debug('newPermission: ' + newPermission);
 }*/
                                            }
     
+    // modified by Siddhant Tyagi
+    private static void handlePARRemoval(Map<String, List<Permission_Approval_Request__c>> mapPARByKey, Map<Id, Permission_Approval_Request__c> mapPARsToUpdate, Map<String, CT_PE__Permission_Type__c> mapPermissionTypeName_Id, String permissionTypeName, Id contactId, Id accountId, Id fundId, Id avId) { // modified by Siddhant Tyagi
+        if (mapPARByKey == null || mapPARsToUpdate == null || mapPermissionTypeName_Id == null || permissionTypeName == null) return;
+        String migrationId = mapPermissionTypeName_Id.get(permissionTypeName).Migration_Id__c; 
+        system.debug('---HandlePARRemoval---');
+        if (String.isBlank(migrationId)) return; 
+        String parKey = String.valueOf(contactId) + '|' + String.valueOf(fundId) + '|' + String.valueOf(avId);
+        List<Permission_Approval_Request__c> matchingPARs = mapPARByKey.get(parKey); 
+        if (matchingPARs == null) return; 
+        for (Permission_Approval_Request__c par : matchingPARs) { 
+            if (String.isNotBlank(par.Permission_Migration_ID__c)) { 
+                List<String> tokens = new List<String>(); 
+                for (String t : par.Permission_Migration_ID__c.split(',')) { 
+                    if (String.isNotBlank(t)) tokens.add(t.trim()); 
+                } 
+                Boolean removed = false;
+                if (tokens.contains(migrationId)) {
+                    tokens.remove(tokens.indexOf(migrationId));
+                    removed = true;
+                }
+                if (removed) { 
+                    String newCsv = tokens.isEmpty() ? null : String.join(tokens, ','); 
+                    par.Permission_Migration_ID__c = newCsv; 
+                    if (newCsv == null) par.Status__c = 'Auto Approved';
+                    mapPARsToUpdate.put(par.Id, par); 
+                } 
+            } 
+        } 
+    } 
+    
     // If ba has no Issues, return True
     private boolean noIssues(Id baId) {
         if (mapBulkAction_Errors.get(baId) == null) {
@@ -290,4 +378,6 @@ system.debug('newPermission: ' + newPermission);
         }
         return false;
     }
+    
+    
 }

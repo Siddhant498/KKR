@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <flexiPageRegions>
+        <itemInstances>
+            <componentInstance>
+                <componentInstanceProperties>
+                    <name>SmartLists</name>
+                    <value>My_Tasks_RIA;My_Company_Coverage_RIA; My_Branch_Coverage_RIA_New; RIA_Pipelines; Global_PWP_Pipeline_RIA_Tab;All_Contact_Attributes_RIA</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>headerSubTitle</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>headerTitle</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>manageFor</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>manageForFilter</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>parameters</name>
+                    <value>containerType=RecordPage</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>showHeader</name>
+                    <value>false</value>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>tabIcons</name>
+                </componentInstanceProperties>
+                <componentInstanceProperties>
+                    <name>widgetDefaults</name>
+                </componentInstanceProperties>
+                <componentName>CT_UI:LEXSmartTabs</componentName>
+                <identifier>CT_UI_LEXSmartTabs</identifier>
+            </componentInstance>
+        </itemInstances>
+        <name>main</name>
+        <type>Region</type>
+    </flexiPageRegions>
+    <masterLabel>Home - RIA</masterLabel>
+    <template>
+        <name>flexipage:defaultAppHomeTemplate</name>
+    </template>
+    <type>AppPage</type>
+</FlexiPage>
